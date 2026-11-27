@@ -19,19 +19,77 @@ async function migrateToV3(db: SQLiteDatabase): Promise<void> {
       DROP TABLE question_progress_backup;
     `);
   });
+  await db.execAsync('PRAGMA user_version = 3');
+}
+
+async function migrateToV4(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    const alterStatements = [
+      'ALTER TABLE categories ADD COLUMN blueprint_id TEXT',
+      'ALTER TABLE categories ADD COLUMN blueprint_version TEXT',
+      'ALTER TABLE categories ADD COLUMN effective_from TEXT',
+      'ALTER TABLE categories ADD COLUMN blueprint_json TEXT',
+      "ALTER TABLE topics ADD COLUMN sort_order INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE topics ADD COLUMN weight_percent REAL NOT NULL DEFAULT 0",
+      "ALTER TABLE topics ADD COLUMN description TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE sections ADD COLUMN sort_order INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE sections ADD COLUMN description TEXT NOT NULL DEFAULT ''",
+      'ALTER TABLE sections ADD COLUMN lesson_json TEXT',
+      "ALTER TABLE sections ADD COLUMN source_refs_json TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE questions ADD COLUMN purpose TEXT NOT NULL DEFAULT 'exam-practice'",
+      'ALTER TABLE questions ADD COLUMN select_count INTEGER NOT NULL DEFAULT 1',
+      "ALTER TABLE questions ADD COLUMN option_rationales_json TEXT NOT NULL DEFAULT '{}'",
+      "ALTER TABLE questions ADD COLUMN source_refs_json TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE quiz_sessions ADD COLUMN mode TEXT NOT NULL DEFAULT 'practice'",
+      'ALTER TABLE quiz_sessions ADD COLUMN blueprint_version TEXT',
+      'ALTER TABLE quiz_session_answers ADD COLUMN question_snapshot_json TEXT',
+      'ALTER TABLE quiz_session_answers ADD COLUMN display_order INTEGER NOT NULL DEFAULT 0',
+    ];
+    for (const statement of alterStatements) await db.execAsync(statement);
+
+    // Preserve a best-effort snapshot for historical rows that still have their source question.
+    const legacyRows = await db.getAllAsync<any>(`SELECT a.session_id,a.question_id,a.answer_json,a.is_correct,q.id,q.category_id AS categoryId,q.topic_id AS topicId,t.title AS topicTitle,q.section_id AS sectionId,q.type,q.prompt,q.options_json,q.correct_answer_json,q.explanation,q.difficulty FROM quiz_session_answers a LEFT JOIN questions q ON q.id=a.question_id LEFT JOIN topics t ON t.id=q.topic_id WHERE a.question_snapshot_json IS NULL`);
+    for (const row of legacyRows) {
+      if (!row.id) continue;
+      try {
+        const options = JSON.parse(row.options_json);
+        const correctAnswer = JSON.parse(row.correct_answer_json);
+        const snapshot = {
+          id: row.id, categoryId: row.categoryId, topicId: row.topicId, topicTitle: row.topicTitle,
+          sectionId: row.sectionId, type: row.type, prompt: row.prompt, options, correctAnswer,
+          explanation: row.explanation, difficulty: row.difficulty,
+          purpose: 'exam-practice', selectCount: row.type === 'multiple-response' && Array.isArray(correctAnswer) ? correctAnswer.length : 1,
+          optionRationales: {}, sourceRefs: [],
+        };
+        await db.runAsync('UPDATE quiz_session_answers SET question_snapshot_json=? WHERE session_id=? AND question_id=?', JSON.stringify(snapshot), row.session_id, row.question_id);
+      } catch {
+        // Keep the legacy row; the result screen can fall back to its still-current question row.
+      }
+    }
+    await db.execAsync('CREATE INDEX IF NOT EXISTS idx_questions_purpose ON questions(purpose)');
+  });
   await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
 }
 
 export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
+  await db.execAsync('PRAGMA foreign_keys = ON');
   const versionRow = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-  const version = Number(versionRow?.user_version ?? 0);
+  let version = Number(versionRow?.user_version ?? 0);
   if (version === 0) {
     await db.execAsync(CREATE_SCHEMA);
     await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
-  } else if (version === 2) {
-    await migrateToV3(db);
-  } else if (version !== SCHEMA_VERSION) {
-    throw new Error(`Unsupported database schema version ${version}. Expected ${SCHEMA_VERSION}.`);
+  } else {
+    if (version === 2) {
+      await migrateToV3(db);
+      version = 3;
+    }
+    if (version === 3) {
+      await migrateToV4(db);
+      version = 4;
+    }
+    if (version !== SCHEMA_VERSION) {
+      throw new Error(`Unsupported database schema version ${version}. Expected ${SCHEMA_VERSION}.`);
+    }
   }
   await importContent(db);
 }

@@ -26,7 +26,7 @@ export default function ProgressScreen() {
   }, [db]));
   if (error) return <Page><Title>Progress</Title><Text accessibilityRole="alert" style={{ color: colors.red }}>{error}</Text></Page>;
   if (!snapshot) return <Page><Text style={{ color: colors.muted }}>Loading progress…</Text></Page>;
-  const { totals, categories, sessions } = snapshot;
+  const { totals, categories, domains, sessions } = snapshot;
   const coverage = percentage(totals.practiced, totals.total);
   const accuracy = percentage(totals.correct, totals.attempts);
   return <Page><ScrollView showsVerticalScrollIndicator={false}>
@@ -34,6 +34,15 @@ export default function ProgressScreen() {
     <Card><Text style={styles.label}>Question coverage</Text><Text style={local.coverage}>{coverage}%</Text><Text style={local.detail}>{totals.practiced} of {totals.total} available questions answered at least once</Text><Meter value={coverage} /></Card>
     <Card><View style={local.metrics}><Metric value={totals.attempts ? `${accuracy}%` : '—'} label="Answer accuracy" /><Metric value={String(totals.attempts)} label="Total attempts" /></View><View style={local.metrics}><Metric value={String(totals.correct)} label="Correct answers" /><Metric value={String(totals.bookmarks)} label="Bookmarks" /></View><Text style={local.detail}>Accuracy counts all attempts, including retries. Coverage counts each available question only once.</Text></Card>
     {!totals.attempts ? <Card><Text style={local.heading}>Start your first session</Text><Text style={local.detail}>Answer a few questions in Study to begin tracking your progress.</Text></Card> : null}
+    <Text style={[styles.label, local.section]}>Certification domains</Text>
+    {domains.map(domain => <Card key={domain.id}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={[local.heading, { flex: 1, marginRight: 8 }]}>{domain.sort_order ? `${domain.sort_order}. ` : ''}{domain.title}</Text>
+        <Text style={local.score}>{domain.weight_percent ? `${domain.weight_percent}%` : '—'}</Text>
+      </View>
+      <Text style={local.detail}>{domain.practiced}/{domain.total} questions practised · {domain.attempts ? `${percentage(domain.correct, domain.attempts)}% accuracy` : 'Not attempted yet'}</Text>
+      <Meter value={percentage(domain.practiced, domain.total)} />
+    </Card>)}
     <Text style={[styles.label, local.section]}>By category</Text>
     {categories.map(category => <Card key={category.id}><Text style={local.heading}>{category.title}</Text><Text style={local.detail}>{category.practiced} / {category.total} questions practiced · {category.attempts ? `${percentage(category.correct, category.attempts)}% accuracy` : 'No attempts yet'}</Text><Meter value={percentage(category.practiced, category.total)} /></Card>)}
     <Text style={[styles.label, local.section]}>Recent completed quizzes</Text>

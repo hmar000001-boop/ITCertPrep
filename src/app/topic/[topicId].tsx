@@ -3,4 +3,42 @@ import { ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../../components/ui';
-export default function TopicScreen(){const {topicId}=useLocalSearchParams<{topicId:string}>();const db=useSQLiteContext();const router=useRouter();const [topic,setTopic]=React.useState<any>(null);const [sections,setSections]=React.useState<any[]>([]);React.useEffect(()=>{db.getFirstAsync('SELECT * FROM topics WHERE id=?',topicId).then(setTopic);db.getAllAsync('SELECT s.id,s.title,COUNT(q.id) AS count FROM sections s LEFT JOIN questions q ON q.topic_id=s.topic_id AND q.section_id=s.id WHERE s.topic_id=? GROUP BY s.id ORDER BY s.title',topicId).then(setSections)},[db,topicId]);return <Page><ScrollView><Title sub="Choose a focused section or cover the whole topic.">{topic?.title??'Sections'}</Title><Button title="Practice all questions in topic" onPress={()=>router.push({pathname:'/quiz',params:{topicId}})}/><View style={{height:18}}/>{sections.map(s=><Card key={s.id} onPress={()=>router.push({pathname:'/quiz',params:{topicId,sectionId:s.id}})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View><Text style={{fontSize:17,fontWeight:'700',color:colors.ink}}>{s.title}</Text><Text style={{color:colors.muted,marginTop:5}}>{s.count} questions</Text></View><Text style={{fontSize:22,color:colors.brand}}>›</Text></View></Card>)}</ScrollView></Page>}
+
+interface TopicRow { id: string; title: string; description: string; weight_percent: number }
+interface SectionRow { id: string; title: string; description: string; sort_order: number; exam_count: number; learn_count: number }
+
+export default function TopicScreen() {
+  const { topicId } = useLocalSearchParams<{ topicId: string }>();
+  const db = useSQLiteContext();
+  const router = useRouter();
+  const [topic, setTopic] = React.useState<TopicRow | null>(null);
+  const [sections, setSections] = React.useState<SectionRow[]>([]);
+  React.useEffect(() => {
+    let active = true;
+    (async () => {
+      const [topicRow, sectionRows] = await Promise.all([
+        db.getFirstAsync<TopicRow>('SELECT id,title,description,weight_percent FROM topics WHERE id=?', topicId),
+        db.getAllAsync<SectionRow>(`SELECT s.id,s.title,s.description,s.sort_order,
+          SUM(CASE WHEN q.purpose='exam-practice' THEN 1 ELSE 0 END) AS exam_count,
+          SUM(CASE WHEN q.purpose='knowledge-check' THEN 1 ELSE 0 END) AS learn_count
+          FROM sections s LEFT JOIN questions q ON q.topic_id=s.topic_id AND q.section_id=s.id
+          WHERE s.topic_id=? GROUP BY s.id ORDER BY s.sort_order,s.title`, topicId),
+      ]);
+      if (active) { setTopic(topicRow ?? null); setSections(sectionRows); }
+    })().catch(() => { if (active) { setTopic(null); setSections([]); } });
+    return () => { active = false; };
+  }, [db, topicId]);
+
+  return <Page><ScrollView showsVerticalScrollIndicator={false}>
+    <Title sub={topic ? `${topic.weight_percent || '—'}% of the exam blueprint · Skill objectives in official order` : 'Skill objectives'}>{topic?.title ?? 'Domain'}</Title>
+    {topic?.description ? <Text style={{ color: colors.muted, lineHeight: 22, marginBottom: 14 }}>{topic.description}</Text> : null}
+    <Button title="Practice all domain questions" onPress={() => router.push({ pathname: '/quiz', params: { topicId, purpose: 'exam-practice' } })} />
+    <View style={{ height: 12 }} />
+    {sections.map(section => <Card key={section.id} onPress={() => router.push({ pathname: '/section/[topicId]/[sectionId]', params: { topicId, sectionId: section.id } })}>
+      <Text style={{ fontSize: 16, fontWeight: '800', color: colors.ink }}>{section.sort_order}. {section.title}</Text>
+      <Text style={{ color: colors.muted, marginTop: 5, lineHeight: 20 }}>{section.description}</Text>
+      <Text style={{ color: colors.brand, fontWeight: '700', marginTop: 8 }}>{section.learn_count} knowledge check · {section.exam_count} exam-practice items</Text>
+      <Text style={{ color: colors.brand, marginTop: 6 }}>Open lesson and practice ›</Text>
+    </Card>)}
+  </ScrollView></Page>;
+}

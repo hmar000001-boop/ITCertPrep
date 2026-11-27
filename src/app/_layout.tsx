@@ -12,8 +12,9 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.ink, headerTitleStyle: { fontWeight: '700' }, contentStyle: { backgroundColor: colors.bg }, headerShadowVisible: false }}>
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="category/[categoryId]" options={{ title: 'Topics' }} />
-          <Stack.Screen name="topic/[topicId]" options={{ title: 'Sections' }} />
+          <Stack.Screen name="category/[categoryId]" options={{ title: 'Domains' }} />
+          <Stack.Screen name="topic/[topicId]" options={{ title: 'Skill objectives' }} />
+          <Stack.Screen name="section/[topicId]/[sectionId]" options={{ title: 'Lesson' }} />
           <Stack.Screen name="quiz" options={{ title: 'Practice' }} />
           <Stack.Screen name="results" options={{ title: 'Your results' }} />
           <Stack.Screen name="bookmarks" options={{ title: 'Bookmarks' }} />
