@@ -1,0 +1,20 @@
+{
+  "targetBlueprint": "CCDV-F v1.1 effective 2026-12-07",
+  "reviewDate": "2026-11-27",
+  "E03FirstPass": {
+    "range": "exam-0051..exam-0075",
+    "reviewed": 25,
+    "eligibleForMock": 0
+  },
+  "E01E02IndependentBlind": {
+    "range": "exam-0001..exam-0050",
+    "reviewed": 50,
+    "eligibleForMock": 0,
+    "significantCorrectionFlags": 18
+  },
+  "allReviewed": 75,
+  "questionsPromoted": 0,
+  "questionBankModified": false,
+  "nextFirstPassBatch": "E04 exam-0076..exam-0100",
+  "rule": "Keep every question provisional until technical truth, exact key, distractors, explanation and objective mapping all pass."
+}
