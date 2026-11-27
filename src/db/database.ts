@@ -1,0 +1,37 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+import { CREATE_SCHEMA, SCHEMA_VERSION } from './schema';
+import { importContent } from './content';
+
+async function migrateToV3(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.execAsync(`CREATE TEMP TABLE question_progress_backup AS SELECT question_id, attempts, correct_answers, bookmarked, last_answered_at FROM question_progress`);
+    await db.execAsync('DROP TABLE question_progress');
+    await db.execAsync('DROP TABLE questions');
+    await db.execAsync(`
+      CREATE TABLE questions (id TEXT PRIMARY KEY NOT NULL, category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE, topic_id TEXT NOT NULL, section_id TEXT NOT NULL, type TEXT NOT NULL CHECK(type IN ('true-false','single-choice','multiple-response')), prompt TEXT NOT NULL, options_json TEXT NOT NULL, correct_answer_json TEXT NOT NULL, explanation TEXT NOT NULL, difficulty TEXT NOT NULL, FOREIGN KEY(topic_id) REFERENCES topics(id) ON DELETE CASCADE, FOREIGN KEY(topic_id, section_id) REFERENCES sections(topic_id, id) ON DELETE CASCADE);
+      CREATE INDEX idx_questions_category ON questions(category_id);
+      CREATE INDEX idx_questions_topic ON questions(topic_id);
+      CREATE INDEX idx_questions_section ON questions(section_id);
+      CREATE INDEX idx_questions_topic_section ON questions(topic_id, section_id);
+      CREATE TABLE question_progress (question_id TEXT PRIMARY KEY NOT NULL REFERENCES questions(id) ON DELETE CASCADE, attempts INTEGER NOT NULL DEFAULT 0, correct_answers INTEGER NOT NULL DEFAULT 0, bookmarked INTEGER NOT NULL DEFAULT 0, last_answered_at TEXT);
+      CREATE INDEX idx_bookmarks ON question_progress(bookmarked);
+      INSERT INTO question_progress(question_id, attempts, correct_answers, bookmarked, last_answered_at) SELECT question_id, attempts, correct_answers, bookmarked, last_answered_at FROM question_progress_backup;
+      DROP TABLE question_progress_backup;
+    `);
+  });
+  await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+}
+
+export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
+  const versionRow = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const version = Number(versionRow?.user_version ?? 0);
+  if (version === 0) {
+    await db.execAsync(CREATE_SCHEMA);
+    await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+  } else if (version === 2) {
+    await migrateToV3(db);
+  } else if (version !== SCHEMA_VERSION) {
+    throw new Error(`Unsupported database schema version ${version}. Expected ${SCHEMA_VERSION}.`);
+  }
+  await importContent(db);
+}
