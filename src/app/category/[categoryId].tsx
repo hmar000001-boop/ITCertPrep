@@ -30,11 +30,12 @@ export default function CategoryScreen() {
     return () => { active = false; };
   }, [db, categoryId]);
 
-  const blueprint = React.useMemo(() => {
-    if (!category?.blueprint_json) return null;
-    try { return JSON.parse(category.blueprint_json) as { guideVersion: string; examItems: number; scoredItems: number; unscoredItems: number; durationMinutes: number; effectiveFrom: string; mockExamNote: string; difficultyScaleNote?: string }; }
-    catch { return null; }
-  }, [category?.blueprint_json]);
+  const blueprintJson = category?.blueprint_json;
+  let blueprint: { guideVersion: string; examItems: number; scoredItems: number; unscoredItems: number; durationMinutes: number; effectiveFrom: string; mockExamNote: string; difficultyScaleNote?: string } | null = null;
+  if (blueprintJson) {
+    try { blueprint = JSON.parse(blueprintJson) as typeof blueprint; }
+    catch { blueprint = null; }
+  }
 
   return <Page><ScrollView showsVerticalScrollIndicator={false}>
     <Title sub={blueprint ? `Exam blueprint ${blueprint.guideVersion} · Effective ${blueprint.effectiveFrom}` : 'Choose a topic and practise its questions.'}>{category?.title ?? 'Topics'}</Title>

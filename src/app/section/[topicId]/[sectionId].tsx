@@ -50,20 +50,20 @@ export default function SectionLessonScreen() {
     return () => { active = false; };
   }, [db, topicId, sectionId]);
 
-  const lesson = React.useMemo<Lesson | null>(() => {
-    if (!objective?.lesson_json) return null;
+  let lesson: Lesson | null = null;
+  if (objective?.lesson_json) {
     try {
       const parsed = JSON.parse(objective.lesson_json) as Lesson;
-      return parsed && typeof parsed.overview === 'string' && Array.isArray(parsed.keyPoints) && typeof parsed.example === 'string' ? parsed : null;
-    } catch { return null; }
-  }, [objective?.lesson_json]);
-  const sources = React.useMemo<SourceReference[]>(() => {
-    if (!objective?.source_refs_json) return [];
+      lesson = parsed && typeof parsed.overview === 'string' && Array.isArray(parsed.keyPoints) && typeof parsed.example === 'string' ? parsed : null;
+    } catch { lesson = null; }
+  }
+  let sources: SourceReference[] = [];
+  if (objective?.source_refs_json) {
     try {
       const parsed = JSON.parse(objective.source_refs_json) as SourceReference[];
-      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && typeof item.url === 'string') : [];
-    } catch { return []; }
-  }, [objective?.source_refs_json]);
+      sources = Array.isArray(parsed) ? parsed.filter(item => item && typeof item.title === 'string' && typeof item.url === 'string') : [];
+    } catch { sources = []; }
+  }
 
   if (loading) return <Page><Text style={{ color: colors.muted }}>Loading lesson…</Text></Page>;
   if (!objective) return <Page><Title>Lesson unavailable</Title><Text style={{ color: colors.muted, lineHeight: 22 }}>This skill objective could not be found in the selected collection.</Text><Button title="Back to objectives" onPress={() => router.back()} /></Page>;

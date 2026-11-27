@@ -28,10 +28,12 @@ export default function MockExamsScreen() {
     return () => { active = false; };
   }, [db, categoryId]);
 
-  const blueprint = React.useMemo(() => {
-    try { return category?.blueprint_json ? JSON.parse(category.blueprint_json) as { guideVersion?: string; effectiveFrom?: string; mockExamNote?: string; unscoredItemDisclosure?: string } : null; }
-    catch { return null; }
-  }, [category?.blueprint_json]);
+  const blueprintJson = category?.blueprint_json;
+  let blueprint: { guideVersion?: string; effectiveFrom?: string; mockExamNote?: string; unscoredItemDisclosure?: string } | null = null;
+  if (blueprintJson) {
+    try { blueprint = JSON.parse(blueprintJson) as typeof blueprint; }
+    catch { blueprint = null; }
+  }
 
   if (loading) return <Page><Text style={{ color: colors.muted }}>Loading mock exams…</Text></Page>;
   return <Page><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>

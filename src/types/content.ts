@@ -95,4 +95,4 @@ export interface DbQuestion extends Omit<ContentQuestion, 'options' | 'correctAn
   mockEligible: boolean;
   reviewStatus: string;
 }
-export interface QuizQuestionSnapshot extends DbQuestion {}
+export type QuizQuestionSnapshot = DbQuestion;

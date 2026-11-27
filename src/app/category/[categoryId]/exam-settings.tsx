@@ -19,7 +19,7 @@ export default function ExamSettingsScreen() {
   const [canWeight, setCanWeight] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const reload = React.useCallback(async () => {
+  const loadSettings = React.useCallback(async () => {
     const [categoryRow, rows, count, topics] = await Promise.all([
       db.getFirstAsync<CategorySettings>('SELECT id,title,blueprint_version,blueprint_json FROM categories WHERE id=?', categoryId),
       getMockExamProfiles(db, categoryId),
@@ -27,12 +27,26 @@ export default function ExamSettingsScreen() {
       db.getAllAsync<{ weight_percent: number }>('SELECT weight_percent FROM topics WHERE category_id=?', categoryId),
     ]);
     const weightTotal = topics.reduce((sum, item) => sum + Math.max(0, Number(item.weight_percent)), 0);
-    setCategory(categoryRow ?? null);
-    setAvailable(count);
-    setCanWeight(Math.abs(weightTotal - 100) < 0.01 && topics.length > 0);
-    setProfiles(rows.map(row => ({ ...row, questionText: String(row.question_count), durationText: String(row.duration_minutes) })));
+    return {
+      category: categoryRow ?? null,
+      available: count,
+      canWeight: Math.abs(weightTotal - 100) < 0.01 && topics.length > 0,
+      profiles: rows.map(row => ({ ...row, questionText: String(row.question_count), durationText: String(row.duration_minutes) })),
+    };
   }, [db, categoryId]);
-  React.useEffect(() => { void reload().catch(() => setError('Unable to load mock-exam settings.')); }, [reload]);
+  const applySettings = React.useCallback((loaded: Awaited<ReturnType<typeof loadSettings>>) => {
+    setCategory(loaded.category);
+    setAvailable(loaded.available);
+    setCanWeight(loaded.canWeight);
+    setProfiles(loaded.profiles);
+  }, []);
+  React.useEffect(() => {
+    let active = true;
+    void loadSettings()
+      .then(loaded => { if (active) applySettings(loaded); })
+      .catch(() => { if (active) setError('Unable to load mock-exam settings.'); });
+    return () => { active = false; };
+  }, [applySettings, loadSettings]);
 
   const update = (id: string, patch: Partial<EditableProfile>) => setProfiles(items => items.map(item => item.id === id ? { ...item, ...patch } : item));
   const saveAll = async () => {
@@ -48,7 +62,7 @@ export default function ExamSettingsScreen() {
           sortOrder: item.sort_order, isDefault: Boolean(item.is_default), blueprintVersion: category?.blueprint_version,
         });
       }
-      await reload();
+      applySettings(await loadSettings());
       Alert.alert('Settings saved', 'Mock-exam profiles have been updated.');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Unable to save mock-exam settings.');
@@ -57,13 +71,13 @@ export default function ExamSettingsScreen() {
 
   const addProfile = async () => {
     setError(null);
-    try { await addDefaultCustomProfile(db, categoryId, category?.blueprint_version ?? null); await reload(); }
+    try { await addDefaultCustomProfile(db, categoryId, category?.blueprint_version ?? null); applySettings(await loadSettings()); }
     catch (caught) { setError(caught instanceof Error ? caught.message : 'Unable to create a mock profile.'); }
   };
 
   const removeProfile = (profile: EditableProfile) => Alert.alert('Delete mock profile?', `“${profile.name}” will be removed.`, [
     { text: 'Cancel', style: 'cancel' },
-    { text: 'Delete', style: 'destructive', onPress: () => { void deleteMockExamProfile(db, profile.id).then(reload).catch(() => setError('Unable to delete the profile.')); } },
+    { text: 'Delete', style: 'destructive', onPress: () => { void deleteMockExamProfile(db, profile.id).then(loadSettings).then(applySettings).catch(() => setError('Unable to delete the profile.')); } },
   ]);
 
   const cycleStrategy = (profile: EditableProfile) => {

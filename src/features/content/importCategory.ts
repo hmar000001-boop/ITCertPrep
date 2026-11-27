@@ -1,5 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
-import type { CategoryContent, ContentQuestion, SourceReference } from '../../types/content';
+import type { CategoryContent, SourceReference } from '../../types/content';
 import { ensureDefaultMockExamProfiles } from '../quiz/mockExamProfiles';
 
 export interface ImportIssue { path: string; message: string }

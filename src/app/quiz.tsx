@@ -37,12 +37,14 @@ export default function QuizScreen() {
   const router = useRouter();
   const isMock = params.mode === 'mock';
   const purpose = params.purpose === 'knowledge-check' ? 'knowledge-check' : 'exam-practice';
+  const requestKey = [params.categoryId ?? '', params.topicId ?? '', params.sectionId ?? '', params.profileId ?? '', isMock ? 'mock' : purpose].join('|');
+  const [loadedRequestKey, setLoadedRequestKey] = React.useState<string | null>(null);
+  const loading = loadedRequestKey !== requestKey;
   const [questions, setQuestions] = React.useState<QuizQuestion[]>([]);
   const [index, setIndex] = React.useState(0);
   const [answer, setAnswer] = React.useState<AnswerValue | undefined>();
   const [selectedMulti, setSelectedMulti] = React.useState<string[]>([]);
   const [answers, setAnswers] = React.useState<Record<string, AnswerValue>>({});
-  const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [bookmarkOverride, setBookmarkOverride] = React.useState<boolean | undefined>();
   const [timeRemaining, setTimeRemaining] = React.useState(0);
@@ -80,21 +82,8 @@ export default function QuizScreen() {
   React.useEffect(() => {
     let active = true;
     savedRef.current = false;
-    setLoading(true);
-    setLoadError(null);
-    setQuestions([]);
-    setAnswers({});
-    setIndex(0);
-    setAnswer(undefined);
-    setSelectedMulti([]);
-    setFinished(false);
-    setDeadlineAt(null);
-    setTimeRemaining(0);
-    setBlueprintVersion(undefined);
-    setProfileName('Mock exam');
-    setDurationMinutes(undefined);
-    setStartedAt(undefined);
     (async () => {
+      let mockConfiguration: { blueprintVersion?: string; profileName: string; durationMinutes: number; startedAt: string; deadlineAt: number } | null = null;
       const rows = await db.getAllAsync<JsonRow>(`SELECT q.id,q.category_id AS categoryId,q.topic_id AS topicId,t.title AS topicTitle,
         q.section_id AS sectionId,q.type,q.prompt,q.options_json,q.correct_answer_json,q.explanation,q.difficulty,
         q.purpose,q.select_count,q.option_rationales_json,q.source_refs_json,q.mock_eligible,q.review_status,COALESCE(p.bookmarked,0) AS bookmarked,
@@ -120,41 +109,57 @@ export default function QuizScreen() {
         const weights: DomainWeight[] = topicRows.filter(topic => topic.weight_percent > 0).map(topic => ({ id: topic.id, weightPercent: topic.weight_percent }));
         const exposures = new Map(rows.map(row => [row.id, row.mock_exposure_count ?? 0]));
         prepared = selectMockQuestions(prepared, weights, profile.question_count, profile.selection_strategy, Math.random, exposures);
-        if (active) {
-          setBlueprintVersion(profile.blueprint_version ?? category?.blueprint_version ?? undefined);
-          setProfileName(profile.name);
-          setDurationMinutes(profile.duration_minutes);
-          const start = new Date();
-          const deadline = start.getTime() + profile.duration_minutes * 60 * 1000;
-          setStartedAt(start.toISOString());
-          setDeadlineAt(deadline);
-          setTimeRemaining(profile.duration_minutes * 60);
-        }
+        const start = new Date();
+        mockConfiguration = {
+          blueprintVersion: profile.blueprint_version ?? category?.blueprint_version ?? undefined,
+          profileName: profile.name,
+          durationMinutes: profile.duration_minutes,
+          startedAt: start.toISOString(),
+          deadlineAt: start.getTime() + profile.duration_minutes * 60 * 1000,
+        };
       } else {
         prepared = prepared.sort(() => Math.random() - 0.5);
       }
-      if (active) { setQuestions(prepared); setLoading(false); }
+      if (active) {
+        setLoadError(null);
+        setQuestions(prepared);
+        setAnswers({});
+        setIndex(0);
+        setAnswer(undefined);
+        setSelectedMulti([]);
+        setFinished(false);
+        setBlueprintVersion(mockConfiguration?.blueprintVersion);
+        setProfileName(mockConfiguration?.profileName ?? 'Mock exam');
+        setDurationMinutes(mockConfiguration?.durationMinutes);
+        setStartedAt(mockConfiguration?.startedAt);
+        setDeadlineAt(mockConfiguration?.deadlineAt ?? null);
+        setTimeRemaining(mockConfiguration ? mockConfiguration.durationMinutes * 60 : 0);
+        setBookmarkOverride(undefined);
+        setLoadedRequestKey(requestKey);
+      }
     })().catch(error => {
-      if (active) { setLoadError(error instanceof Error ? error.message : 'Unable to load questions.'); setLoading(false); }
+      if (active) {
+        setLoadError(error instanceof Error ? error.message : 'Unable to load questions.');
+        setLoadedRequestKey(requestKey);
+      }
     });
     return () => { active = false; };
-  }, [db, params.categoryId, params.topicId, params.sectionId, params.profileId, isMock, purpose]);
+  }, [db, params.categoryId, params.topicId, params.sectionId, params.profileId, isMock, purpose, requestKey]);
 
   React.useEffect(() => {
     if (!isMock || loading || finished || loadError || !questions.length || deadlineAt === null) return undefined;
-    const updateRemaining = () => {
-      // Use an absolute deadline so time spent backgrounded is not added back
-      // when the operating system suspends JavaScript timers.
-      setTimeRemaining(Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000)));
-    };
-    updateRemaining();
-    const timer = setInterval(updateRemaining, 1000);
+    // The interval callback runs asynchronously. It recomputes from the absolute
+    // deadline so background suspension never adds time back to the exam.
+    const timer = setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
+      setTimeRemaining(remaining);
+      if (remaining === 0) {
+        clearInterval(timer);
+        void finishMock();
+      }
+    }, 1000);
     return () => clearInterval(timer);
-  }, [deadlineAt, finished, isMock, loadError, loading, questions.length]);
-
-  React.useEffect(() => {
-    if (isMock && !loading && !loadError && timeRemaining === 0 && !finished) void finishMock();
-  }, [finishMock, finished, isMock, loadError, loading, timeRemaining]);
+  }, [deadlineAt, finishMock, finished, isMock, loadError, loading, questions.length]);
 
   const q = questions[index];
   const bookmarked = bookmarkOverride ?? Boolean(q?.bookmarked);
