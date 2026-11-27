@@ -27,12 +27,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies (generate lockfile on first run)
+      - name: Verify Expo SDK 57 dependency manifest
+        run: |
+          test "$(npm --version)" = "10.9.2"
+          python scripts/verify_sdk57_dependency_tree.py --manifest
+      - name: Resolve and install the pinned Expo SDK 57 dependency tree
         run: |
           if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps --prefer-dedupe
           fi
           npm ci --no-audit --no-fund --strict-peer-deps
+      - name: Verify resolved Expo SDK 57 dependency tree
+        run: |
+          python scripts/verify_sdk57_dependency_tree.py --lockfile
+          npm ls expo @expo/cli expo-router @expo/ui react-native react-native-reanimated react-native-worklets --all
+      - name: Upload resolved dependency lockfile for review/commit
+        if: always() && hashFiles('package-lock.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: itcertprep-package-lock
+          path: package-lock.json
+          retention-days: 14
       - name: Validate Expo configuration and dependencies
         run: |
           npm run doctor
@@ -64,12 +79,6 @@ jobs:
         with:
           name: itcertprep-android-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-          retention-days: 14
-      - name: Upload resolved dependency lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: itcertprep-package-lock
-          path: package-lock.json
           retention-days: 14
 
   publish-apk:

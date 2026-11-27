@@ -1,0 +1,2 @@
+230957467bd66d39f0bd4f567f491b7570dcd1c30f72555db9f97993872e1216  src/content/claude-certified-developer-foundations.json
+b3b011f293dc91e20343133afe23e48513093082780527336e8c8fb27370e6b1  docs/review/baseline/CCDV-F-v1.2-provisional-baseline.json
