@@ -157,7 +157,7 @@ export function validateCategoryContent(value: unknown): ValidationResult {
   if (version2) {
     if ('legacyBlueprint' in category) issue('category.legacyBlueprint', 'The December 7, 2026 edition must be the only blueprint in this collection.');
     if (topics.length !== 8) issue('topics', 'CCDV-F guide 1.1 requires exactly eight certification domains.');
-    if (topics.reduce((count, raw) => count + (isRecord(raw) && Array.isArray(raw.sections) ? raw.sections.length : 0), 0) !== 24) issue('topics', 'CCDV-F guide 1.1 requires exactly 24 skill objectives.');
+    if (topics.reduce<number>((count, raw) => count + (isRecord(raw) && Array.isArray(raw.sections) ? raw.sections.length : 0), 0) !== 24) issue('topics', 'CCDV-F guide 1.1 requires exactly 24 skill objectives.');
     if (Math.abs(totalWeight - 100) > 0.01) issue('topics.weightPercent', `Domain weights must sum to 100; received ${totalWeight}.`);
     topics.forEach((raw: unknown, index: number) => {
       if (!isRecord(raw) || typeof raw.id !== 'string') return;

@@ -1,5 +1,11 @@
-import sourceCollection from '../../content/claude-certified-developer-foundations.json';
+import sourceCollectionJson from '../../content/claude-certified-developer-foundations.json';
+import type { CategoryContent, ContentOption, ContentQuestion } from '../../types/content';
 import { validateCategoryContent } from './importCategory';
+
+// JSON module imports are not guaranteed to retain a useful structural type.
+// Bind the fixture to the app's collection contract so strict callback inference
+// and answer-count assertions remain type-safe.
+const sourceCollection = sourceCollectionJson as unknown as CategoryContent;
 
 describe('Claude Certified Developer Foundations collection import validation', () => {
   it('accepts the bundled blueprint-versioned collection', () => {
@@ -15,21 +21,21 @@ describe('Claude Certified Developer Foundations collection import validation', 
   });
 
   it('keeps four-option labels and balanced answer positions', () => {
-    const examSingle = sourceCollection.questions.filter(question => question.purpose === 'exam-practice' && question.mockEligible && question.type === 'single-choice');
-    const learning = sourceCollection.questions.filter(question => question.purpose === 'knowledge-check');
-    const counts = (items: typeof examSingle) => items.reduce((total, question) => {
+    const examSingle: ContentQuestion[] = sourceCollection.questions.filter(question => question.purpose === 'exam-practice' && question.mockEligible && question.type === 'single-choice');
+    const learning: ContentQuestion[] = sourceCollection.questions.filter(question => question.purpose === 'knowledge-check');
+    const counts = (items: ContentQuestion[]): Record<string, number> => items.reduce<Record<string, number>>((total, question) => {
       if (typeof question.correctAnswer === 'string') total[question.correctAnswer] = (total[question.correctAnswer] ?? 0) + 1;
       return total;
-    }, {} as Record<string, number>);
-    expect(examSingle.every(question => question.options.map(option => option.id).join(',') === 'A,B,C,D')).toBe(true);
-    expect(learning.every(question => question.options.map(option => option.id).join(',') === 'A,B,C,D')).toBe(true);
+    }, {});
+    expect(examSingle.every(question => question.options.map((option: ContentOption) => option.id).join(',') === 'A,B,C,D')).toBe(true);
+    expect(learning.every(question => question.options.map((option: ContentOption) => option.id).join(',') === 'A,B,C,D')).toBe(true);
     expect(counts(examSingle)).toEqual(expect.objectContaining({ A: expect.any(Number), B: expect.any(Number), C: expect.any(Number), D: expect.any(Number) }));
-    expect(Object.values(counts(examSingle)).every(count => count >= 25 && count <= 30)).toBe(true);
-    expect(Object.values(counts(learning)).every(count => count >= 210 && count <= 255)).toBe(true);
+    expect(Object.values(counts(examSingle)).every((count: number) => count >= 25 && count <= 30)).toBe(true);
+    expect(Object.values(counts(learning)).every((count: number) => count >= 210 && count <= 255)).toBe(true);
     const multiPositions = sourceCollection.questions
       .filter(question => question.purpose === 'exam-practice' && question.mockEligible && question.type === 'multiple-response')
       .flatMap(question => question.correctAnswer as string[])
-      .reduce((total, label) => { total[label] = (total[label] ?? 0) + 1; return total; }, {} as Record<string, number>);
+      .reduce<Record<string, number>>((total, label) => { total[label] = (total[label] ?? 0) + 1; return total; }, {});
     expect(['A', 'B', 'C', 'D'].every(label => (multiPositions[label] ?? 0) >= 10 && (multiPositions[label] ?? 0) <= 20)).toBe(true);
   });
 
@@ -110,7 +116,9 @@ describe('Claude Certified Developer Foundations collection import validation', 
 
   it('rejects a lesson reference that does not match the source catalogue', () => {
     const copy = JSON.parse(JSON.stringify(sourceCollection)) as typeof sourceCollection;
-    copy.topics[0].sections[0].sourceRefs[0].url = 'https://example.com/fake-reference';
+    const firstSourceRef = copy.topics[0]?.sections[0]?.sourceRefs?.[0];
+    if (!firstSourceRef) throw new Error('Test fixture needs at least one resolved objective source reference.');
+    firstSourceRef.url = 'https://example.com/fake-reference';
     const result = validateCategoryContent(copy);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.issues.some(issue => issue.path.includes('sourceRefs'))).toBe(true);
