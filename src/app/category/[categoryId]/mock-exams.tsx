@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../../../components/ui';
 import { getMockEligibleCount, getMockExamProfiles, type MockExamProfile } from '../../../features/quiz/mockExamProfiles';
+import { parseExamBlueprintJson } from '../../../features/content/blueprint';
 
 interface CategorySummary { id: string; title: string; blueprint_json: string | null; blueprint_version: string | null }
 
@@ -28,12 +29,7 @@ export default function MockExamsScreen() {
     return () => { active = false; };
   }, [db, categoryId]);
 
-  const blueprintJson = category?.blueprint_json;
-  let blueprint: { guideVersion?: string; effectiveFrom?: string; mockExamNote?: string; unscoredItemDisclosure?: string } | null = null;
-  if (blueprintJson) {
-    try { blueprint = JSON.parse(blueprintJson) as typeof blueprint; }
-    catch { blueprint = null; }
-  }
+  const blueprint = parseExamBlueprintJson(category?.blueprint_json);
 
   if (loading) return <Page><Text style={{ color: colors.muted }}>Loading mock exams…</Text></Page>;
   return <Page><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>

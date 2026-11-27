@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../../components/ui';
+import { parseExamBlueprintJson } from '../../features/content/blueprint';
 
 interface CategoryRow { id: string; title: string; content_version: number; blueprint_json: string | null; mock_exam_defaults_json: string | null }
 interface TopicRow { id: string; title: string; count: number; mock_count: number; legacy_count: number; weight_percent: number; description: string; sort_order: number }
@@ -30,12 +31,7 @@ export default function CategoryScreen() {
     return () => { active = false; };
   }, [db, categoryId]);
 
-  const blueprintJson = category?.blueprint_json;
-  let blueprint: { guideVersion: string; examItems: number; scoredItems: number; unscoredItems: number; durationMinutes: number; effectiveFrom: string; mockExamNote: string; difficultyScaleNote?: string } | null = null;
-  if (blueprintJson) {
-    try { blueprint = JSON.parse(blueprintJson) as typeof blueprint; }
-    catch { blueprint = null; }
-  }
+  const blueprint = parseExamBlueprintJson(category?.blueprint_json);
 
   return <Page><ScrollView showsVerticalScrollIndicator={false}>
     <Title sub={blueprint ? `Exam blueprint ${blueprint.guideVersion} · Effective ${blueprint.effectiveFrom}` : 'Choose a topic and practise its questions.'}>{category?.title ?? 'Topics'}</Title>
