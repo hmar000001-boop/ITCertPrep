@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0087",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "e639aa634e0b3222eef0d0273d929f258b960e27f700ae7b02dae2912d6ae7ff",
+  "revisedRecordSha256": "705c743e360941fc734e8af0d051a6130dca60211843d19fe368f309ef1bb93d",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "parallel-tool-use",
+      "structured-outputs",
+      "models-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "parallel-tool-use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+      "sourceId": "models-overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0087",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer must control how Claude uses the supplied tools. The requirement is specifically about tool choice tool. Which configuration is the BEST fit. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "tool_choice tool forces Claude to use a particular named tool."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “tool_choice tool forces Claude to use a particular named tool.”. This is more restrictive than auto or any. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0087",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0087",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A selected model/API combination rejects `tool_choice` values that force a named tool. The application only needs schema-valid arguments when Claude chooses to call a tool; it does not need to force a tool call. Which configuration is appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use `tool_choice: { \"type\": \"tool\", \"name\": \"lookup\" }` regardless of model support."
+      },
+      {
+        "id": "B",
+        "text": "Use an allowed non-forcing choice such as `tool_choice: { \"type\": \"auto\" }` and set `strict: true` on the tool schema."
+      },
+      {
+        "id": "C",
+        "text": "Use `tool_choice: { \"type\": \"any\" }` because it is guaranteed to be supported by all model families."
+      },
+      {
+        "id": "D",
+        "text": "Remove the schema and require Claude to place arbitrary JSON in its text response."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "When a model/API combination does not support forced named-tool selection, do not send the rejected `tool`/`any` choice. If the goal is schema-constrained inputs without forcing a call, use a supported non-forcing choice such as `auto` and strict schema validation. Strictness does not itself force tool use.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0087",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "parallel-tool-use",
+      "structured-outputs",
+      "models-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the scenario explicitly states that this model/API combination rejects forced named-tool choice.",
+      "B": "Correct: `auto` leaves the call decision open while `strict: true` constrains arguments when a call occurs.",
+      "C": "Incorrect: support for forced choices is model-dependent and not universal.",
+      "D": "Incorrect: removing the schema discards the required input-shape validation."
+    }
+  }
+}

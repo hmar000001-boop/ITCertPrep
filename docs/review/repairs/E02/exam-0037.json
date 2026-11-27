@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0037",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "e46de23b6e24267f621c2ab05a6bfe15c6a59140985119fcc8aa8782fded91f8",
+  "revisedRecordSha256": "99f672a87d77ac2550112ff9a28f0dacaa7f7917d7cd2410a9e7228b2e328390",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "tool-use-loop",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "tool-use-loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0037",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A Messages API response contains several tool_use blocks for independent functions. Which behavior can the model request in one assistant turn? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Claude may request multiple tools in one turn when parallel tool use is enabled."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Claude may request multiple tools in one turn when parallel tool use is enabled.”. Applications can disable this behavior with disable_parallel_tool_use when needed. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0037",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0037",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A Messages API response contains three independent `tool_use` blocks for read-only lookups. What should the client do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Execute only the first block because a response can contain at most one tool-use block."
+      },
+      {
+        "id": "B",
+        "text": "Execute the independent calls, then return their results as `tool_result` blocks in a subsequent user message, matching each `tool_use_id`."
+      },
+      {
+        "id": "C",
+        "text": "Concatenate all three tool inputs into one `tool_result` without preserving IDs."
+      },
+      {
+        "id": "D",
+        "text": "Wait for `message_stop` and assume the API has executed the client-side tools."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "A response can contain multiple tool-use blocks. The client can execute independent read-only calls safely and must send corresponding tool results with matching IDs in the next user message. Combining results without IDs breaks correlation; the API does not execute client-side tools automatically.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0037",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop",
+      "messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a response can contain multiple tool-use blocks.",
+      "B": "Correct: independent calls can be executed and each result must be correlated by its corresponding tool-use ID in a subsequent user message.",
+      "C": "Incorrect: a combined result without IDs cannot be reliably matched to the requested calls.",
+      "D": "Incorrect: `message_stop` closes the response; it does not execute client-side tools."
+    }
+  }
+}

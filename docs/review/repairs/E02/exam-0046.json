@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0046",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "68ae103832910e5ba08e6932a5abb798f76bb272b68e141f78b733f97a2b0e1f",
+  "revisedRecordSha256": "ec31950a5b268868fc1b93ba9daa2889343c985740370f4f9c9b17dd78493654",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "agent-sdk-permissions"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    }
+  ],
+  "before": {
+    "id": "exam-0046",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A specialist task generates verbose logs and should not inherit the main agent’s full working context. Which subagent behavior provides that isolation? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A subagent starts with a clean context and sees the prompt assigned to it rather than the full lead-agent history."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “A subagent starts with a clean context and sees the prompt assigned to it rather than the full lead-agent history.”. This is a major reason to isolate noisy work. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0046",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0046",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A parent agent delegates a read-only dependency audit to a subagent. The worker must not modify files and should not inherit unrelated write-capable tools. What should the parent do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the subagent a narrowly scoped prompt and a restricted tool set appropriate to the read-only task."
+      },
+      {
+        "id": "B",
+        "text": "Give it every parent tool and rely only on a sentence saying “do not write”."
+      },
+      {
+        "id": "C",
+        "text": "Ask the worker to modify the repository and revert any changes afterward."
+      },
+      {
+        "id": "D",
+        "text": "Pass the complete parent transcript and all secrets so that it can infer the task context."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Subagents can be given focused prompts and task-appropriate tool restrictions. Least privilege should be enforced through the tool configuration rather than relying only on natural-language instructions. Unnecessary tools, writes, full transcripts, and secrets increase risk without helping a read-only audit.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0046",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "agent-sdk-permissions"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: focused prompts and restricted tool sets implement least privilege for the read-only task.",
+      "B": "Incorrect: a natural-language prohibition alone is weaker than limiting available capabilities.",
+      "C": "Incorrect: writing and reverting files introduces needless side effects for a read-only audit.",
+      "D": "Incorrect: unrelated transcript and secrets are unnecessary and increase exposure."
+    }
+  }
+}

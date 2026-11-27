@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0002",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "3ec0a8c07426a3116dda3fdf23adc3120390a418f89926a22dbefd7e20798655",
+  "revisedRecordSha256": "1656158049671f3f5c5e8d8884fa37db19e17ff150fb4443611def435ded9cf6",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "security-safety/deterministic-guardrails-least-privilege",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks",
+      "agent-sdk-permissions",
+      "prompt-injection-defense"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    },
+    {
+      "sourceId": "prompt-injection-defense",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+    }
+  ],
+  "before": {
+    "id": "exam-0002",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent only needs a destructive action for one narrow workflow. Which permission principle should govern the agent? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "An agent should have only the autonomy needed by the task rather than unrestricted authority."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “An agent should have only the autonomy needed by the task rather than unrestricted authority.”. Task scope and permissions should remain aligned. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0002",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0002",
+    "topicId": "security-safety",
+    "sectionId": "deterministic-guardrails-least-privilege",
+    "type": "single-choice",
+    "prompt": "A customer-support agent can issue account credits, but only a supervisor may approve credits above $100. A prompt tells Claude to “be careful.” Which control enforces the threshold even if an untrusted ticket asks the agent to ignore the policy? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a longer system prompt explaining the credit policy and rely on Claude to follow it."
+      },
+      {
+        "id": "B",
+        "text": "Validate the amount and authorization in application code or a deterministic pre-action hook, blocking any over-limit call without supervisor approval."
+      },
+      {
+        "id": "C",
+        "text": "Expose the credit tool without constraints and review the conversation transcript after the credit is issued."
+      },
+      {
+        "id": "D",
+        "text": "Hide the policy in a user message so it can be changed when a customer disputes a decision."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The limit must be enforced outside the model’s discretion: validate the requested amount and authorization before the side effect and deny the call when approval is absent. Prompt wording is useful context but not a deterministic access control. Post-action review is too late, and user-supplied text must not redefine authorization.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0002",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks",
+      "agent-sdk-permissions",
+      "prompt-injection-defense"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: instructions can guide behavior but cannot guarantee enforcement against adversarial or mistaken model decisions.",
+      "B": "Correct: a deterministic check at the action boundary prevents an unauthorized credit from executing.",
+      "C": "Incorrect: a transcript review detects a violation after the side effect and does not enforce the threshold.",
+      "D": "Incorrect: a customer-provided message is untrusted input and cannot become the authority for the authorization policy."
+    }
+  }
+}

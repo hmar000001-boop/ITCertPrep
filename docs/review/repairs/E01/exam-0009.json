@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0009",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "391b146a04d53c4d58f91be4b9d742a2ae536cb35adf5a02a07ed82b63c4b0ec",
+  "revisedRecordSha256": "a8a007aa323a22787ca1673bbd711e4f8399cbe342d43bfe451db2fad2276554",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0009",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about workflow determinism: This avoids giving the model unnecessary authority over orchestration. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Predefined workflows are appropriate when the application can encode the sequence and branching logic directly."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Predefined workflows are appropriate when the application can encode the sequence and branching logic directly.”. This avoids giving the model unnecessary authority over orchestration. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0009",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0009",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A claims process allows the model to classify incoming evidence, but the subsequent amount calculation, approval check, and payment submission must always run in a fixed audited order. Which design best satisfies both needs? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the model choose whether to calculate, approve, or submit payment based on its confidence."
+      },
+      {
+        "id": "B",
+        "text": "Run all processing steps concurrently and reconcile conflicting payment writes afterward."
+      },
+      {
+        "id": "C",
+        "text": "Replace the controlled payment path with a free-form assistant response."
+      },
+      {
+        "id": "D",
+        "text": "Use an agent only for evidence classification, then pass its structured result into a deterministic payment workflow."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The design separates uncertain classification from deterministic, high-impact business actions. The agent handles the judgment-based classification; code owns the amount calculation, approval and payment sequence. Letting the model choose whether to enforce approvals or running side effects concurrently violates the stated requirements.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0009",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the model must not decide whether mandatory controls run.",
+      "B": "Incorrect: payment-side effects must follow ordered authorization, not concurrent mutation.",
+      "C": "Incorrect: a free-form answer cannot enforce the controlled business process.",
+      "D": "Correct: agentic reasoning is limited to classification; deterministic code owns the audited payment path."
+    }
+  }
+}

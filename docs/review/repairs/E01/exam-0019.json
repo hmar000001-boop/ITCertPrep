@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0019",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7a49e8ba0a0ec7baf8eca5ae0f3af9e5c07cc46422a677f586fad441af912c37",
+  "revisedRecordSha256": "3eaa52c88ca4d2a9debbd95dcbd9bc1c38504df14ef7c90e7bd2e52dc7571194",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0019",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about run turn limit: A turn limit is an operational control against runaway loops. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Agentic execution can be bounded by a maximum number of turns."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Agentic execution can be bounded by a maximum number of turns.”. A turn limit is an operational control against runaway loops. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0019",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0019",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A repository agent should stop after at most six tool-use round trips, even if Claude has not yet completed the requested task. Which Agent SDK option expresses that loop bound? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`max_output_tokens`, because it counts the total number of tool-use turns."
+      },
+      {
+        "id": "B",
+        "text": "`tool_choice: {type: \"none\"}`, because it allows six tool calls and then ends the session."
+      },
+      {
+        "id": "C",
+        "text": "`stop_sequence`, because it counts how many tools the model has invoked."
+      },
+      {
+        "id": "D",
+        "text": "`max_turns`, because it caps the number of agent-loop turns."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "`max_turns` is the Agent SDK control for limiting the agent loop to a maximum number of turns. `max_output_tokens` limits generated output tokens, `tool_choice` controls whether/how tools may be selected in a Messages API request, and `stop_sequence` is a generation stopping condition rather than an SDK turn counter.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0019",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: output tokens measure generated content, not the SDK’s agent-loop turn count.",
+      "B": "Incorrect: `tool_choice` is a Messages API tool-selection control and does not encode a six-turn cap.",
+      "C": "Incorrect: stop sequences match generated text and do not count tool-use round trips.",
+      "D": "Correct: `max_turns` is the Agent SDK loop-turn limit."
+    }
+  }
+}

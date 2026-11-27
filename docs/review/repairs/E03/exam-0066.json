@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0066",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "b44a53d8fa112db822a7de3573d7bf58f0ce10cfe2a7754ba25c27d84f224aed",
+  "revisedRecordSha256": "24f89dec83cf0889b69f82ed7db094009efe35492822a171eb38b6587d7de89c",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-auth",
+      "code-settings"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-auth",
+      "url": "https://platform.claude.com/docs/en/api/overview#authentication"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    }
+  ],
+  "before": {
+    "id": "exam-0066",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including develop stage. Which statement BEST matches the blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Develop is an explicit stage in the systems life cycle named by the blueprint."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Develop is an explicit stage in the systems life cycle named by the blueprint.”. It covers creation and engineering of the solution. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0066",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0066",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team’s development environment uses a test API key and staging uses a separate staging key. A developer proposes placing both keys in `CLAUDE.md` so Claude can select one. What should the team do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep credentials outside shared instruction files and inject the appropriate secret through the environment’s secure secret mechanism."
+      },
+      {
+        "id": "B",
+        "text": "Commit both keys to the repository but tell Claude not to print them."
+      },
+      {
+        "id": "C",
+        "text": "Place the production key in a prompt and request that it remain confidential."
+      },
+      {
+        "id": "D",
+        "text": "Use one public key for all environments to avoid configuration differences."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Credentials should be supplied through controlled secret-management mechanisms and not stored in shared prompts or repository files. Each environment can use its own secret without exposing keys to source control or the model context.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0066",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-auth",
+      "code-settings"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: secrets belong in a controlled environment/secret store and should not be part of shared instructions.",
+      "B": "Incorrect: committing credentials exposes them to every repository reader and history.",
+      "C": "Incorrect: prompts are not a secret store and may be included in model context.",
+      "D": "Incorrect: a public shared key is not a secure credential strategy."
+    }
+  }
+}

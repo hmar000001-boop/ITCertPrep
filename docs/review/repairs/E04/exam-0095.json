@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0095",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "8fa68d0eb3e61e5abd3386e1a2919914c316c63b8270ae34f8f88f280342c980",
+  "revisedRecordSha256": "13e6ecc407be18fbae6010710b3b0bd8fc928a9a72aabdebc490f4a43e395a0c",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "B"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "B"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    }
+  ],
+  "before": {
+    "id": "exam-0095",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "multiple-response",
+    "prompt": "A production engineering team is reviewing a change involving small refactor. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "REST APIs use HTTP resources and methods to expose application functionality."
+      },
+      {
+        "id": "B",
+        "text": "Small-scale refactoring changes a limited part of a codebase while preserving intended behavior."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Small-scale refactoring changes a limited part of a codebase while preserving intended behavior.” and “REST APIs use HTTP resources and methods to expose application functionality.”. It is appropriate when the design improvement is localized. Claude integrations commonly communicate through HTTP-based APIs. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0095",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0095",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "multiple-response",
+    "prompt": "An integration handler retries every failed Claude API request indefinitely, including malformed requests and authentication failures. Which TWO corrections make the handler more resilient? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat non-retryable client errors such as invalid request or authentication failures as conditions to correct, not blindly replay."
+      },
+      {
+        "id": "B",
+        "text": "Use bounded retries for transient conditions such as rate limits/overload, honoring retry guidance and backoff."
+      },
+      {
+        "id": "C",
+        "text": "Retry all 400 and 401 errors without changing the request or credentials."
+      },
+      {
+        "id": "D",
+        "text": "Ignore request IDs and error types because every failure has the same recovery action."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B distinguish permanent/client-side faults from transient service or rate-limit conditions. Invalid request and authentication failures require correcting the request or credentials; transient 429/overload conditions may merit bounded retries that honor server guidance. Treating every status identically creates loops and hides root causes.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0095",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: fix a malformed request or invalid credentials rather than replaying the same failing request.",
+      "B": "Correct: bounded retries with backoff/retry guidance are suitable for retryable transient failures.",
+      "C": "Incorrect: unchanged 400/401 requests will continue to fail and can create noisy loops.",
+      "D": "Incorrect: status, error type and request ID are valuable for selecting recovery and diagnosing the failure."
+    }
+  }
+}

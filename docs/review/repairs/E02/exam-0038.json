@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0038",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "5383e24d2e248416590acfb81c39a97eb56a68eb8f6213de233f4c79858d5db7",
+  "revisedRecordSha256": "aeb677df4d37845bab45346fd5d5d4d78113a0eb794fbcb85209cd36f0d72c0c",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "legacy-docs-en-claude-api-primer-9f4c71",
+      "url": "https://platform.claude.com/docs/en/claude_api_primer"
+    },
+    {
+      "sourceId": "legacy-ld-with-claude-handling-stop-reasons-78cb16",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    }
+  ],
+  "before": {
+    "id": "exam-0038",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about natural loop termination: The application should inspect stop_reason rather than assume every response needs another tool call. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "A client-side tool loop can terminate when Claude returns a non-tool terminal reason such as end_turn."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “A client-side tool loop can terminate when Claude returns a non-tool terminal reason such as end_turn.”. The application should inspect stop_reason rather than assume every response needs another tool call. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0038",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0038",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A client tool loop receives a successful Messages response with `stop_reason: \"end_turn\"` and no `tool_use` blocks. What should the loop do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Execute the last tool again because every response requires another tool cycle."
+      },
+      {
+        "id": "B",
+        "text": "Resend the same request until the API returns `tool_use`."
+      },
+      {
+        "id": "C",
+        "text": "Treat the model turn as complete and stop dispatching tools for this turn."
+      },
+      {
+        "id": "D",
+        "text": "Assume the response is truncated and discard it because `end_turn` signals a transport interruption."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "`end_turn` indicates that Claude has finished its turn. A client tool loop should not dispatch another tool unless the response requests one. Re-running the last tool or resending the prompt would create unnecessary work; `end_turn` is not a transport error.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0038",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: repeating the last tool call creates an unnecessary duplicate side effect.",
+      "B": "Incorrect: `end_turn` already signals that the model turn is complete.",
+      "C": "Correct: stop the client tool loop for this turn when Claude has finished without requesting a tool.",
+      "D": "Incorrect: `end_turn` is a normal completion reason, not a transport truncation signal."
+    }
+  }
+}

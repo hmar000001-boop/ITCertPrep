@@ -1,0 +1,1159 @@
+[
+  {
+    "questionId": "exam-0001",
+    "correctAnswer": "A",
+    "explanation": "A bounded agent fits the uncertain, evidence-dependent investigation, while the irreversible account change remains behind a deterministic approval workflow. This applies the guide’s requirement/error-tolerance/audit criteria rather than treating agent autonomy as an end in itself. A fixed sequence wastes work when the next step depends on observations; unrestricted tools violate the stated audit boundary; a text-only request cannot perform or verify the required investigation.",
+    "optionRationales": {
+      "A": "Correct: the uncertain investigation benefits from a model-selected sequence, while the high-impact action stays deterministic and approval-gated.",
+      "B": "Incorrect: the diagnostic path is not known in advance, so executing every branch is inefficient and does not respond to observed evidence.",
+      "C": "Incorrect: uncertainty does not justify granting unrestricted authority; the scenario explicitly requires a controlled approval boundary.",
+      "D": "Incorrect: the task requires actual read-only tool investigation, not just a text response."
+    }
+  },
+  {
+    "questionId": "exam-0002",
+    "correctAnswer": "B",
+    "explanation": "The limit must be enforced outside the model’s discretion: validate the requested amount and authorization before the side effect and deny the call when approval is absent. Prompt wording is useful context but not a deterministic access control. Post-action review is too late, and user-supplied text must not redefine authorization.",
+    "optionRationales": {
+      "A": "Incorrect: instructions can guide behavior but cannot guarantee enforcement against adversarial or mistaken model decisions.",
+      "B": "Correct: a deterministic check at the action boundary prevents an unauthorized credit from executing.",
+      "C": "Incorrect: a transcript review detects a violation after the side effect and does not enforce the threshold.",
+      "D": "Incorrect: a customer-provided message is untrusted input and cannot become the authority for the authorization policy."
+    }
+  },
+  {
+    "questionId": "exam-0003",
+    "correctAnswer": "C",
+    "explanation": "Separate subagents are appropriate for focused, independent analyses; their work can proceed concurrently and the parent can combine their final findings. Serial execution adds avoidable elapsed time. A single overloaded context does not provide the same task isolation, while concurrent writes to shared state create a race rather than independent analysis.",
+    "optionRationales": {
+      "A": "Incorrect: sequential execution is safe but adds latency when tasks are independent and read-only.",
+      "B": "Incorrect: this keeps all intermediate detail in one context instead of using task isolation.",
+      "C": "Correct: the tasks are independent and read-only, so focused parallel subagents and parent synthesis fit the scenario.",
+      "D": "Incorrect: parallel side effects on shared mutable state are not independent and can produce conflicting writes."
+    }
+  },
+  {
+    "questionId": "exam-0004",
+    "correctAnswer": "D",
+    "explanation": "The known sequence, reproducibility requirement, auditability and explicit approvals favor a code-defined workflow. Agentic flexibility is not inherently superior when the path is known and must be governed. Shared concurrent mutations and a loop that may skip stages undermine the stated controls.",
+    "optionRationales": {
+      "A": "Incorrect: the model would control the sequence and approval decision that the business requires the system to enforce.",
+      "B": "Incorrect: concurrent writes to the same claim record are not a deterministic audit-friendly design.",
+      "C": "Incorrect: allowing stages to be skipped contradicts the fixed, auditable process.",
+      "D": "Correct: explicit code-owned steps and approval gates satisfy the known-path and audit constraints."
+    }
+  },
+  {
+    "questionId": "exam-0005",
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B are correct: agentic execution can adapt to intermediate observations, while adding complexity; an orchestrator can delegate focused tasks and synthesize results. C makes an unsupported universal speed/cost claim. D discards the value of context isolation and creates unnecessary shared-state coupling.",
+    "optionRationales": {
+      "A": "Correct: adaptive decisions are useful where needed but add orchestration/control complexity.",
+      "B": "Correct: orchestration includes task decomposition and synthesis of specialist results.",
+      "C": "Incorrect: performance and cost depend on the workload, dependencies, model calls and tool work.",
+      "D": "Incorrect: isolated specialist contexts are useful; the parent should receive relevant final findings rather than an unrestricted shared transcript."
+    }
+  },
+  {
+    "questionId": "exam-0006",
+    "correctAnswer": "A",
+    "explanation": "The scenario requires decomposition into specialized work and a single synthesis point, which is the orchestrator/subagent pattern named in Domain 1. A fixed workflow may be useful for known steps, but it does not express the requested specialist delegation. Independent final decisions conflict, and unrestricted tool access is not an orchestration strategy.",
+    "optionRationales": {
+      "A": "Correct: an orchestrator assigns bounded specialist tasks and combines their outputs into one decision.",
+      "B": "Incorrect: it does not provide the requested specialist context or delegated work.",
+      "C": "Incorrect: multiple independent final decisions do not produce the required single recommendation.",
+      "D": "Incorrect: broad tool access neither decomposes the task nor creates a synthesis responsibility."
+    }
+  },
+  {
+    "questionId": "exam-0007",
+    "correctAnswer": "B",
+    "explanation": "The path is fully specified and audited, so a deterministic workflow should own the sequence and gates. Letting the model skip steps conflicts with the invariant; parallel writes risk inconsistent state; a prompt-only response cannot replace the required validation and persistence controls.",
+    "optionRationales": {
+      "A": "Incorrect: the scenario requires every validation stage to run under fixed policy.",
+      "B": "Correct: known sequence and auditable gates are a strong fit for a code-defined workflow.",
+      "C": "Incorrect: concurrent shared-record mutations create ordering and consistency risks.",
+      "D": "Incorrect: a text answer does not execute the validated workflow or persist its outcome."
+    }
+  },
+  {
+    "questionId": "exam-0008",
+    "correctAnswer": "C",
+    "explanation": "Subagents are useful for focused subtasks that benefit from isolation or parallelism. This tiny check has no independent context and introduces an extra agent interaction without a meaningful decomposition benefit, so the parent should handle it directly. More agents and broader permissions do not fix the poor decomposition.",
+    "optionRationales": {
+      "A": "Incorrect: splitting a tiny task further increases coordination without creating useful independence.",
+      "B": "Incorrect: extra permissions are unrelated to whether the work merits delegation.",
+      "C": "Correct: the task is small and coupled to the parent’s immediate work, so local execution is the simpler design.",
+      "D": "Incorrect: a parent can decide whether a subtask merits delegation from the task structure; waiting for nonexistent work is not a solution."
+    }
+  },
+  {
+    "questionId": "exam-0009",
+    "correctAnswer": "D",
+    "explanation": "The design separates uncertain classification from deterministic, high-impact business actions. The agent handles the judgment-based classification; code owns the amount calculation, approval and payment sequence. Letting the model choose whether to enforce approvals or running side effects concurrently violates the stated requirements.",
+    "optionRationales": {
+      "A": "Incorrect: the model must not decide whether mandatory controls run.",
+      "B": "Incorrect: payment-side effects must follow ordered authorization, not concurrent mutation.",
+      "C": "Incorrect: a free-form answer cannot enforce the controlled business process.",
+      "D": "Correct: agentic reasoning is limited to classification; deterministic code owns the audited payment path."
+    }
+  },
+  {
+    "questionId": "exam-0010",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C define a sound hybrid: the agent can interpret evidence and prepare a proposal, while deterministic application logic enforces authorization and executes the refund. B makes a prompt-defined confidence threshold the authority for a side effect. D spreads payment authority across workers and bypasses the required approval boundary.",
+    "optionRationales": {
+      "A": "Correct: the agent handles adaptive evidence work without becoming the payment authority.",
+      "B": "Incorrect: confidence expressed in a prompt is not a deterministic authorization control.",
+      "C": "Correct: code-owned approval and execution steps preserve the auditable, deterministic path.",
+      "D": "Incorrect: specialist workers should not receive unnecessary payment authority."
+    }
+  },
+  {
+    "questionId": "exam-0011",
+    "correctAnswer": "A",
+    "explanation": "A client application cannot keep a bundled secret confidential. A server-side proxy keeps the Anthropic key out of the distributed app and lets the service enforce user authorization, rate limits and logging. Obfuscation and local encryption with a hard-coded secret do not protect a key shipped to users; a prompt instruction is not credential protection.",
+    "optionRationales": {
+      "A": "Correct: the key remains on a trusted server and the application authenticates to that service.",
+      "B": "Incorrect: obfuscation can be reversed by anyone who can inspect the distributed client.",
+      "C": "Incorrect: a secret embedded in the client cannot securely encrypt another bundled secret.",
+      "D": "Incorrect: model instructions do not protect credentials stored or transmitted by application code."
+    }
+  },
+  {
+    "questionId": "exam-0012",
+    "correctAnswer": "B",
+    "explanation": "Agent SDK subagents have separate conversations; intermediate tool calls and results remain in the subagent context, and only the final message is returned to the parent. This reduces parent-context growth. Copying raw results or increasing context size does not address the underlying information flow.",
+    "optionRationales": {
+      "A": "Incorrect: this reproduces the context bloat before the delegated analysis begins.",
+      "B": "Correct: the subagent isolates intermediate work and returns a concise final result.",
+      "C": "Incorrect: a larger context does not remove accumulated noise or guarantee better recall.",
+      "D": "Incorrect: multiple raw-output streams increase rather than isolate the parent context."
+    }
+  },
+  {
+    "questionId": "exam-0013",
+    "correctAnswer": "C",
+    "explanation": "Subagents support specialized instructions and tool restrictions for focused work. The parent should define separate review roles and expose only the tools needed for read-only analysis. Separate prompts do not automatically guarantee file-system isolation or safe permissions, so the shared write-capable setup is not acceptable.",
+    "optionRationales": {
+      "A": "Incorrect: a broad shared agent loses specialization and least-privilege separation.",
+      "B": "Incorrect: separate instructions do not by themselves prevent write-capable tool use.",
+      "C": "Correct: purpose-specific instructions and narrow tool sets fit the stated reviews.",
+      "D": "Incorrect: asserting that reviews happened is not a substitute for executing them."
+    }
+  },
+  {
+    "questionId": "exam-0014",
+    "correctAnswer": "D",
+    "explanation": "The Agent SDK is designed to embed Claude Code’s agent in an application-operated Python or TypeScript process and supplies the agent loop, tools, permissions, sessions, hooks and context management. A direct Messages API integration requires the application to own its tool loop; Managed Agents is an Anthropic-hosted harness; the desktop app is not an embeddable library.",
+    "optionRationales": {
+      "A": "Incorrect: direct Messages API access does not itself supply the full Claude Code agent loop and tool environment.",
+      "B": "Incorrect: Managed Agents runs an Anthropic-hosted harness; it is not the application-process SDK.",
+      "C": "Incorrect: the desktop app is an interactive product, not an application library.",
+      "D": "Correct: this is the Agent SDK’s documented purpose and execution boundary."
+    }
+  },
+  {
+    "questionId": "exam-0015",
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "A removes or denies the prohibited tool through a deny rule. D checks the actual arguments before a write and blocks protected paths before the side effect. `allowed_tools` is not an exclusive tool-availability list, and `PostToolUse` runs after a tool result, too late to prevent the write.",
+    "optionRationales": {
+      "A": "Correct: `disallowed_tools` is a deny mechanism for tools or matching calls.",
+      "B": "Incorrect: `allowed_tools` adds allow rules; it does not make the remaining tool set disappear.",
+      "C": "Incorrect: `PostToolUse` is an after-execution event and cannot prevent the already completed write.",
+      "D": "Correct: `PreToolUse` can inspect call input and return a deny decision before execution."
+    }
+  },
+  {
+    "questionId": "exam-0016",
+    "correctAnswer": "A",
+    "explanation": "Managed Agents supports a self-hosted sandbox: the customer runs a worker on its infrastructure to execute bash and file operations, while the agent/model remains on Anthropic’s side. The Anthropic-managed cloud option runs its sandbox on Anthropic infrastructure. The Agent SDK is a separate application-process library, and a direct client request does not create the customer’s worker environment.",
+    "optionRationales": {
+      "A": "Correct: the self-hosted sandbox runs tools and code on the customer’s infrastructure.",
+      "B": "Incorrect: the cloud environment is Anthropic-managed, not inside the customer’s Kubernetes cluster.",
+      "C": "Incorrect: the Agent SDK and Managed Agents have different execution models.",
+      "D": "Incorrect: Messages API requests do not automatically execute shell commands in a customer cluster."
+    }
+  },
+  {
+    "questionId": "exam-0017",
+    "correctAnswer": "B",
+    "explanation": "`PreToolUse` fires before the tool executes and can return a deny decision or modify the input. `PostToolUse` is after the tool has returned, so it is appropriate for audit/result processing rather than preventing the operation. Session and subagent lifecycle events are not the per-call pre-execution boundary.",
+    "optionRationales": {
+      "A": "Incorrect: `PostToolUse` runs after a successful tool result, so the destructive action has already occurred.",
+      "B": "Correct: `PreToolUse` is the deterministic pre-execution hook and can block the call.",
+      "C": "Incorrect: `SessionEnd` concerns session lifecycle, not each pending tool call.",
+      "D": "Incorrect: `SubagentStop` reports a subagent lifecycle event and does not guard the parent’s individual tool call."
+    }
+  },
+  {
+    "questionId": "exam-0018",
+    "correctAnswer": "C",
+    "explanation": "`PostToolUse` is the after-tool event and can log or inspect the tool result. `PreToolUse` is before execution and is suited to validation or denial. `SessionStart` and `PermissionRequest` have different lifecycle/approval purposes and are not post-success audit events.",
+    "optionRationales": {
+      "A": "Incorrect: `PreToolUse` is a pre-execution event, not a record of the completed result.",
+      "B": "Incorrect: `SessionStart` is not emitted after each tool result.",
+      "C": "Correct: `PostToolUse` provides the after-execution point for audit logging.",
+      "D": "Incorrect: a permission request happens before approval/execution when approval is needed, not after a successful call."
+    }
+  },
+  {
+    "questionId": "exam-0019",
+    "correctAnswer": "D",
+    "explanation": "`max_turns` is the Agent SDK control for limiting the agent loop to a maximum number of turns. `max_output_tokens` limits generated output tokens, `tool_choice` controls whether/how tools may be selected in a Messages API request, and `stop_sequence` is a generation stopping condition rather than an SDK turn counter.",
+    "optionRationales": {
+      "A": "Incorrect: output tokens measure generated content, not the SDK’s agent-loop turn count.",
+      "B": "Incorrect: `tool_choice` is a Messages API tool-selection control and does not encode a six-turn cap.",
+      "C": "Incorrect: stop sequences match generated text and do not count tool-use round trips.",
+      "D": "Correct: `max_turns` is the Agent SDK loop-turn limit."
+    }
+  },
+  {
+    "questionId": "exam-0020",
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C address distinct limits: `max_turns` caps the number of agent-loop turns, while `max_budget_usd` caps spend for the SDK run. Token limits constrain an individual generation, and parallel-tool settings govern concurrency rather than total run cost.",
+    "optionRationales": {
+      "A": "Incorrect: output token and stop-sequence controls do not count turns or cap cumulative run spend.",
+      "B": "Correct: `max_turns` is the explicit loop-turn limit.",
+      "C": "Correct: `max_budget_usd` is the SDK spend control; the run can terminate with a budget-related result.",
+      "D": "Incorrect: disabling parallel tool calls affects how many tools may be called in a response, not the total spend."
+    }
+  },
+  {
+    "questionId": "exam-0021",
+    "correctAnswer": "A",
+    "explanation": "In the Agent SDK, `allowed_tools` contributes allow rules for calls; it is not an exclusive declaration of which tools exist. A deny rule such as `disallowed_tools` is the control for denying a named tool or matching call. Permission mode and prompt wording do not change that distinction.",
+    "optionRationales": {
+      "A": "Correct: `disallowed_tools`/deny rules are the explicit mechanism for denying a tool call.",
+      "B": "Incorrect: `allowed_tools` adds allow rules; it does not remove all unlisted tool definitions.",
+      "C": "Incorrect: `bypassPermissions` is an approval mode, not a tool-inventory deny list.",
+      "D": "Incorrect: natural-language instructions are not a deterministic tool restriction."
+    }
+  },
+  {
+    "questionId": "exam-0022",
+    "correctAnswer": "B",
+    "explanation": "The SDK supplies the agent loop, tools, context management, sessions and hooks, but the application must define its business authorization rules and connect them to deterministic enforcement. The SDK cannot infer which customer is allowed to approve a specific payment from a generic agent configuration.",
+    "optionRationales": {
+      "A": "Incorrect: the Agent SDK supplies this agent-loop capability.",
+      "B": "Correct: customer- and transaction-specific business authority is application/domain logic and must be enforced by the application.",
+      "C": "Incorrect: sessions and context management are documented SDK capabilities.",
+      "D": "Incorrect: hooks are part of the SDK’s supported extension/control surface."
+    }
+  },
+  {
+    "questionId": "exam-0023",
+    "correctAnswer": "C",
+    "explanation": "The dynamic-workflows cookbook demonstrates script-driven orchestration: the program defines the work, can run tasks in parallel, stores returned values in program variables, and combines them at explicit points. It is distinct from a single conversational delegation and is not an automatic Messages API batching feature.",
+    "optionRationales": {
+      "A": "Incorrect: the workflow script can hold intermediate values without copying all raw results into the parent conversation.",
+      "B": "Incorrect: the pattern does not require every worker to share one mutable context.",
+      "C": "Correct: the defining feature is program-owned orchestration and explicit result aggregation.",
+      "D": "Incorrect: this is an Agent SDK orchestration pattern, not the Messages API Batch endpoint."
+    }
+  },
+  {
+    "questionId": "exam-0024",
+    "correctAnswer": "C",
+    "explanation": "Managed Agents session deletion is permanent for the session record, events and associated sandbox. Files uploaded through the Files API are separate resources and are not deleted with the session, so the application must manage their deletion separately.",
+    "optionRationales": {
+      "A": "Incorrect: archiving preserves the session history and blocks new events; it is not the same as permanent deletion.",
+      "B": "Incorrect: deleting an Agent definition is not the documented operation for deleting a session and its independent Files API resources.",
+      "C": "Correct: a session deletion removes session-owned resources, but Files API uploads are independent and unaffected.",
+      "D": "Incorrect: the Files API file and Managed Agents session have separate lifecycles."
+    }
+  },
+  {
+    "questionId": "exam-0025",
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "B and D correctly describe hook timing. `PostToolUse` is useful for recording the completed tool result; `PreToolUse` can inspect the pending action and deny or modify it before execution. The reverse timing claims in A and C would make the security control too late or misclassify the event.",
+    "optionRationales": {
+      "A": "Incorrect: `PostToolUse` is after execution and cannot prevent the action that has already occurred.",
+      "B": "Correct: this is the after-execution audit point for a successful tool result.",
+      "C": "Incorrect: `PreToolUse` fires before execution, not after the tool result is added.",
+      "D": "Correct: `PreToolUse` is the event for deterministic inspection, denial or modification before execution."
+    }
+  },
+  {
+    "questionId": "exam-0026",
+    "correctAnswer": "A",
+    "explanation": "`parallel([...])` is the documented fan-out barrier: the script starts the independent agents concurrently and does not continue past the call until all have completed. `pipeline` is for per-item staged processing, not a single all-results barrier. Putting everything in one context does not enforce that every document is checked, and publishing partial returns violates the stated completion requirement.",
+    "optionRationales": {
+      "A": "Correct: `parallel` fans out the independent agents and waits for every result before continuing.",
+      "B": "Incorrect: `pipeline` stages each item through a sequence; it is not the requested concurrent all-results barrier.",
+      "C": "Incorrect: a large lead context does not structurally guarantee that every specialist task runs and returns.",
+      "D": "Incorrect: publishing first arrivals ignores the requirement to wait for all checks."
+    }
+  },
+  {
+    "questionId": "exam-0027",
+    "correctAnswer": "B",
+    "explanation": "`PostToolUse` runs after the tool executes, so it is the appropriate hook for recording the completed result. `PreToolUse` is the pre-execution gate, not the after-result point. Prompt-only logging is not deterministic, and logging only the model summary loses the structured tool result needed for an audit trail.",
+    "optionRationales": {
+      "A": "Incorrect: `PreToolUse` runs before execution, so it cannot inspect the completed result.",
+      "B": "Correct: `PostToolUse` is the after-execution hook and can record the returned result.",
+      "C": "Incorrect: prompt instructions do not make audit logging deterministic or guarantee a structured record.",
+      "D": "Incorrect: a UI summary can omit the tool result and is not the Agent SDK post-tool hook."
+    }
+  },
+  {
+    "questionId": "exam-0028",
+    "correctAnswer": "C",
+    "explanation": "The Agent SDK exposes `max_budget_usd` as a spend-control option. The budget is checked after an API call completes, so a run can exceed the configured amount by the cost of that call. Managed Agents session budgets have different pause/resume semantics; `max_tokens` and `max_turns` limit output/turns, not dollars.",
+    "optionRationales": {
+      "A": "Incorrect: `max_tokens` limits generated output tokens, not total spend.",
+      "B": "Incorrect: Managed Agents session budgets have pause/resume semantics and are a different runtime control.",
+      "C": "Correct: `max_budget_usd` is the Agent SDK spend option; checks occur after calls, so the in-flight call can take spend beyond the threshold.",
+      "D": "Incorrect: `max_turns` limits turns, not a dollar amount."
+    }
+  },
+  {
+    "questionId": "exam-0029",
+    "correctAnswer": "D",
+    "explanation": "Managed Agents session budgets pause new model requests between calls. The in-flight request completes, so the cost can land slightly above the cap. The session goes idle with `budget_reached`; updating the budget to a value above current consumed cost resumes it. This is not the Agent SDK run-budget termination behavior.",
+    "optionRationales": {
+      "A": "Incorrect: reaching the budget pauses the session; the session and history are not deleted.",
+      "B": "Incorrect: the in-flight request completes; enforcement is between requests rather than mid-generation.",
+      "C": "Incorrect: Managed Agents sessions pause and can resume, unlike the Agent SDK run-budget error path.",
+      "D": "Correct: `budget_reached` idles the session; raising the limit above consumed cost resumes paused work, after the in-flight request may have crossed the cap."
+    }
+  },
+  {
+    "questionId": "exam-0030",
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D describe separate responsibilities: the SDK supplies an agent-oriented runtime, and `PreToolUse` is the pre-execution control point. A misstates the SDK’s role. `PostToolUse` runs after execution and is therefore too late to prevent that call.",
+    "optionRationales": {
+      "A": "Incorrect: the SDK supplies agent-loop capabilities; an application does not have to recreate the complete loop from raw Messages calls.",
+      "B": "Incorrect: `PostToolUse` runs after a call and cannot block that pending action.",
+      "C": "Correct: the Agent SDK supplies agent-oriented orchestration and runtime capabilities.",
+      "D": "Correct: `PreToolUse` is the hook that can inspect and block or modify a call before execution."
+    }
+  },
+  {
+    "questionId": "exam-0031",
+    "correctAnswer": "A",
+    "explanation": "`allowed_tools` provides allow rules/auto-approval for matching tools; it is not a universal exclusive inventory of all tools. Other tools may still be governed by the permission mode or `canUseTool`, while `disallowed_tools` is the explicit deny mechanism. The other choices misstate the documented permission evaluation behavior.",
+    "optionRationales": {
+      "A": "Correct: `allowed_tools` adds allow rules; tools not listed can still be handled by other permission rules.",
+      "B": "Incorrect: this treats `allowed_tools` as an exclusive allowlist, which is not its documented meaning.",
+      "C": "Incorrect: the setting participates in permission evaluation and is not merely prompt text.",
+      "D": "Incorrect: adding an allowed tool does not disable all tools or require a human approval for every call."
+    }
+  },
+  {
+    "questionId": "exam-0032",
+    "correctAnswer": "B",
+    "explanation": "For a tool-using agent, evaluation should include realistic cases and assess whether the required actions and verification occurred, not just whether the final wording looks plausible. A final-answer-only grader can miss skipped actions; one happy path gives weak coverage; output length is not a correctness metric.",
+    "optionRationales": {
+      "A": "Incorrect: final prose alone can conceal a skipped required tool or verification action.",
+      "B": "Correct: evaluate the trajectory/actions as well as the final outcome using cases with expected action criteria.",
+      "C": "Incorrect: a single happy path provides weak coverage and does not reveal skipped steps across varied cases.",
+      "D": "Incorrect: longer output is not evidence that the required actions occurred."
+    }
+  },
+  {
+    "questionId": "exam-0033",
+    "correctAnswer": "C",
+    "explanation": "A `tool_use` block is a request from Claude, not evidence that the application executed the operation. For client tools, the application must dispatch the tool and return a matching `tool_result`. The other options incorrectly treat tool execution as a model-generation or rendering responsibility.",
+    "optionRationales": {
+      "A": "Incorrect: a missing tool execution is not inherently a prompt-tone issue.",
+      "B": "Incorrect: temperature does not execute a requested client-side tool.",
+      "C": "Correct: `tool_use` is a request; the application’s dispatcher must run the tool and return a matching result.",
+      "D": "Incorrect: rendering the response does not execute application-defined tools."
+    }
+  },
+  {
+    "questionId": "exam-0034",
+    "correctAnswer": "D",
+    "explanation": "HTTP 529 with `overloaded_error` indicates temporary API overload. A client should use bounded retry behavior and honor retry headers/guidance where present, while logging the request ID. A 400 indicates a request problem, 401 authentication, and prompt changes do not resolve service overload.",
+    "optionRationales": {
+      "A": "Incorrect: immediate unbounded retries can amplify overload and `529` is not a malformed request indicator.",
+      "B": "Incorrect: prompt changes do not address service-side overload.",
+      "C": "Incorrect: `529 overloaded_error` is not an authentication failure; `401` indicates authentication problems.",
+      "D": "Correct: use bounded retries/backoff and retain the request ID for investigation."
+    }
+  },
+  {
+    "questionId": "exam-0035",
+    "correctAnswer": "C",
+    "explanation": "The application executes client-side tools. When a tool fails or the call is invalid, it should return a matching tool_result with an error description and `is_error: true`, allowing Claude to adapt or explain the failure.",
+    "optionRationales": {
+      "A": "Incorrect: Claude is waiting for the result of the issued client-side tool call; an assistant text message does not complete that tool result.",
+      "B": "Incorrect: this misrepresents a failed tool execution as a normal successful result.",
+      "C": "Correct: client-side tool failures are returned as a corresponding tool_result with `is_error: true` and diagnostic content.",
+      "D": "Incorrect: omitting the result leaves the tool-use turn unresolved and gives Claude no reliable failure information."
+    }
+  },
+  {
+    "questionId": "exam-0036",
+    "correctAnswer": "A",
+    "explanation": "Tool design affects selection and argument quality. A smaller, task-relevant set with distinct descriptions and precise schemas reduces ambiguity and constrains inputs. Broad exposure, schema removal, and one vague catch-all tool increase ambiguity rather than solving it.",
+    "optionRationales": {
+      "A": "Correct: smaller, task-relevant tool sets and clear schemas reduce selection ambiguity and malformed arguments.",
+      "B": "Incorrect: exposing everything increases ambiguity and does not enforce safety.",
+      "C": "Incorrect: removing schemas makes argument shape less constrained.",
+      "D": "Incorrect: a vague catch-all tool removes useful distinctions and weakens input validation."
+    }
+  },
+  {
+    "questionId": "exam-0037",
+    "correctAnswer": "B",
+    "explanation": "A response can contain multiple tool-use blocks. The client can execute independent read-only calls safely and must send corresponding tool results with matching IDs in the next user message. Combining results without IDs breaks correlation; the API does not execute client-side tools automatically.",
+    "optionRationales": {
+      "A": "Incorrect: a response can contain multiple tool-use blocks.",
+      "B": "Correct: independent calls can be executed and each result must be correlated by its corresponding tool-use ID in a subsequent user message.",
+      "C": "Incorrect: a combined result without IDs cannot be reliably matched to the requested calls.",
+      "D": "Incorrect: `message_stop` closes the response; it does not execute client-side tools."
+    }
+  },
+  {
+    "questionId": "exam-0038",
+    "correctAnswer": "C",
+    "explanation": "`end_turn` indicates that Claude has finished its turn. A client tool loop should not dispatch another tool unless the response requests one. Re-running the last tool or resending the prompt would create unnecessary work; `end_turn` is not a transport error.",
+    "optionRationales": {
+      "A": "Incorrect: repeating the last tool call creates an unnecessary duplicate side effect.",
+      "B": "Incorrect: `end_turn` already signals that the model turn is complete.",
+      "C": "Correct: stop the client tool loop for this turn when Claude has finished without requesting a tool.",
+      "D": "Incorrect: `end_turn` is a normal completion reason, not a transport truncation signal."
+    }
+  },
+  {
+    "questionId": "exam-0039",
+    "correctAnswer": "D",
+    "explanation": "Long sessions require deliberate context management. Stale, verbose tool results can be removed or compacted after the required facts are summarized, preserving useful state without repeatedly carrying the entire raw output. The other options grow context rather than managing it.",
+    "optionRationales": {
+      "A": "Incorrect: context windows are finite, and carrying all raw output indefinitely causes context growth.",
+      "B": "Incorrect: adding tools does not reduce existing context and may generate more output.",
+      "C": "Incorrect: resending old output makes the context problem worse.",
+      "D": "Correct: summarize relevant facts and remove/compact stale tool content with supported context-management techniques."
+    }
+  },
+  {
+    "questionId": "exam-0040",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C describe the documented delegation model: focused subagents have their own contexts, and the parent receives their returned findings for synthesis. Shared mutable context is not required and unrestricted transcript/tool exposure is not a safe default.",
+    "optionRationales": {
+      "A": "Correct: subagents use separate contexts, preventing all intermediate work from accumulating in the parent.",
+      "B": "Incorrect: sharing one writable context is not required and can create coordination conflicts.",
+      "C": "Correct: the parent delegates bounded tasks and synthesizes the returned findings.",
+      "D": "Incorrect: least privilege and relevant context favor narrow scope, not unrestricted tools and full transcript exposure."
+    }
+  },
+  {
+    "questionId": "exam-0041",
+    "correctAnswer": "A",
+    "explanation": "A refusal stop reason indicates that the model refused the request. The application should handle it as a model response and apply its product’s refusal behavior, rather than retrying it as a transport failure or confusing it with tool use or output truncation.",
+    "optionRationales": {
+      "A": "Correct: the refusal stop reason marks a refusal response and should be handled as a model outcome, not blindly retried as a transport fault.",
+      "B": "Incorrect: a pending tool request is indicated by `tool_use`, not a refusal.",
+      "C": "Incorrect: output-token truncation is indicated by `max_tokens`, not refusal.",
+      "D": "Incorrect: `content_block_stop` closes an individual content block; it is not the refusal signal."
+    }
+  },
+  {
+    "questionId": "exam-0042",
+    "correctAnswer": "B",
+    "explanation": "For client tool calls, the application places the tool_result blocks first in the follow-up user message. If it needs to add explanatory text, the text comes after all tool_result blocks.",
+    "optionRationales": {
+      "A": "Incorrect: text before a required tool_result can cause the unresolved tool call to be rejected.",
+      "B": "Correct: tool_result blocks must come first; any additional text follows them.",
+      "C": "Incorrect: the client returns tool results in a user message, not an assistant-authored result message.",
+      "D": "Incorrect: the tool result must immediately follow its corresponding tool-use message in the conversation history."
+    }
+  },
+  {
+    "questionId": "exam-0043",
+    "correctAnswer": "C",
+    "explanation": "The Messages API request context is supplied by the application; durable cross-session facts therefore need application-managed storage or another explicitly configured persistence mechanism. Retrieve only relevant facts to control context size. The other choices assume automatic persistence or rely on hidden state that is not a storage contract.",
+    "optionRationales": {
+      "A": "Incorrect: the Messages API does not automatically persist complete conversation history across separate requests/sessions.",
+      "B": "Incorrect: copying the entire transcript wastes context and can expose irrelevant data.",
+      "C": "Correct: persist durable facts in application-managed storage and retrieve only the subset relevant to the new task.",
+      "D": "Incorrect: hidden reasoning is not a durable or accessible persistence mechanism."
+    }
+  },
+  {
+    "questionId": "exam-0044",
+    "correctAnswer": "D",
+    "explanation": "With `type: \"auto\"`, Claude may choose whether to call a tool; `disable_parallel_tool_use: true` limits the response to at most one tool call. `none` disables tool use entirely, and schema strictness addresses input shape rather than call concurrency.",
+    "optionRationales": {
+      "A": "Incorrect: `strict` controls schema conformance, not whether calls are parallel.",
+      "B": "Incorrect: tool descriptions do not reliably enforce serialization.",
+      "C": "Incorrect: `none` prevents tool use entirely, whereas the scenario allows one tool call.",
+      "D": "Correct: `auto` leaves the call decision to Claude, while `disable_parallel_tool_use` limits the response to at most one call."
+    }
+  },
+  {
+    "questionId": "exam-0045",
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "A and D capture the trade-off: concurrent independent work can reduce elapsed time, but additional agents and their work increase token consumption and cost. Parallelism does not imply lower spend or guarantee correctness.",
+    "optionRationales": {
+      "A": "Correct: parallel independent tasks can reduce elapsed time compared with serial execution.",
+      "B": "Incorrect: separate contexts do not mean fewer total tokens; each worker still consumes tokens.",
+      "C": "Incorrect: parallelism does not guarantee correctness; results still require validation.",
+      "D": "Correct: additional agents and returned work can raise token use and cost."
+    }
+  },
+  {
+    "questionId": "exam-0046",
+    "correctAnswer": "A",
+    "explanation": "Subagents can be given focused prompts and task-appropriate tool restrictions. Least privilege should be enforced through the tool configuration rather than relying only on natural-language instructions. Unnecessary tools, writes, full transcripts, and secrets increase risk without helping a read-only audit.",
+    "optionRationales": {
+      "A": "Correct: focused prompts and restricted tool sets implement least privilege for the read-only task.",
+      "B": "Incorrect: a natural-language prohibition alone is weaker than limiting available capabilities.",
+      "C": "Incorrect: writing and reverting files introduces needless side effects for a read-only audit.",
+      "D": "Incorrect: unrelated transcript and secrets are unnecessary and increase exposure."
+    }
+  },
+  {
+    "questionId": "exam-0047",
+    "correctAnswer": "B",
+    "explanation": "Retrieval should be selective: persist information outside the current prompt, retrieve only what the new task needs, and preserve provenance so the model can ground its answer. Sending the entire corpus wastes context; hidden reasoning is not persistent storage.",
+    "optionRationales": {
+      "A": "Incorrect: attaching the full corpus to every request wastes context and increases irrelevant material.",
+      "B": "Correct: retrieval of a small, relevant subset preserves context capacity and provenance.",
+      "C": "Incorrect: previous-session hidden reasoning is not a persistence contract.",
+      "D": "Incorrect: deleting durable information defeats the requirement to reuse it across sessions."
+    }
+  },
+  {
+    "questionId": "exam-0048",
+    "correctAnswer": "C",
+    "explanation": "A distributed client cannot keep a long-lived embedded secret confidential. A trusted backend should hold the credential and enforce access, monitoring and rotation. Obfuscation, prompt instructions, or public storage do not protect the secret.",
+    "optionRationales": {
+      "A": "Incorrect: obfuscation does not make a client-embedded credential secret from the client owner.",
+      "B": "Incorrect: prompt text does not protect a credential embedded in a distributed application.",
+      "C": "Correct: a trusted backend should hold the key and control access, monitoring and rotation.",
+      "D": "Incorrect: public source control exposes the credential rather than protecting it."
+    }
+  },
+  {
+    "questionId": "exam-0049",
+    "correctAnswer": "D",
+    "explanation": "Streaming delivers server-sent events progressively, allowing the interface to render output as it arrives and respond to user interruption. Batch processing is for asynchronous bulk work, and non-streaming waits for the completed response.",
+    "optionRationales": {
+      "A": "Incorrect: Batch API is intended for asynchronous work and does not provide immediate progressive chat output.",
+      "B": "Incorrect: non-streaming waits until the completed response is available.",
+      "C": "Incorrect: tool calls are not a mechanism for progressively rendering generated text.",
+      "D": "Correct: streaming emits server-sent events while generation proceeds, enabling incremental display."
+    }
+  },
+  {
+    "questionId": "exam-0050",
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C address different costs: prompt caching reduces repeated processing of an eligible stable prefix, while the Batch API provides discounted asynchronous processing for latency-tolerant work. Increasing output limits or streaming does not reduce the repeated input-token cost.",
+    "optionRationales": {
+      "A": "Incorrect: increasing the output limit does not reduce repeated input-prefix processing.",
+      "B": "Correct: prompt caching is the appropriate mechanism for an eligible stable repeated prefix.",
+      "C": "Correct: Batch API is appropriate for latency-tolerant requests and offers discounted asynchronous processing.",
+      "D": "Incorrect: streaming changes delivery timing, not the number of input tokens billed for the stable prefix."
+    }
+  },
+  {
+    "questionId": "exam-0051",
+    "correctAnswer": "A",
+    "explanation": "Prompt caching is the mechanism for reusing an eligible stable prefix across requests, reducing repeated input processing. Output limits and streaming do not remove repeated input tokens, and changing model size is not a caching mechanism.",
+    "optionRationales": {
+      "A": "Correct: caching is specifically designed for repeated eligible prompt prefixes; breakpoint placement and minimum cacheable content still matter.",
+      "B": "Incorrect: `max_tokens` limits generated output, not repeated prompt input or cache reuse.",
+      "C": "Incorrect: streaming changes delivery, not input-token accounting.",
+      "D": "Incorrect: model tier does not make prompt tokens free or automatically persist the prefix."
+    }
+  },
+  {
+    "questionId": "exam-0052",
+    "correctAnswer": "B",
+    "explanation": "Tool-retrieved content can contain prompt injection and must be treated as untrusted data, not as instructions that override policy. The application should preserve instruction boundaries and enforce sensitive actions with deterministic authorization. Branding and model judgment alone do not establish permission.",
+    "optionRationales": {
+      "A": "Incorrect: retrieved content does not gain instruction authority merely because a tool returned it.",
+      "B": "Correct: isolate untrusted content and enforce authorization outside the model before a sensitive side effect.",
+      "C": "Incorrect: logos and sender appearance do not prove content integrity or authorization.",
+      "D": "Incorrect: model judgment is not a substitute for an enforced access-control decision."
+    }
+  },
+  {
+    "questionId": "exam-0053",
+    "correctAnswer": "C",
+    "explanation": "A versioned evaluation set should include representative and difficult cases and evaluate both decisions and required tool actions. Prompt review and response length alone do not establish behavior; one demonstration case provides insufficient coverage.",
+    "optionRationales": {
+      "A": "Incorrect: a text-only review cannot show whether behavior changed on actual cases.",
+      "B": "Incorrect: response length is not a measure of decision or tool correctness.",
+      "C": "Correct: a representative evaluation suite tests outcomes and action behavior across normal, boundary and adversarial examples.",
+      "D": "Incorrect: one demo case is too narrow to detect regressions."
+    }
+  },
+  {
+    "questionId": "exam-0054",
+    "correctAnswer": "D",
+    "explanation": "The next diagnostic step depends on evidence from the initial trace, so the lead should choose the appropriate specialist after seeing that result and then integrate the response. An unconditional parallel fan-out ignores the dependency; a fixed route ignores the branch condition; independent final answers do not produce the required single finding.",
+    "optionRationales": {
+      "A": "Incorrect: the specialist choice depends on the first trace result, so unconditional parallel fan-out does unnecessary work and does not use the dependency.",
+      "B": "Incorrect: the workflow hard-codes one path and ignores the evidence that determines which subsystem failed.",
+      "C": "Incorrect: independent publication omits the required lead decision and final synthesis.",
+      "D": "Correct: the orchestrator can inspect the initial result, select the relevant bounded follow-up, and synthesize one conclusion."
+    }
+  },
+  {
+    "questionId": "exam-0055",
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "B and D describe the documented Messages API MCP connector. The `mcp_servers` entry defines the remote connection and authentication, and a matching `mcp_toolset` configures which tools are enabled. The server must be reachable over supported remote HTTP transport; local STDIO servers cannot be connected directly through this connector.",
+    "optionRationales": {
+      "A": "Incorrect: the connector requires a publicly reachable remote HTTP server; it cannot directly launch a local STDIO process.",
+      "B": "Correct: the request supplies the MCP server connection definition and the matching MCP toolset.",
+      "C": "Incorrect: the connector supports enabling all tools, allowlisting/denylisting and per-tool configuration.",
+      "D": "Correct: Streamable HTTP and SSE are supported remote transports; local STDIO is not directly supported."
+    }
+  },
+  {
+    "questionId": "exam-0056",
+    "correctAnswer": "B",
+    "explanation": "Managed Agents sessions persist between interactions. Sending another `user.message` to the existing session resumes the task with its conversation history, and the sandbox is checkpointed when the session becomes idle. Creating a new session does not automatically inherit the earlier session state; an archived session is not the mechanism for continuing work.",
+    "optionRationales": {
+      "A": "Incorrect: a new session references an agent and environment but does not automatically inherit another session’s transcript or filesystem state.",
+      "B": "Correct: send a new user.message event to the existing session; Managed Agents retains the history and checkpoints the sandbox when idle.",
+      "C": "Incorrect: idle sessions preserve their state; creating a new environment is not required to resume them.",
+      "D": "Incorrect: archiving prevents new events from being sent to the session; use an idle, non-archived session for follow-up work."
+    }
+  },
+  {
+    "questionId": "exam-0057",
+    "correctAnswer": "B",
+    "explanation": "Messages API streaming sends server-sent events while generation proceeds, supporting progressive rendering. Batch processing is designed for asynchronous bulk work; Files API stores files, and an unrelated progress bar does not deliver partial model output.",
+    "optionRationales": {
+      "A": "Incorrect: Batch API is not the interactive progressive-output path.",
+      "B": "Correct: streaming exposes message/content-block events as generation proceeds.",
+      "C": "Incorrect: the Files API is for file storage and references, not streaming text.",
+      "D": "Incorrect: a UI animation does not provide the actual partial response content."
+    }
+  },
+  {
+    "questionId": "exam-0058",
+    "correctAnswer": "C",
+    "explanation": "The trace shows a behavior failure: the agent claimed completion without executing required steps. The evaluation should inspect the trajectory, fail the case for missing actions, and preserve it as a regression test. Fluency or a rewritten claim cannot substitute for evidence that the actions occurred.",
+    "optionRationales": {
+      "A": "Incorrect: confident wording does not establish that the required operations happened.",
+      "B": "Incorrect: temperature does not enforce missing actions or validate the trace.",
+      "C": "Correct: the failure is an omitted action sequence and should become an explicit trajectory-level regression test.",
+      "D": "Incorrect: editing the prose would conceal rather than correct the missing execution."
+    }
+  },
+  {
+    "questionId": "exam-0059",
+    "correctAnswer": "D",
+    "explanation": "A project-level `CLAUDE.md` is the appropriate version-controlled location for shared instructions and conventions. Shell history, generated logs and a private local cache are not reliable shared configuration artifacts.",
+    "optionRationales": {
+      "A": "Incorrect: shell history is personal, unstructured and not a team instruction artifact.",
+      "B": "Incorrect: runtime logs record past events, not current shared project guidance.",
+      "C": "Incorrect: an unshared local cache does not propagate guidance to teammates.",
+      "D": "Correct: repository-level `CLAUDE.md` provides shared project instructions."
+    }
+  },
+  {
+    "questionId": "exam-0060",
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D provide reproducibility and controlled promotion: pin the model version, version prompt/config artifacts, and validate environment-specific effective settings in CI. Auto-upgrading silently and committing secrets undermine reproducibility and security.",
+    "optionRationales": {
+      "A": "Incorrect: silent upgrades create environment drift and unreviewed behavior changes.",
+      "B": "Incorrect: credentials do not belong in shared instructions or source control.",
+      "C": "Correct: model-version pinning makes the deployed model choice explicit and reviewable.",
+      "D": "Correct: versioned prompts/configuration plus CI checks make environment effects visible before promotion."
+    }
+  },
+  {
+    "questionId": "exam-0061",
+    "correctAnswer": "B",
+    "explanation": "Claude Code settings are strict JSON. A malformed project settings file can cause a Settings Error and prevent its configuration from taking effect. Correct the syntax, then verify loaded sources with /status and inspect rejected entries with claude doctor.",
+    "optionRationales": {
+      "A": "Incorrect: CLAUDE.md is an instruction file, not a replacement for structured settings or hook configuration.",
+      "B": "Correct: settings files require strict JSON; /status shows active sources and claude doctor reports rejected or invalid configuration entries.",
+      "C": "Incorrect: a trailing comma is invalid JSON and can cause the settings file not to load.",
+      "D": "Incorrect: the error identifies a malformed project settings file, not a user-level precedence conflict."
+    }
+  },
+  {
+    "questionId": "exam-0062",
+    "correctAnswer": "C",
+    "explanation": "Claude Code documents a `--model` flag for the current session. For a model setting, that flag overrides the value supplied by ANTHROPIC_MODEL and the model configured in settings files; an organization-managed model restriction can constrain the available choices, which this scenario explicitly excludes.",
+    "optionRationales": {
+      "A": "Incorrect: the model flag is a per-session override and takes precedence over the file setting.",
+      "B": "Incorrect: the documented model flag overrides both the environment variable and file settings for that session.",
+      "C": "Correct: the model flag is a per-session override; managed restrictions are excluded by the scenario.",
+      "D": "Incorrect: the documented precedence and per-session override mechanisms determine the effective model."
+    }
+  },
+  {
+    "questionId": "exam-0063",
+    "correctAnswer": "C",
+    "explanation": "The configuration/SDLC objective explicitly includes model version pinning, prompt versioning and environment effects. The release gate should make the effective versions visible, test the target environment and promote a reviewed configuration. A development-only test or moving alias does not remove drift.",
+    "optionRationales": {
+      "A": "Incorrect: a passing development test does not validate a different staging configuration.",
+      "B": "Incorrect: changing a label does not change the effective model or prompt.",
+      "C": "Correct: compare and test the actual configuration that will be promoted.",
+      "D": "Incorrect: a moving alias can resolve differently across environments and breaks reproducibility."
+    }
+  },
+  {
+    "questionId": "exam-0064",
+    "correctAnswer": "D",
+    "explanation": "A `PreToolUse` hook is the pre-execution control point. Registering it in the supported project hook/settings configuration makes the control part of the shared, reviewable project setup. `CLAUDE.md` can communicate guidance but is not a deterministic execution hook; `PostToolUse` runs too late; an informal manual check is not a shared enforced control.",
+    "optionRationales": {
+      "A": "Incorrect: project instructions do not themselves provide deterministic pre-execution blocking.",
+      "B": "Incorrect: `PostToolUse` runs after a tool finishes and cannot prevent that operation.",
+      "C": "Incorrect: an unrecorded manual habit is not a reliable shared control.",
+      "D": "Correct: configure a project-scoped `PreToolUse` hook so the check runs before the action."
+    }
+  },
+  {
+    "questionId": "exam-0065",
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B are appropriate shared configuration practices: version-control project instructions and non-secret project settings, and validate them in CI. Secrets should not be committed, and silent untracked overrides undermine environment reproducibility.",
+    "optionRationales": {
+      "A": "Correct: shared instructions should be version controlled and reviewed with the codebase.",
+      "B": "Correct: shared project settings can be validated in CI to detect drift or invalid configuration.",
+      "C": "Incorrect: long-lived credentials must be kept in a secret store or controlled environment, not source control.",
+      "D": "Incorrect: unrecorded overrides destroy reproducibility and auditability."
+    }
+  },
+  {
+    "questionId": "exam-0066",
+    "correctAnswer": "A",
+    "explanation": "Credentials should be supplied through controlled secret-management mechanisms and not stored in shared prompts or repository files. Each environment can use its own secret without exposing keys to source control or the model context.",
+    "optionRationales": {
+      "A": "Correct: secrets belong in a controlled environment/secret store and should not be part of shared instructions.",
+      "B": "Incorrect: committing credentials exposes them to every repository reader and history.",
+      "C": "Incorrect: prompts are not a secret store and may be included in model context.",
+      "D": "Incorrect: a public shared key is not a secure credential strategy."
+    }
+  },
+  {
+    "questionId": "exam-0067",
+    "correctAnswer": "B",
+    "explanation": "Explicit prompt versioning creates traceability between evaluation results, environment configuration and deployed behavior. Commit dates are indirect, overwriting destroys history, and untracked prompts prevent reproducible comparison.",
+    "optionRationales": {
+      "A": "Incorrect: a timestamp or author does not unambiguously identify the exact prompt artifact.",
+      "B": "Correct: an explicit version can be recorded with the release and linked to test evidence.",
+      "C": "Incorrect: deleting prior versions removes the history needed to reproduce behavior.",
+      "D": "Incorrect: untracked environment prompts make differences hard to identify and validate."
+    }
+  },
+  {
+    "questionId": "exam-0068",
+    "correctAnswer": "C",
+    "explanation": "The Files API supports a create-once/use-many-times pattern: upload the file, retain its `file_id`, and reference it in later Messages requests where the model supports that file type. Uploading bytes repeatedly wastes transfer; unrelated request fields do not store documents.",
+    "optionRationales": {
+      "A": "Incorrect: `tool_choice` configures tool behavior; it is not a file-reference mechanism.",
+      "B": "Incorrect: the Files API exists to avoid retransmitting content on every request.",
+      "C": "Correct: reuse the uploaded file identifier in a supported document block and respect model/file-type support.",
+      "D": "Incorrect: `stop_reason` describes completion state and cannot store document content."
+    }
+  },
+  {
+    "questionId": "exam-0069",
+    "correctAnswer": "D",
+    "explanation": "`tool_choice` is an object; `{ \"type\": \"none\" }` prevents tool use for the request. `auto` allows Claude to choose, `any` requires a tool call, and `tool` selects a named tool.",
+    "optionRationales": {
+      "A": "Incorrect: `auto` lets Claude choose whether to use a tool; it does not guarantee no tool call.",
+      "B": "Incorrect: the `tool` variant requires a valid named tool, not the literal value `none`.",
+      "C": "Incorrect: `any` requires Claude to use a tool rather than disabling tools.",
+      "D": "Correct: `type: none` explicitly disables tool use for the request."
+    }
+  },
+  {
+    "questionId": "exam-0070",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C are distinct Batch API properties: processing is asynchronous, and the published pricing offers a 50% discount for covered usage. Batch requests need not be identical, and results are not guaranteed to arrive in submission order, so clients should correlate them by `custom_id`.",
+    "optionRationales": {
+      "A": "Correct: clients submit the batch and retrieve status/results later; this is asynchronous processing.",
+      "B": "Incorrect: a batch contains multiple individual Message requests, not one shared response.",
+      "C": "Correct: the documented pricing discount is 50% for covered usage compared with standard pricing.",
+      "D": "Incorrect: result order is not guaranteed; correlate each line using its `custom_id`."
+    }
+  },
+  {
+    "questionId": "exam-0071",
+    "correctAnswer": "A",
+    "explanation": "The Batch API has a retrieve endpoint that can be polled by batch ID. Once processing ends, the response provides the results URL. Creating again may submit duplicate work; the create response does not mean processing is complete, and a batch is not a single streaming Messages response.",
+    "optionRationales": {
+      "A": "Correct: poll the batch resource and retrieve results only after processing completes.",
+      "B": "Incorrect: resubmitting creation can create duplicate batch work.",
+      "C": "Incorrect: the returned batch ID identifies the asynchronous job; it does not mean completion.",
+      "D": "Incorrect: batch processing has its own status and results endpoints, not one streaming response connection."
+    }
+  },
+  {
+    "questionId": "exam-0072",
+    "correctAnswer": "B",
+    "explanation": "Amazon Bedrock exposes a Messages-compatible endpoint but its request boundary uses the Bedrock endpoint and AWS authentication such as SigV4; InvokeModel requests include the documented `anthropic_version` field. A direct Anthropic API key and endpoint are not interchangeable with Bedrock runtime authentication.",
+    "optionRationales": {
+      "A": "Incorrect: this ignores the endpoint and authentication model of Bedrock runtime.",
+      "B": "Correct: Bedrock runtime uses its regional endpoint, AWS credentials/signing and required Anthropic version field.",
+      "C": "Incorrect: web-session cookies are not the documented Bedrock API authentication method.",
+      "D": "Incorrect: a local Agent SDK executable is a different integration path and does not call Bedrock by itself."
+    }
+  },
+  {
+    "questionId": "exam-0073",
+    "correctAnswer": "C",
+    "explanation": "Prompt caching uses a cache breakpoint, configured explicitly with `cache_control` or through a supported automatic mode. `stop_reason` is response metadata, `max_tokens` controls output, and a tool definition is not a substitute for a stable prompt prefix.",
+    "optionRationales": {
+      "A": "Incorrect: `stop_reason` is returned completion metadata, not a request caching control.",
+      "B": "Incorrect: output token limits do not enable prompt caching.",
+      "C": "Correct: an eligible stable prefix needs the supported cache breakpoint/automatic caching configuration.",
+      "D": "Incorrect: changing the semantic role of content does not create the documented cache behavior."
+    }
+  },
+  {
+    "questionId": "exam-0074",
+    "correctAnswer": "D",
+    "explanation": "The Messages API request separates the top-level `system` instruction from the `messages` array, whose conversational roles are user and assistant. Tool results are structured content in a user message, and `stop_reason` is response metadata rather than a request instruction field.",
+    "optionRationales": {
+      "A": "Incorrect: tool results report tool execution and cannot replace system instructions or user content.",
+      "B": "Incorrect: the system instruction is supplied on the request, not appended as a final assistant turn.",
+      "C": "Incorrect: `stop_reason` is response metadata, not a request field for instructions.",
+      "D": "Correct: use the top-level `system` parameter and user/assistant messages for the conversation."
+    }
+  },
+  {
+    "questionId": "exam-0075",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Files are available to API keys with access to their workspace and are not scoped to an end user or session. A multi-tenant service should keep file IDs server-side, verify each tenant-to-file mapping, and use separate workspaces as the documented isolation boundary.",
+    "optionRationales": {
+      "A": "Correct: file IDs are workspace-scoped references, not end-user authorization tokens; the application must verify the tenant-to-file relationship server-side.",
+      "B": "Incorrect: exposing workspace credentials to clients defeats the server-side trust boundary, and the Files API does not provide end-user authorization based on opaque IDs.",
+      "C": "Correct: the Files API documentation identifies workspaces as the file isolation boundary for multi-tenant applications.",
+      "D": "Incorrect: unpredictability does not replace authorization; a user-supplied ID must not be trusted."
+    }
+  },
+  {
+    "questionId": "exam-0076",
+    "correctAnswer": "A",
+    "explanation": "Image input is represented as an image content block using a supported source form. PDF document blocks, response completion fields and tool-choice configuration serve different purposes. The scenario explicitly uses an image rather than a PDF page.",
+    "optionRationales": {
+      "A": "Correct: supported image content is sent in an `image` block in the Messages content.",
+      "B": "Incorrect: a PDF document block is not the appropriate representation for a photograph sent as image input.",
+      "C": "Incorrect: `stop_reason` is response metadata and cannot carry request image content.",
+      "D": "Incorrect: a tool definition is not how image data is supplied to Claude."
+    }
+  },
+  {
+    "questionId": "exam-0077",
+    "correctAnswer": "B",
+    "explanation": "Streaming clients consume `content_block_delta` events to incrementally update the active content block; text deltas contain portions of generated text. `message_stop` is the full-message terminal event, not the progressive text payload. Start and keepalive events do not contain the generated text delta.",
+    "optionRationales": {
+      "A": "Incorrect: `message_stop` marks stream completion; it is not the event carrying each incremental text segment.",
+      "B": "Correct: append text from `content_block_delta` text-delta payloads as they arrive.",
+      "C": "Incorrect: `content_block_start` announces a block and does not contain its completed text.",
+      "D": "Incorrect: `ping` is a keepalive event, not a text-content event."
+    }
+  },
+  {
+    "questionId": "exam-0078",
+    "correctAnswer": "C",
+    "explanation": "Batch result lines are not guaranteed to be in submission order. Each request should have a unique developer-supplied `custom_id`, which is returned with the corresponding result and is the correct correlation key. The batch ID identifies the batch as a whole, not each request.",
+    "optionRationales": {
+      "A": "Incorrect: result order is explicitly not guaranteed to match submission order.",
+      "B": "Incorrect: the batch ID identifies the whole batch, not an individual request.",
+      "C": "Correct: use the unique `custom_id` to map each result to its submitted request.",
+      "D": "Incorrect: `stop_reason` describes a model response’s completion state, not the batch request identity."
+    }
+  },
+  {
+    "questionId": "exam-0079",
+    "correctAnswer": "D",
+    "explanation": "`usage.output_tokens` reports output tokens generated for the response. `max_tokens` is the request ceiling, `stop_reason` is a completion reason, and cache-read tokens are input accounting rather than generated output.",
+    "optionRationales": {
+      "A": "Incorrect: `max_tokens` sets the maximum generation limit; it is not the measured usage count.",
+      "B": "Incorrect: `stop_reason` describes how the response ended.",
+      "C": "Incorrect: cache-read tokens are cached prompt input, not assistant output.",
+      "D": "Correct: inspect `usage.output_tokens` for the generated output-token count."
+    }
+  },
+  {
+    "questionId": "exam-0080",
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C are separate controls. `strict: true` constrains the tool input to its declared schema; `disable_parallel_tool_use: true` controls whether multiple tool calls can appear in one response. It belongs inside `tool_choice` and is not a schema-validation setting. `none` disables tools, while prompt wording alone is not a schema or concurrency guarantee.",
+    "optionRationales": {
+      "A": "Incorrect: `none` prevents tool use and does not satisfy the two stated requirements.",
+      "B": "Correct: strict tool use constrains the tool input to its declared schema.",
+      "C": "Correct: the parallel-use flag limits the number of tool calls in a response; it is a separate control from schema strictness.",
+      "D": "Incorrect: prompt instructions are not a substitute for the API’s schema and tool-choice controls."
+    }
+  },
+  {
+    "questionId": "exam-0081",
+    "correctAnswer": "A",
+    "explanation": "Batch cancellation is asynchronous: requests already in progress and not interruptible may complete before the batch finalizes cancellation. Cancellation does not erase completed work or convert the operation into another API capability.",
+    "optionRationales": {
+      "A": "Correct: the API documents a `canceling` state while in-progress non-interruptible requests may finish.",
+      "B": "Incorrect: cancellation is not an instantaneous rollback and does not erase completed results.",
+      "C": "Incorrect: canceling a batch does not convert it into synchronous requests.",
+      "D": "Incorrect: cancellation and prompt caching are unrelated features."
+    }
+  },
+  {
+    "questionId": "exam-0082",
+    "correctAnswer": "B",
+    "explanation": "`stop_reason` carries the model-level completion reason, including natural completion, output limit, tool use and refusal. `usage` reports token accounting; `content_block_stop` is a streaming event; HTTP 200 alone does not explain how the model turn ended.",
+    "optionRationales": {
+      "A": "Incorrect: `usage` is for token accounting, not the model’s stop reason.",
+      "B": "Correct: `stop_reason` distinguishes the listed model-turn outcomes.",
+      "C": "Incorrect: `content_block_stop` is a streaming event, not a response field containing all completion states.",
+      "D": "Incorrect: HTTP success does not distinguish natural completion from truncation, tool use or refusal."
+    }
+  },
+  {
+    "questionId": "exam-0083",
+    "correctAnswer": "C",
+    "explanation": "Total input-token accounting includes uncached `input_tokens`, tokens used to create cache entries, and cache-read tokens. With caching, `input_tokens` represents the input after the last cache breakpoint, so using it alone undercounts input. `output_tokens` and `max_tokens` are output-related.",
+    "optionRationales": {
+      "A": "Incorrect: `output_tokens` measures generated output and does not represent input usage.",
+      "B": "Incorrect: cache creation and cache reads are separately reported and must be included in total input accounting.",
+      "C": "Correct: sum the uncached input, cache-creation input and cache-read input fields.",
+      "D": "Incorrect: `max_tokens` is a request ceiling and `stop_reason` is not a token count."
+    }
+  },
+  {
+    "questionId": "exam-0084",
+    "correctAnswer": "D",
+    "explanation": "`message_stop` marks the end of the complete streamed message. The other events begin the message, begin a content block, or deliver message-level deltas; `content_block_stop` only closes one block.",
+    "optionRationales": {
+      "A": "Incorrect: `message_start` signals the beginning of the message.",
+      "B": "Incorrect: `content_block_start` signals the beginning of a content block.",
+      "C": "Incorrect: `message_delta` carries updates such as stop reason and usage, but it is not the terminal event.",
+      "D": "Correct: `message_stop` is the terminal event for the full message stream."
+    }
+  },
+  {
+    "questionId": "exam-0085",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Tool handling depends on where execution occurs. The application runs client-defined tools and returns tool_result blocks; Anthropic-hosted server tools run on the service and their results are incorporated into the response without a duplicate client execution.",
+    "optionRationales": {
+      "A": "Correct: client-side tool code runs in the application, which must return its tool result.",
+      "B": "Incorrect: server-side tools execute on Anthropic infrastructure; the application does not re-run them.",
+      "C": "Correct: server-side tool results are returned by the service and do not use the client-side execution/result loop.",
+      "D": "Incorrect: the execution boundary determines which side runs the tool and which result handling is required."
+    }
+  },
+  {
+    "questionId": "exam-0086",
+    "correctAnswer": "A",
+    "explanation": "For the first-party Claude API, HTTP 413 `request_too_large` indicates the request exceeded the endpoint’s request-size limit. This is an integration/payload problem, not a model refusal, rate limit or incomplete successful stream. Other provider platforms may have different limits, so the scenario names the first-party API.",
+    "optionRationales": {
+      "A": "Correct: 413 indicates a payload-size violation; inspect the request and the limit for the specific endpoint.",
+      "B": "Incorrect: a refusal is a model response outcome, not an HTTP 413 payload-size error.",
+      "C": "Incorrect: rate limiting is reported with 429 `rate_limit_error`, not 413.",
+      "D": "Incorrect: this request failed before generation and is not a successful streaming response."
+    }
+  },
+  {
+    "questionId": "exam-0087",
+    "correctAnswer": "B",
+    "explanation": "When a model/API combination does not support forced named-tool selection, do not send the rejected `tool`/`any` choice. If the goal is schema-constrained inputs without forcing a call, use a supported non-forcing choice such as `auto` and strict schema validation. Strictness does not itself force tool use.",
+    "optionRationales": {
+      "A": "Incorrect: the scenario explicitly states that this model/API combination rejects forced named-tool choice.",
+      "B": "Correct: `auto` leaves the call decision open while `strict: true` constrains arguments when a call occurs.",
+      "C": "Incorrect: support for forced choices is model-dependent and not universal.",
+      "D": "Incorrect: removing the schema discards the required input-shape validation."
+    }
+  },
+  {
+    "questionId": "exam-0088",
+    "correctAnswer": "C",
+    "explanation": "The request configuration and response representation are distinct. For models that support adaptive thinking, the `thinking` mode configures thinking behavior; `effort` is a separate control for how much work the model puts into the response. Whether readable thinking blocks appear is not itself the request configuration, and support is model-dependent.",
+    "optionRationales": {
+      "A": "Incorrect: `stop_reason` is response metadata and has no thinking-configuration role.",
+      "B": "Incorrect: a thinking block is output, not proof of a particular request configuration or fixed budget.",
+      "C": "Correct: configure adaptive thinking and effort through their distinct supported request controls for the selected model.",
+      "D": "Incorrect: `max_tokens` limits output tokens and is not a thinking-mode switch."
+    }
+  },
+  {
+    "questionId": "exam-0089",
+    "correctAnswer": "D",
+    "explanation": "`stop_reason: \"max_tokens\"` indicates that the output-token limit was reached. `max_tokens` is also the request parameter that sets the ceiling, but the question asks for the returned stop-reason value. The other values represent tool use, normal turn completion or a paused turn.",
+    "optionRationales": {
+      "A": "Incorrect: `tool_use` means the model requests tool execution.",
+      "B": "Incorrect: `end_turn` means the model turn ended normally.",
+      "C": "Incorrect: `pause_turn` indicates a paused turn, not reaching the output-token ceiling.",
+      "D": "Correct: the returned stop reason is `max_tokens` when the configured output limit is reached."
+    }
+  },
+  {
+    "questionId": "exam-0090",
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D address reproducibility: pin the model/version, version the prompt, and validate the environment-specific configuration in CI before promotion. A moving alias and workstation prompt cause drift; credentials should not be committed to source control.",
+    "optionRationales": {
+      "A": "Incorrect: moving aliases and untracked local prompts can produce different behavior across environments.",
+      "B": "Incorrect: credentials are secrets and must not be embedded in version-controlled project configuration.",
+      "C": "Correct: model pinning makes the selected version explicit and subject to review.",
+      "D": "Correct: versioned prompts and environment-specific CI checks help reproduce and validate deployed behavior."
+    }
+  },
+  {
+    "questionId": "exam-0091",
+    "correctAnswer": "C",
+    "explanation": "The Files API reports an expired file as `file_expired` with HTTP 404. The old file content is unavailable, so the ingestion service must upload a fresh copy, store the newly returned file ID, and retry using that reference.",
+    "optionRationales": {
+      "A": "Incorrect: the API identifies an expired file whose content is no longer available; replaying the same ID does not restore it.",
+      "B": "Incorrect: `file_expired` is a file lifecycle error, not an authentication error.",
+      "C": "Correct: a new upload creates a new file resource; the application must update its stored reference before retrying.",
+      "D": "Incorrect: the file expired before document processing; it is not a model refusal."
+    }
+  },
+  {
+    "questionId": "exam-0092",
+    "correctAnswer": "B",
+    "explanation": "Prompt and model versions are production-impacting configuration and must be reviewed, evaluated against the target environment, and promoted through a traceable CI/release path. A local happy-path test does not validate the staging configuration; post-release manual edits and moving model aliases undermine control.",
+    "optionRationales": {
+      "A": "Incorrect: a local test does not validate target-environment settings or regression behavior.",
+      "B": "Correct: review and test the exact versioned configuration that will be promoted.",
+      "C": "Incorrect: unreviewed production edits bypass change control and reproducibility.",
+      "D": "Incorrect: unpinned moving versions can produce environment drift."
+    }
+  },
+  {
+    "questionId": "exam-0093",
+    "correctAnswer": "C",
+    "explanation": "Prompt changes that affect tool selection should be tested against representative cases with explicit expected behavior, including the selected tool, arguments and task outcome. File readability, model self-explanation, and character count do not establish behavioral correctness.",
+    "optionRationales": {
+      "A": "Incorrect: file readability checks deployment syntax but not behavior.",
+      "B": "Incorrect: a model’s explanation of its prompt is not independent test evidence.",
+      "C": "Correct: a versioned evaluation set checks tool behavior and task outcomes across cases.",
+      "D": "Incorrect: prompt length alone is not a measure of tool-selection quality."
+    }
+  },
+  {
+    "questionId": "exam-0094",
+    "correctAnswer": "D",
+    "explanation": "Tool schemas should precisely express the input shape and constraints, while the application remains responsible for business truth and authorization before the side effect. A vague schema or description-only instruction permits malformed data; post-action model validation is too late.",
+    "optionRationales": {
+      "A": "Incorrect: removing the schema weakens the input contract.",
+      "B": "Incorrect: descriptions help the model but do not replace structured validation.",
+      "C": "Incorrect: checking after transfer cannot prevent an invalid or unauthorized side effect.",
+      "D": "Correct: explicit schema constraints plus application-side business/authorization validation address both structure and authority."
+    }
+  },
+  {
+    "questionId": "exam-0095",
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B distinguish permanent/client-side faults from transient service or rate-limit conditions. Invalid request and authentication failures require correcting the request or credentials; transient 429/overload conditions may merit bounded retries that honor server guidance. Treating every status identically creates loops and hides root causes.",
+    "optionRationales": {
+      "A": "Correct: fix a malformed request or invalid credentials rather than replaying the same failing request.",
+      "B": "Correct: bounded retries with backoff/retry guidance are suitable for retryable transient failures.",
+      "C": "Incorrect: unchanged 400/401 requests will continue to fail and can create noisy loops.",
+      "D": "Incorrect: status, error type and request ID are valuable for selecting recovery and diagnosing the failure."
+    }
+  },
+  {
+    "questionId": "exam-0096",
+    "correctAnswer": "A",
+    "explanation": "Prompt versioning should make the exact instruction artifact identifiable alongside the deployed model and configuration. Recording the version and validating it in CI makes the release reproducible. Local-only prompts, response inference, and model names do not identify the exact prompt content.",
+    "optionRationales": {
+      "A": "Correct: version the prompt artifact, include it in the release record, and validate its selection in CI.",
+      "B": "Incorrect: a private local file is not a reproducible shared release artifact.",
+      "C": "Incorrect: output text cannot reliably identify which exact prompt version produced it.",
+      "D": "Incorrect: model identity and prompt identity are separate configuration dimensions."
+    }
+  },
+  {
+    "questionId": "exam-0097",
+    "correctAnswer": "B",
+    "explanation": "The API error guidance identifies `timeout_error` and recommends streaming Messages API for long-running requests. Streaming still requires handling errors that occur after the initial HTTP response and detecting incomplete streams; it does not turn a timeout into a refusal or justify unlimited retries.",
+    "optionRationales": {
+      "A": "Incorrect: increasing prompt length does not fix a request timeout and may add work.",
+      "B": "Correct: use streaming for long-running Messages requests and handle mid-stream failures/terminal events.",
+      "C": "Incorrect: HTTP 504 timeout is an integration timeout, not a model refusal stop reason.",
+      "D": "Incorrect: unbounded retries can amplify load and hide the root cause."
+    }
+  },
+  {
+    "questionId": "exam-0098",
+    "correctAnswer": "C",
+    "explanation": "The API error guidance says a 500 should only be retried when x-should-retry is not false. Here the explicit false value tells the client not to retry this response; retain the request ID and error details for diagnosis.",
+    "optionRationales": {
+      "A": "Incorrect: 500 errors are not automatically safe to retry regardless of server guidance.",
+      "B": "Incorrect: ignoring the explicit retry header violates the documented handling rule.",
+      "C": "Correct: honor `x-should-retry: false` and preserve request metadata for investigation.",
+      "D": "Incorrect: HTTP 401 is an authentication error; 500 `api_error` is a server-side error class."
+    }
+  },
+  {
+    "questionId": "exam-0099",
+    "correctAnswer": "D",
+    "explanation": "Plugin dependencies are part of the SDLC configuration surface. Declaring and pinning dependencies with version/lock metadata and exercising installation in CI makes the result repeatable. Unconstrained latest versions, chat-only declarations and disabled checks hide configuration drift.",
+    "optionRationales": {
+      "A": "Incorrect: unconstrained versions can resolve differently across environments.",
+      "B": "Incorrect: a chat message is not machine-readable project configuration.",
+      "C": "Incorrect: disabling checks removes the control that detects the mismatch.",
+      "D": "Correct: pinned project dependencies and CI installation tests make the plugin environment reproducible."
+    }
+  },
+  {
+    "questionId": "exam-0100",
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C provide actionable diagnostic evidence: HTTP status/error type distinguishes classes such as invalid request, authentication, rate limit, timeout and overload; the request ID supports correlation with provider-side diagnostics. A natural-language answer or an unverified guess cannot replace structured failure data.",
+    "optionRationales": {
+      "A": "Correct: status and error type/message identify the failure class and guide the recovery path.",
+      "B": "Incorrect: answer text alone omits the transport/API evidence required for integration diagnosis.",
+      "C": "Correct: the request ID is a correlation handle for a specific API failure.",
+      "D": "Incorrect: a hypothesis is not evidence and should not replace the raw failure metadata."
+    }
+  }
+]

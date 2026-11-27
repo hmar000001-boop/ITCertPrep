@@ -1,20 +1,167 @@
 {
-  "targetBlueprint": "CCDV-F v1.1 effective 2026-12-07",
+  "targetBlueprint": "Claude Certified Developer – Foundations Exam Guide v1.1 effective 2026-12-07",
   "reviewDate": "2026-11-27",
-  "E03FirstPass": {
-    "range": "exam-0051..exam-0075",
+  "scope": {
+    "totalProvisionalQuestions": 1219,
+    "examPracticeQuestions": 317,
+    "knowledgeCheckQuestions": 902,
+    "sourceQuestionCollectionModified": true
+  },
+  "firstPass": {
+    "completed": 100,
+    "total": 1219,
+    "completedBatches": {
+      "E01": {
+        "range": "exam-0001..exam-0025",
+        "reviewed": 25
+      },
+      "E02": {
+        "range": "exam-0026..exam-0050",
+        "reviewed": 25
+      },
+      "E03": {
+        "range": "exam-0051..exam-0075",
+        "reviewed": 25
+      },
+      "E04": {
+        "range": "exam-0076..exam-0100",
+        "reviewed": 25
+      }
+    },
+    "knowledgeChecksCompleted": 0,
+    "remaining": 1119
+  },
+  "independentBlindVerification": {
+    "originalVersionsReviewed": 50,
+    "total": 1219,
+    "completedRange": "exam-0001..exam-0050",
+    "status": "50 historical checks were on original E01/E02 versions only; 0 revised versions independently re-verified. The 100 revised E01-E04 items await a new independent blind verification.",
+    "E03E04": "Post-revision independent blind verification pending for all 50 revised items.",
+    "postRevisionRevisedItemsVerified": 0,
+    "postRevisionRevisedItemsTotal": 100,
+    "postRevisionQueue": {
+      "E01": {
+        "range": "exam-0001..exam-0025",
+        "revisedItems": 25,
+        "verified": 0
+      },
+      "E02": {
+        "range": "exam-0026..exam-0050",
+        "revisedItems": 25,
+        "verified": 0
+      },
+      "E03": {
+        "range": "exam-0051..exam-0075",
+        "revisedItems": 25,
+        "verified": 0
+      },
+      "E04": {
+        "range": "exam-0076..exam-0100",
+        "revisedItems": 25,
+        "verified": 0
+      }
+    }
+  },
+  "mockExamPromotion": {
+    "promoted": 0,
+    "eligible": 0
+  },
+  "priorityTriage": {
+    "batch": "P00",
+    "itemsTriaged": 11,
+    "countsAsFullFirstPass": false
+  },
+  "E04": {
+    "range": "exam-0076..exam-0100",
     "reviewed": 25,
-    "eligibleForMock": 0
+    "clearedForMockExam": 0,
+    "qualityDimensions": {
+      "technicalCorrectness": {
+        "pass": 20,
+        "partial": 5,
+        "fail": 0
+      },
+      "objectiveAlignment": {
+        "pass": 12,
+        "partial": 6,
+        "fail": 7
+      },
+      "exactAnswerKey": {
+        "pass": 18,
+        "partial": 4,
+        "fail": 3
+      },
+      "distractorQuality": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 25
+      },
+      "explanationQuality": {
+        "pass": 1,
+        "partial": 21,
+        "fail": 3
+      }
+    }
   },
-  "E01E02IndependentBlind": {
-    "range": "exam-0001..exam-0050",
-    "reviewed": 50,
-    "eligibleForMock": 0,
-    "significantCorrectionFlags": 18
+  "batchPolicy": {
+    "previousStandardSize": 25,
+    "newStandardSize": 40,
+    "internalReviewBlockSize": 10,
+    "examBatchCount": 10,
+    "knowledgeBatchCount": 23,
+    "totalDeliveryBatches": 33,
+    "previousPlannedBatches": 50,
+    "batchCountReductionPercent": 34,
+    "completedBatchesRetainOriginalBoundaries": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ],
+    "nextBatch": {
+      "id": "E05",
+      "range": "exam-0101..exam-0140",
+      "count": 40
+    }
   },
-  "allReviewed": 75,
-  "questionsPromoted": 0,
-  "questionBankModified": false,
-  "nextFirstPassBatch": "E04 exam-0076..exam-0100",
-  "rule": "Keep every question provisional until technical truth, exact key, distractors, explanation and objective mapping all pass."
+  "queueSeparation": {
+    "E01E02RepairsAndPostRevisionBlindVerification": "Repair backfill complete (50/50); revised versions await a new independent blind verification (0/50).",
+    "E03E04RepairsAndFirstPostRevisionBlindVerification": "Repair backfill complete (50/50); first post-revision independent blind verification pending (0/50).",
+    "E05Onward": "Integrated first-pass review and collection repair; next batch E05 exam-0101..exam-0140."
+  },
+  "rule": "Every question must pass technical truth, exact answer key, distractor quality, explanation quality and official objective mapping. Apply supported collection repairs during the first-pass review. Independently blind-verify each revised item after repair and adjudicate before mock promotion.",
+  "collectionRepair": {
+    "workflow": "integrated-review-and-repair",
+    "effectiveDate": "2026-11-27",
+    "separateCollectionWideRepairPass": "eliminated",
+    "workingCollection": "src/content/claude-certified-developer-foundations.json",
+    "immutableBaseline": "docs/review/baseline/CCDV-F-v1.2-provisional-baseline.json",
+    "provisionalQuestions": 1219,
+    "repairedQuestions": 100,
+    "collectionModifiedInThisUpdate": true,
+    "reviewedItemsAwaitingRepairBackfill": 0,
+    "unreviewedItemsToBeRepairedDuringFirstPass": 1119,
+    "postRevisionIndependentVerificationRequired": true,
+    "mockEligibilityRemainsFalseUntilIndependentVerificationAndAdjudication": true,
+    "nextRepairWork": "Independently blind-verify all 100 revised E01-E04 items using the answer-key-free packet; adjudicate before mock promotion. Then continue E05 as integrated review-and-repair.",
+    "repairedRanges": [
+      "exam-0001..exam-0025",
+      "exam-0026..exam-0050",
+      "exam-0051..exam-0075",
+      "exam-0076..exam-0100"
+    ]
+  },
+  "nextAction": "Independent blind verification of the 100 revised E01-E04 questions; then E05 integrated review-and-repair.",
+  "validation": {
+    "collectionValidator": "PASS",
+    "sqliteSchema": "PASS - schema v6",
+    "sqliteMigrationSmokeTest": "PASS - v3 to v4 to v5 to v6",
+    "repairAuditValidator": "PASS",
+    "repairedRecordsReconciled": 100,
+    "reconciliationIssues": 0,
+    "baselineBeforeImagesMatch": 100,
+    "liveAfterImagesMatch": 100,
+    "trackerWorkingFieldsMatch": 100,
+    "repairLedgerHashesMatch": 100
+  }
 }

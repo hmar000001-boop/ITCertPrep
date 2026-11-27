@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0029",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "a7848d98c35281f61af26a6d3babbdcac5ced1f274a9972013331e37ca52d496",
+  "revisedRecordSha256": "6a079f9db05cd43a0ab20972fb85081fd0e9ea11f94cdc583cf6e10d81fe1d90",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "managed-agents-session-budgets",
+      "managed-agents-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "managed-agents-session-budgets",
+      "url": "https://platform.claude.com/docs/en/managed-agents/budgets"
+    },
+    {
+      "sourceId": "managed-agents-overview",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0029",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about spend budget: Exceeding the configured budget terminates the run rather than allowing unlimited spend. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Agent SDK workflows can enforce a maximum spend budget for an agentic run."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Agent SDK workflows can enforce a maximum spend budget for an agentic run.”. Exceeding the configured budget terminates the run rather than allowing unlimited spend. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0029",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0029",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A Managed Agents session reaches its configured `max_list_cost`. The application wants the agent to continue after an operator raises the budget. What should it expect? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The session is permanently deleted and must be recreated with the full history copied manually."
+      },
+      {
+        "id": "B",
+        "text": "The current request is interrupted mid-generation and all tool calls are rolled back."
+      },
+      {
+        "id": "C",
+        "text": "The session terminates permanently with the same behavior as an Agent SDK `max_budget_usd` run error."
+      },
+      {
+        "id": "D",
+        "text": "The session goes idle with `budget_reached`; an in-flight request may finish slightly over the cap, and updating the budget above consumed cost resumes the paused work."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Managed Agents session budgets pause new model requests between calls. The in-flight request completes, so the cost can land slightly above the cap. The session goes idle with `budget_reached`; updating the budget to a value above current consumed cost resumes it. This is not the Agent SDK run-budget termination behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0029",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "managed-agents-session-budgets",
+      "managed-agents-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: reaching the budget pauses the session; the session and history are not deleted.",
+      "B": "Incorrect: the in-flight request completes; enforcement is between requests rather than mid-generation.",
+      "C": "Incorrect: Managed Agents sessions pause and can resume, unlike the Agent SDK run-budget error path.",
+      "D": "Correct: `budget_reached` idles the session; raising the limit above consumed cost resumes paused work, after the in-flight request may have crossed the cap."
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0088",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "e5217be0eb0307ecaee81b6cdf07fac1d5ac0e61174b0e3254b1d547b4790803",
+  "revisedRecordSha256": "9cb304dee9e7610f77a425ba4c0146dac2210671fbe0829ec20a58d5a7d0e033",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "thinking"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "thinking",
+      "effort",
+      "models-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+    },
+    {
+      "sourceId": "effort",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+    },
+    {
+      "sourceId": "models-overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0088",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A reasoning-heavy workload needs model thinking behavior that is configurable at the API level. Which documented capability is relevant. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Thinking can produce thinking content blocks before the final response on supported models."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Thinking can produce thinking content blocks before the final response on supported models.”. Thinking is part of the model response mechanics, not a separate API conversation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0088",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "thinking"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0088",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A team configures a model that supports adaptive thinking. It wants Claude’s thinking behavior to adapt to the task and separately wants to control response effort. Which interpretation is correct? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use `stop_reason: \"thinking\"` in the request; it both enables thinking and sets effort."
+      },
+      {
+        "id": "B",
+        "text": "Rely on a returned thinking content block as proof that the request explicitly configured a fixed thinking-token budget."
+      },
+      {
+        "id": "C",
+        "text": "Configure the supported adaptive `thinking` mode and use the supported `effort` setting as a separate control; output thinking blocks are a response manifestation, not the configuration itself."
+      },
+      {
+        "id": "D",
+        "text": "Set `max_tokens` to zero to enable adaptive thinking and disable final text."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The request configuration and response representation are distinct. For models that support adaptive thinking, the `thinking` mode configures thinking behavior; `effort` is a separate control for how much work the model puts into the response. Whether readable thinking blocks appear is not itself the request configuration, and support is model-dependent.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0088",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "thinking",
+      "effort",
+      "models-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `stop_reason` is response metadata and has no thinking-configuration role.",
+      "B": "Incorrect: a thinking block is output, not proof of a particular request configuration or fixed budget.",
+      "C": "Correct: configure adaptive thinking and effort through their distinct supported request controls for the selected model.",
+      "D": "Incorrect: `max_tokens` limits output tokens and is not a thinking-mode switch."
+    }
+  }
+}

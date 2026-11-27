@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0001",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "71b46bc36f4d87972892cf19f728a339cc1348f1cd86aeb01ea128b2b9673bc5",
+  "revisedRecordSha256": "de9a6707a24c19238953cbd785a952f21e62795924fa44f394961ddfba315d5f",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "managed-agents-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "managed-agents-overview",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0001",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about multi-step task fit: A one-shot factual response normally does not need agentic orchestration. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agents and workflows are intended for multi-step tasks where orchestration matters."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Agents and workflows are intended for multi-step tasks where orchestration matters.”. A one-shot factual response normally does not need agentic orchestration. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0001",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0001",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A support team receives requests whose next diagnostic step depends on evidence from earlier tool results. Audit rules permit read-only investigation but require a fixed, logged approval before any account change. Which design best fits? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a bounded agent to select read-only investigation steps, then hand any account change to a deterministic approval workflow."
+      },
+      {
+        "id": "B",
+        "text": "Encode every possible diagnostic branch as one fixed sequence and execute every branch for every request."
+      },
+      {
+        "id": "C",
+        "text": "Let the model call any account-management tool directly because the next diagnostic step is uncertain."
+      },
+      {
+        "id": "D",
+        "text": "Use one direct text-generation request and infer all required tool results from the customer description."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A bounded agent fits the uncertain, evidence-dependent investigation, while the irreversible account change remains behind a deterministic approval workflow. This applies the guide’s requirement/error-tolerance/audit criteria rather than treating agent autonomy as an end in itself. A fixed sequence wastes work when the next step depends on observations; unrestricted tools violate the stated audit boundary; a text-only request cannot perform or verify the required investigation.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0001",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "managed-agents-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: the uncertain investigation benefits from a model-selected sequence, while the high-impact action stays deterministic and approval-gated.",
+      "B": "Incorrect: the diagnostic path is not known in advance, so executing every branch is inefficient and does not respond to observed evidence.",
+      "C": "Incorrect: uncertainty does not justify granting unrestricted authority; the scenario explicitly requires a controlled approval boundary.",
+      "D": "Incorrect: the task requires actual read-only tool investigation, not just a text response."
+    }
+  }
+}

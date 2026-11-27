@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0058",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "fdda7c95c7e0df92f5e427022ec1bb2f5a9fd8ca094855c48a208c5d802fe92c",
+  "revisedRecordSha256": "c4aca0260d5f1fd0ca3306bd87b621af8725a0964e63db3b46166b041b4865f3",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "eval-testing-debugging/evaluation-design",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0058",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about functional requirements. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Functional requirements describe what the system must do."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Functional requirements describe what the system must do.”. Examples include what data the application must transform or what action it must perform. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0058",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0058",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "evaluation-design",
+    "type": "single-choice",
+    "prompt": "An agent’s final answer says an invoice was validated, but the trace shows no invoice lookup tool call and no approval check. What is the most useful evaluation/debugging response? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Accept the answer because the wording is confident and internally consistent."
+      },
+      {
+        "id": "B",
+        "text": "Increase the model temperature to encourage more detailed explanations."
+      },
+      {
+        "id": "C",
+        "text": "Flag the missing required actions as a trajectory failure and add a regression case that asserts the lookup and approval steps."
+      },
+      {
+        "id": "D",
+        "text": "Rewrite the final answer so it mentions that the invoice was checked."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The trace shows a behavior failure: the agent claimed completion without executing required steps. The evaluation should inspect the trajectory, fail the case for missing actions, and preserve it as a regression test. Fluency or a rewritten claim cannot substitute for evidence that the actions occurred.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0058",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: confident wording does not establish that the required operations happened.",
+      "B": "Incorrect: temperature does not enforce missing actions or validate the trace.",
+      "C": "Correct: the failure is an omitted action sequence and should become an explicit trajectory-level regression test.",
+      "D": "Incorrect: editing the prose would conceal rather than correct the missing execution."
+    }
+  }
+}

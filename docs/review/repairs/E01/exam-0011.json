@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0011",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "40f9bb01a43d55267d7841075c0ab83084d330c00b18aa357bcc4aa772841d26",
+  "revisedRecordSha256": "2eefbcd8d2dc94ff5351611de0d1fd22335f8457aeaaf97b1b35d0ad3946d402",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "security-safety/api-key-credential-handling",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-auth"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-auth",
+      "url": "https://platform.claude.com/docs/en/api/overview#authentication"
+    }
+  ],
+  "before": {
+    "id": "exam-0011",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "An agent can perform a destructive production action, but the business requirement only needs that capability for a narrow workflow. Which design principle should govern the agent’s permissions. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agent autonomy should be limited to what the task actually requires."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Agent autonomy should be limited to what the task actually requires.”. A wider action space increases the potential impact of mistakes and should be justified by the use case. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0011",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0011",
+    "topicId": "security-safety",
+    "sectionId": "api-key-credential-handling",
+    "type": "single-choice",
+    "prompt": "A team ships a React Native app that calls the Claude API directly with an API key bundled in the application. What change most directly fixes the credential exposure? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the Anthropic key to a server-side service and have the app call that service using a scoped user/session mechanism."
+      },
+      {
+        "id": "B",
+        "text": "Obfuscate the key string in the mobile bundle and decode it immediately before the request."
+      },
+      {
+        "id": "C",
+        "text": "Store the same administrator key in a local database encrypted with a hard-coded application secret."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude in the system prompt never to reveal the key if it appears in a request."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A client application cannot keep a bundled secret confidential. A server-side proxy keeps the Anthropic key out of the distributed app and lets the service enforce user authorization, rate limits and logging. Obfuscation and local encryption with a hard-coded secret do not protect a key shipped to users; a prompt instruction is not credential protection.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0011",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-auth"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: the key remains on a trusted server and the application authenticates to that service.",
+      "B": "Incorrect: obfuscation can be reversed by anyone who can inspect the distributed client.",
+      "C": "Incorrect: a secret embedded in the client cannot securely encrypt another bundled secret.",
+      "D": "Incorrect: model instructions do not protect credentials stored or transmitted by application code."
+    }
+  }
+}

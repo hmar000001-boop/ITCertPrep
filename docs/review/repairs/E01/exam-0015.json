@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0015",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "b8fa080eff9098a5bcf6cb62e2bfae233bb38b7b9fa91a40d036f768d0aa6c34",
+  "revisedRecordSha256": "9622c7fa7ce6f89936aeda3e7f23f1acc2feae654af5a56a2b60837cadeb2bac",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "security-safety/deterministic-guardrails-least-privilege",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0015",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about allowed-tools boundary: Availability should match the task rather than exposing an unnecessary tool set. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A pre-tool hook can inspect or deny a tool action before it executes."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Let the model decide whether an irreversible action needs approval."
+      },
+      {
+        "id": "D",
+        "text": "An allowlist can constrain which tools an agent is permitted to use."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “An allowlist can constrain which tools an agent is permitted to use.” and “A pre-tool hook can inspect or deny a tool action before it executes.”. Availability should match the task rather than exposing an unnecessary tool set. This creates a deterministic guardrail in front of risky operations. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0015",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0015",
+    "topicId": "security-safety",
+    "sectionId": "deterministic-guardrails-least-privilege",
+    "type": "multiple-response",
+    "prompt": "A file-maintenance agent must never invoke the production-secret export tool, and it must block any attempted write to a protected credentials file even if that tool remains configured. Which TWO controls address those requirements? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a `disallowed_tools` rule to remove or deny the prohibited export tool."
+      },
+      {
+        "id": "B",
+        "text": "Add the tool to `allowed_tools` and assume that makes every other tool unavailable."
+      },
+      {
+        "id": "C",
+        "text": "Use a `PostToolUse` hook to stop the write before it reaches the filesystem."
+      },
+      {
+        "id": "D",
+        "text": "Use a `PreToolUse` hook that inspects the target path and returns a deny decision before the write executes."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "A removes or denies the prohibited tool through a deny rule. D checks the actual arguments before a write and blocks protected paths before the side effect. `allowed_tools` is not an exclusive tool-availability list, and `PostToolUse` runs after a tool result, too late to prevent the write.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0015",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: `disallowed_tools` is a deny mechanism for tools or matching calls.",
+      "B": "Incorrect: `allowed_tools` adds allow rules; it does not make the remaining tool set disappear.",
+      "C": "Incorrect: `PostToolUse` is an after-execution event and cannot prevent the already completed write.",
+      "D": "Correct: `PreToolUse` can inspect call input and return a deny decision before execution."
+    }
+  }
+}

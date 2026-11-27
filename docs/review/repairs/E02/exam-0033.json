@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0033",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "a475e4501cbfdd1ca64772128467f24dd27d8f641acf5d20cef73fc535598edd",
+  "revisedRecordSha256": "d73dcac9ccf2c93b042f8df2fcb460493984ec57780e3fc56259cdf4ea32b9af",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "eval-testing-debugging/failure-mode-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "tool-use-loop",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "tool-use-loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0033",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A team wants a reusable abstraction for coordinating multi-step agent workflows instead of implementing orchestration primitives from scratch. Which option is explicitly named by the official guide. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "The official blueprint names Strands, LangGraph, and PydanticAI as examples of agentic abstraction frameworks."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “The official blueprint names Strands, LangGraph, and PydanticAI as examples of agentic abstraction frameworks.”. These are examples rather than a requirement to use one framework. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0033",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0033",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "failure-mode-diagnosis",
+    "type": "single-choice",
+    "prompt": "An application log shows that Claude returned a valid `tool_use` block, but the requested operation never ran and no tool result was sent back. Which layer should the engineer inspect first? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The prompt’s tone, because every missing operation is a prompt-quality issue."
+      },
+      {
+        "id": "B",
+        "text": "The model temperature, because a valid tool-use block is only executed when temperature is zero."
+      },
+      {
+        "id": "C",
+        "text": "The client-side tool runner and its hand-off logic, which must execute the requested tool and return a matching `tool_result`."
+      },
+      {
+        "id": "D",
+        "text": "The final natural-language renderer, because tool calls are executed automatically after the response is displayed."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "A `tool_use` block is a request from Claude, not evidence that the application executed the operation. For client tools, the application must dispatch the tool and return a matching `tool_result`. The other options incorrectly treat tool execution as a model-generation or rendering responsibility.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0033",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop",
+      "messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a missing tool execution is not inherently a prompt-tone issue.",
+      "B": "Incorrect: temperature does not execute a requested client-side tool.",
+      "C": "Correct: `tool_use` is a request; the application’s dispatcher must run the tool and return a matching result.",
+      "D": "Incorrect: rendering the response does not execute application-defined tools."
+    }
+  }
+}

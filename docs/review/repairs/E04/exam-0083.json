@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0083",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4aa83dd9a3862bd0623d3038af806b1591d3cf94795fd634efe39084026459f3",
+  "revisedRecordSha256": "2952cc3ce8844d29bcc209eba1fb013e12fd49afdf611cb40d4310a00de844b9",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "model-selection-optimization/cost-diagnosis-optimization",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "prompt-caching",
+      "token-counting"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "prompt-caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "sourceId": "token-counting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+    }
+  ],
+  "before": {
+    "id": "exam-0083",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A cost analyst needs to distinguish newly processed input from cache creation and cache reads. Which usage fields should the analyst inspect? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Total input tokens can include input_tokens, cache_creation_input_tokens, and cache_read_input_tokens."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Total input tokens can include input_tokens, cache_creation_input_tokens, and cache_read_input_tokens.”. Cache reads and writes are reported separately from uncached input. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0083",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0083",
+    "topicId": "model-selection-optimization",
+    "sectionId": "cost-diagnosis-optimization",
+    "type": "single-choice",
+    "prompt": "A cost analyst reviews a cached Messages API request. The response shows `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. Which calculation captures total input-token usage for accounting? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use only `output_tokens` because cached input does not count as input usage."
+      },
+      {
+        "id": "B",
+        "text": "Use only `input_tokens`; cache creation and cache reads are already included in that field."
+      },
+      {
+        "id": "C",
+        "text": "Add `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`; `input_tokens` covers input after the last cache breakpoint."
+      },
+      {
+        "id": "D",
+        "text": "Add `max_tokens + stop_reason + output_tokens` because all three describe input usage."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Total input-token accounting includes uncached `input_tokens`, tokens used to create cache entries, and cache-read tokens. With caching, `input_tokens` represents the input after the last cache breakpoint, so using it alone undercounts input. `output_tokens` and `max_tokens` are output-related.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0083",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-caching",
+      "token-counting"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `output_tokens` measures generated output and does not represent input usage.",
+      "B": "Incorrect: cache creation and cache reads are separately reported and must be included in total input accounting.",
+      "C": "Correct: sum the uncached input, cache-creation input and cache-read input fields.",
+      "D": "Incorrect: `max_tokens` is a request ceiling and `stop_reason` is not a token count."
+    }
+  }
+}

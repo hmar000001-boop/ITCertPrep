@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0042",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "e4574c0357bbe32dba679a244cb3bf2e0b2baac7ed1e2abb105cc43f3f471551",
+  "revisedRecordSha256": "4315f00ceaf3692cc3405dbb131c1a92fc92f2a3e504893cd3254ecabbdd6e44",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-tool-error-results",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    }
+  ],
+  "before": {
+    "id": "exam-0042",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A client tool loop receives a response whose stop_reason is tool_use. What should the application do next? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Client-side tool loops continue when stop_reason is tool_use."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Client-side tool loops continue when stop_reason is tool_use.”. The application executes the requested tool and sends back tool_result blocks. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0042",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0042",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "After a client tool finishes, the application must return its `tool_result` and include a short text note in the same follow-up user message. Which content ordering is valid? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the free-text note first, followed by the `tool_result` block."
+      },
+      {
+        "id": "B",
+        "text": "Place the corresponding `tool_result` block first in the user message content array, then place any optional text after all tool results."
+      },
+      {
+        "id": "C",
+        "text": "Send the result as an assistant message, then put the text note in a separate user message."
+      },
+      {
+        "id": "D",
+        "text": "Put the text note between the assistant tool-use message and the user tool-result message."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "For client tool calls, the application places the tool_result blocks first in the follow-up user message. If it needs to add explanatory text, the text comes after all tool_result blocks.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0042",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: text before a required tool_result can cause the unresolved tool call to be rejected.",
+      "B": "Correct: tool_result blocks must come first; any additional text follows them.",
+      "C": "Incorrect: the client returns tool results in a user message, not an assistant-authored result message.",
+      "D": "Incorrect: the tool result must immediately follow its corresponding tool-use message in the conversation history."
+    }
+  }
+}

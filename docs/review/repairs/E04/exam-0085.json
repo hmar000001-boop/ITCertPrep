@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0085",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "34314b2f08c0c7c11694be59f0021c855739ab4725198a0fe2ae466cc75c9c27",
+  "revisedRecordSha256": "92d9ac53823d8e2bcc43d93473821a57e79cb4956b7fb9941c0c89d114d1ea41",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "multiple-response",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-tool-error-results",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    }
+  ],
+  "before": {
+    "id": "exam-0085",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A production Claude integration has a requirement specifically about tool_use block: The application must execute the tool. Which implementation BEST matches the documented behavior? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "When Claude requests a client-side tool, the response contains a tool_use block describing the requested operation and inputs."
+      },
+      {
+        "id": "C",
+        "text": "Send the same large document bytes on every request instead of reusing a file reference."
+      },
+      {
+        "id": "D",
+        "text": "The client returns a tool_result block containing the result of the executed tool call."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “When Claude requests a client-side tool, the response contains a tool_use block describing the requested operation and inputs.” and “The client returns a tool_result block containing the result of the executed tool call.”. The application must execute the tool. Claude then continues from the returned result. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0085",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0085",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A Messages API response includes a client-defined inventory tool call and a result from an Anthropic-hosted server tool. Which TWO handling statements are correct? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The application executes the client-defined inventory tool and returns its corresponding `tool_result` to Claude."
+      },
+      {
+        "id": "B",
+        "text": "The application must run the Anthropic-hosted server tool a second time to validate the server result."
+      },
+      {
+        "id": "C",
+        "text": "The completed server-tool result is handled by the API; the client does not execute that server tool or send a duplicate client `tool_result` for it."
+      },
+      {
+        "id": "D",
+        "text": "Client-defined and server-side tools use the same client executor, so every result must be submitted again by the application."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Tool handling depends on where execution occurs. The application runs client-defined tools and returns tool_result blocks; Anthropic-hosted server tools run on the service and their results are incorporated into the response without a duplicate client execution.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0085",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: client-side tool code runs in the application, which must return its tool result.",
+      "B": "Incorrect: server-side tools execute on Anthropic infrastructure; the application does not re-run them.",
+      "C": "Correct: server-side tool results are returned by the service and do not use the client-side execution/result loop.",
+      "D": "Incorrect: the execution boundary determines which side runs the tool and which result handling is required."
+    }
+  }
+}

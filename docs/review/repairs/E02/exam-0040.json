@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0040",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2ff52fd2e2f06aafe5c79a442272fbceda88e15298a397590822a078d480510d",
+  "revisedRecordSha256": "667a98632c7b30ebcc91abb55bda6354fc87a5345e8beab94f6ebe60e4fbb4d5",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    }
+  ],
+  "before": {
+    "id": "exam-0040",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about sub-agents as pattern: They are not synonymous with a fixed workflow. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sub-agents are an agent pattern for specialization, isolation, or parallel task execution."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Context-window management is part of agent architecture because tool-heavy loops can accumulate large histories."
+      },
+      {
+        "id": "D",
+        "text": "Add more subagents even when the work is trivial and sequential."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Sub-agents are an agent pattern for specialization, isolation, or parallel task execution.” and “Context-window management is part of agent architecture because tool-heavy loops can accumulate large histories.”. They are not synonymous with a fixed workflow. Managing context is necessary for long-running work. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0040",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0040",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A lead agent must analyze a large repository. It can delegate three bounded read-only investigations and then produce one integrated recommendation. Which TWO properties make subagents appropriate? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each subagent can work in its own context, keeping intermediate tool activity from expanding the lead context."
+      },
+      {
+        "id": "B",
+        "text": "Subagents automatically share one writable conversation and coordinate all file mutations without conflict."
+      },
+      {
+        "id": "C",
+        "text": "The parent can assign focused tasks and combine the workers’ returned findings."
+      },
+      {
+        "id": "D",
+        "text": "Every subagent must receive the full parent transcript and unrestricted access to all tools."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C describe the documented delegation model: focused subagents have their own contexts, and the parent receives their returned findings for synthesis. Shared mutable context is not required and unrestricted transcript/tool exposure is not a safe default.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0040",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: subagents use separate contexts, preventing all intermediate work from accumulating in the parent.",
+      "B": "Incorrect: sharing one writable context is not required and can create coordination conflicts.",
+      "C": "Correct: the parent delegates bounded tasks and synthesizes the returned findings.",
+      "D": "Incorrect: least privilege and relevant context favor narrow scope, not unrestricted tools and full transcript exposure."
+    }
+  }
+}

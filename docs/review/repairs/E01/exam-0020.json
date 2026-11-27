@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0020",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "c2fd47d8e49e69bd3a1b0b43721c674b8889f81fa65189ea7e6c94acd3d14db6",
+  "revisedRecordSha256": "ea2500bd5205a35d3bc60c41b35b0010892cb0e8c8d225ae2efd88f722ec76da",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-python-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-python-reference",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python"
+    }
+  ],
+  "before": {
+    "id": "exam-0020",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about turn budget: A turn budget is an operational guardrail rather than a reasoning instruction. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a larger model without changing the orchestration design."
+      },
+      {
+        "id": "B",
+        "text": "Agent runs can be constrained with maximum turns so runaway loops terminate."
+      },
+      {
+        "id": "C",
+        "text": "Dynamic workflows can represent orchestration as executable code instead of relying solely on a lead agent’s context."
+      },
+      {
+        "id": "D",
+        "text": "Add more subagents even when the work is trivial and sequential."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Agent runs can be constrained with maximum turns so runaway loops terminate.” and “Dynamic workflows can represent orchestration as executable code instead of relying solely on a lead agent’s context.”. A turn budget is an operational guardrail rather than a reasoning instruction. The script can coordinate agents, phases, loops, and verification logic. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0020",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0020",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A production Agent SDK run must be bounded in both the number of tool-use turns and the amount of spend. Which TWO configuration controls address those separate limits? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`stop_sequence` and `max_tokens`, because both count model turns and total session spend."
+      },
+      {
+        "id": "B",
+        "text": "`max_turns`, which limits agent-loop turns."
+      },
+      {
+        "id": "C",
+        "text": "`max_budget_usd`, which sets a spend ceiling for the SDK run."
+      },
+      {
+        "id": "D",
+        "text": "`disable_parallel_tool_use`, which caps total spend across all model calls."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C address distinct limits: `max_turns` caps the number of agent-loop turns, while `max_budget_usd` caps spend for the SDK run. Token limits constrain an individual generation, and parallel-tool settings govern concurrency rather than total run cost.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0020",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-python-reference"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: output token and stop-sequence controls do not count turns or cap cumulative run spend.",
+      "B": "Correct: `max_turns` is the explicit loop-turn limit.",
+      "C": "Correct: `max_budget_usd` is the SDK spend control; the run can terminate with a budget-related result.",
+      "D": "Incorrect: disabling parallel tool calls affects how many tools may be called in a response, not the total spend."
+    }
+  }
+}

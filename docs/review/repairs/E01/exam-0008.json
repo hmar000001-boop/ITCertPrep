@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0008",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "31e96a8e5a5c11b1156fa5a96d325d01b3482f17381e1916c98d96fe6e66b285",
+  "revisedRecordSha256": "40ee9c3806ba99cb456391a6baf97353faad0a6ed752590718b41692e9158662",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "prompt-best-practices"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    }
+  ],
+  "before": {
+    "id": "exam-0008",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about delegation fit: Unnecessary delegation multiplies calls and context overhead. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Delegation is most valuable for genuinely independent, sizeable work; small tasks can cost more when delegated."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Delegation is most valuable for genuinely independent, sizeable work; small tasks can cost more when delegated.”. Unnecessary delegation multiplies calls and context overhead. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0008",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-best-practices"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0008",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A parent agent delegates a two-line formatting check to a new subagent. The delegation adds another model call, but the check has no independent context or specialist requirement. What is the best diagnosis? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The parent should create even more subagents so each formatting line has a separate context."
+      },
+      {
+        "id": "B",
+        "text": "The subagent should receive unrestricted access to all tools to compensate for the small task."
+      },
+      {
+        "id": "C",
+        "text": "The task is too small and tightly coupled to justify delegation; perform it in the parent workflow."
+      },
+      {
+        "id": "D",
+        "text": "The parent should wait for every subagent to finish before deciding whether to delegate any work."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Subagents are useful for focused subtasks that benefit from isolation or parallelism. This tiny check has no independent context and introduces an extra agent interaction without a meaningful decomposition benefit, so the parent should handle it directly. More agents and broader permissions do not fix the poor decomposition.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0008",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: splitting a tiny task further increases coordination without creating useful independence.",
+      "B": "Incorrect: extra permissions are unrelated to whether the work merits delegation.",
+      "C": "Correct: the task is small and coupled to the parent’s immediate work, so local execution is the simpler design.",
+      "D": "Incorrect: a parent can decide whether a subtask merits delegation from the task structure; waiting for nonexistent work is not a solution."
+    }
+  }
+}

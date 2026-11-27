@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0098",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4313c863bec9b11d995f854610584fbcd7cfb3d42576c4f9eab34a86ef69df05",
+  "revisedRecordSha256": "0589422c4845e28d4c4b46c47e8996d9b3b655593d5c5d2444e897793c50df14",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    }
+  ],
+  "before": {
+    "id": "exam-0098",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving async network operation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Network calls can be asynchronous so application execution does not block unnecessarily on I/O."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Network calls can be asynchronous so application execution does not block unnecessarily on I/O.”. This matters when coordinating multiple tool or API calls. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0098",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0098",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production incident shows a first-party Claude API HTTP 500 `api_error`. The response metadata includes `x-should-retry: false` and a request ID. What recovery should the client perform for this response? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry indefinitely because every 500 response is guaranteed to recover on the next attempt."
+      },
+      {
+        "id": "B",
+        "text": "Ignore the response header and retry immediately with the same settings."
+      },
+      {
+        "id": "C",
+        "text": "Follow the explicit `x-should-retry: false` instruction, stop automatic retries for this response, and retain the request ID for diagnosis."
+      },
+      {
+        "id": "D",
+        "text": "Classify the response as HTTP 401 authentication failure and rotate the key."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The API error guidance says a 500 should only be retried when x-should-retry is not false. Here the explicit false value tells the client not to retry this response; retain the request ID and error details for diagnosis.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0098",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: 500 errors are not automatically safe to retry regardless of server guidance.",
+      "B": "Incorrect: ignoring the explicit retry header violates the documented handling rule.",
+      "C": "Correct: honor `x-should-retry: false` and preserve request metadata for investigation.",
+      "D": "Incorrect: HTTP 401 is an authentication error; 500 `api_error` is a server-side error class."
+    }
+  }
+}

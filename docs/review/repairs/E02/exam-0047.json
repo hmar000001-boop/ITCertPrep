@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0047",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "5c13160b8b99ade8c3fdb3a5162665fb9c822bd0b35bcba57ef6bb1928e25a06",
+  "revisedRecordSha256": "e408493ded467e4c2808793dfd3caddf273016b9742b0b5489468488fd578877",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "prompt-context-engineering/context-management-long-sessions",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "context-windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+    }
+  ],
+  "before": {
+    "id": "exam-0047",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about memory pattern: Memory can reduce the need to reconstruct long-lived state repeatedly. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "B",
+        "text": "Memory is a design pattern for carrying useful information beyond a single immediate model turn."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Memory is a design pattern for carrying useful information beyond a single immediate model turn.”. Memory can reduce the need to reconstruct long-lived state repeatedly. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0047",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0047",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "context-management-long-sessions",
+    "type": "single-choice",
+    "prompt": "A research assistant must use stored project knowledge across sessions, but each task needs only a few facts. Which retrieval pattern best controls context growth? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Attach every stored document to every new request so the model can choose what matters."
+      },
+      {
+        "id": "B",
+        "text": "Index durable information outside the current prompt, retrieve a small relevant subset for the task, and include its provenance."
+      },
+      {
+        "id": "C",
+        "text": "Keep the information only in the previous session’s hidden reasoning."
+      },
+      {
+        "id": "D",
+        "text": "Delete the information after each response and ask the user to repeat it next time."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Retrieval should be selective: persist information outside the current prompt, retrieve only what the new task needs, and preserve provenance so the model can ground its answer. Sending the entire corpus wastes context; hidden reasoning is not persistent storage.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0047",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: attaching the full corpus to every request wastes context and increases irrelevant material.",
+      "B": "Correct: retrieval of a small, relevant subset preserves context capacity and provenance.",
+      "C": "Incorrect: previous-session hidden reasoning is not a persistence contract.",
+      "D": "Incorrect: deleting durable information defeats the requirement to reuse it across sessions."
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0076",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "96bd962ccb05a1a516a93574b50ba33b9490c13999987d8bb207b39134b3ca5a",
+  "revisedRecordSha256": "f2ba5b1e0785fae37274b510a98c56359d8d32c4498cc5089cb848f2b9694570",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "vision"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "vision",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "vision",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+    }
+  ],
+  "before": {
+    "id": "exam-0076",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A document-processing feature must provide Claude with visual page content rather than only plain text. Which documented input capability BEST fits. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Current Claude models can accept image inputs as part of message content."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Current Claude models can accept image inputs as part of message content.”. Images can be combined with textual instructions for multimodal tasks. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0076",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "vision"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0076",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A document-processing service must send a photograph of a damaged package to Claude as visual evidence. Which Messages API content representation is appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Include an `image` content block with supported image data or a supported image URL."
+      },
+      {
+        "id": "B",
+        "text": "Upload the photograph as a PDF-only `document` block even though it is an image."
+      },
+      {
+        "id": "C",
+        "text": "Put the image bytes in the `stop_reason` response field."
+      },
+      {
+        "id": "D",
+        "text": "Convert the image into a tool definition and set `tool_choice` to its name."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Image input is represented as an image content block using a supported source form. PDF document blocks, response completion fields and tool-choice configuration serve different purposes. The scenario explicitly uses an image rather than a PDF page.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0076",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "vision",
+      "files-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: supported image content is sent in an `image` block in the Messages content.",
+      "B": "Incorrect: a PDF document block is not the appropriate representation for a photograph sent as image input.",
+      "C": "Incorrect: `stop_reason` is response metadata and cannot carry request image content.",
+      "D": "Incorrect: a tool definition is not how image data is supplied to Claude."
+    }
+  }
+}

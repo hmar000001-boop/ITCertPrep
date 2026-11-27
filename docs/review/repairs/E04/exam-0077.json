@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0077",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2fea128416422b3d0dc8593e29c1734b6c87bbb206ec898ad100557cf15b59a4",
+  "revisedRecordSha256": "94337e46e176c3d5e8ed03084738dd042d5580518c3da373380273c7238d6a04",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    }
+  ],
+  "before": {
+    "id": "exam-0077",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A user interface must display Claude output progressively as it is generated. Which API behavior should the integration use or recognize. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Streaming responses are delivered as server-sent events representing message and content-block progress."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Streaming responses are delivered as server-sent events representing message and content-block progress.”. The stream has message_start, content-block events, and message_stop. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0077",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0077",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A chat interface must append generated text to its display as a streamed response arrives. Which event payload should the client consume for incremental text updates? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`message_stop`, because it carries the full response text in one terminal payload."
+      },
+      {
+        "id": "B",
+        "text": "`content_block_delta` events containing text deltas, appended to the active text block as they arrive."
+      },
+      {
+        "id": "C",
+        "text": "`content_block_start`, because it contains the complete text for the block before generation begins."
+      },
+      {
+        "id": "D",
+        "text": "`ping` events, because each keepalive contains the next generated text segment."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Streaming clients consume `content_block_delta` events to incrementally update the active content block; text deltas contain portions of generated text. `message_stop` is the full-message terminal event, not the progressive text payload. Start and keepalive events do not contain the generated text delta.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0077",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `message_stop` marks stream completion; it is not the event carrying each incremental text segment.",
+      "B": "Correct: append text from `content_block_delta` text-delta payloads as they arrive.",
+      "C": "Incorrect: `content_block_start` announces a block and does not contain its completed text.",
+      "D": "Incorrect: `ping` is a keepalive event, not a text-content event."
+    }
+  }
+}

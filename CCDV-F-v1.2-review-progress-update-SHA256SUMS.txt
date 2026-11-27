@@ -1,0 +1,7 @@
+402e35cae76b301ea18b40b4e9a19729f48f9dc8dce4d9ceff2b8c18a2cac364  CCDV-F-v1.2-review-progress-status.md
+b7848909c7dc3169896a68694e8ae5bc01af6a512c9cfaabea7036e88fc64369  CCDV-F-v1.2-review-progress-status.json
+0ea169e14517cb33b9c8fdaf8adeb642a73d662e8dc206f27fd6e98b536cbbfc  CCDV-F-v1.2-provisional-question-review-tracker-updated.csv
+c78978c75920e7d98e71d10773da9ae84893aaf1e7d8e5fac59f489e2f399ff1  README.md
+9917139d67819c514ed017134f35915d28bb0efdd429949d591023976181c892  docs/review/CCDV-F-v1.2-provisional-question-review-plan.md
+88fe31309758dbbdf30c82656ca2df59ef35a73b3bf01af5fafe178aa669fbc4  docs/review/CCDV-F-v1.2-review-status-2026-11-27.md
+1c8e346fdb461d68bac7a162d94432ac850752ad38d35024e161a9fc8a24ca7d  docs/review/CCDV-F-v1.2-revised-batch-schedule-2026-11-27.csv

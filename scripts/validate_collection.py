@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 APPROVED_HOSTS = {
     "platform.claude.com", "code.claude.com", "modelcontextprotocol.io",
-    "blog.modelcontextprotocol.io", "cc.sj-cdn.net",
+    "blog.modelcontextprotocol.io", "cc.sj-cdn.net", "github.com", "docs.aws.amazon.com",
 }
 EXPECTED_DOMAINS = {
     "agents-workflows": ("Agents and Workflows", 17, [

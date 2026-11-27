@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0080",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "13cc24c122854f84d6ce15b5ec9b3ddebac33464903fe7006bd117e76f86f6a9",
+  "revisedRecordSha256": "465e4511d9947722da1e437e339deb8b14f7fd5700069768c3edd169c4840960",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs",
+      "parallel-tool-use",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+      "sourceId": "parallel-tool-use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+    },
+    {
+      "sourceId": "legacy-docs-en-api-messages-d86edb",
+      "url": "https://platform.claude.com/docs/en/api/messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0080",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A production Claude integration has a requirement specifically about strict tool schema: Schema strictness is an interface guarantee, not permission to perform the action. Which implementation BEST matches the documented behavior? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Change the model before investigating an HTTP integration error."
+      },
+      {
+        "id": "B",
+        "text": "Strict tool use can ensure that a tool call matches the declared input schema."
+      },
+      {
+        "id": "C",
+        "text": "disable_parallel_tool_use controls whether Claude may issue multiple tool calls in one turn."
+      },
+      {
+        "id": "D",
+        "text": "Hard-code the API credential into application source code."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Strict tool use can ensure that a tool call matches the declared input schema.” and “disable_parallel_tool_use controls whether Claude may issue multiple tool calls in one turn.”. Schema strictness is an interface guarantee, not permission to perform the action. It is useful when the application needs serial tool execution. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0080",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0080",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A Messages API integration has two independent requirements: tool arguments must conform to the declared JSON schema, and Claude must not issue multiple tool calls in one response. Which TWO controls address these requirements? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set `tool_choice` to `{ \"type\": \"none\" }` and remove the tool schema."
+      },
+      {
+        "id": "B",
+        "text": "Set `strict: true` on the tool definition to enforce the declared input schema."
+      },
+      {
+        "id": "C",
+        "text": "Set `disable_parallel_tool_use: true` inside `tool_choice` to limit tool-call parallelism."
+      },
+      {
+        "id": "D",
+        "text": "Put a sentence in the system prompt asking Claude to return valid JSON and make only one call."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C are separate controls. `strict: true` constrains the tool input to its declared schema; `disable_parallel_tool_use: true` controls whether multiple tool calls can appear in one response. It belongs inside `tool_choice` and is not a schema-validation setting. `none` disables tools, while prompt wording alone is not a schema or concurrency guarantee.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0080",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs",
+      "parallel-tool-use",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: `none` prevents tool use and does not satisfy the two stated requirements.",
+      "B": "Correct: strict tool use constrains the tool input to its declared schema.",
+      "C": "Correct: the parallel-use flag limits the number of tool calls in a response; it is a separate control from schema strictness.",
+      "D": "Incorrect: prompt instructions are not a substitute for the API’s schema and tool-choice controls."
+    }
+  }
+}

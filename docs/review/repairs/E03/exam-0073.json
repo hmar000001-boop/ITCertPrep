@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0073",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "11d08e52746377ec484362e7f62588f8e85ed132f47e30c2a5e31b681867c292",
+  "revisedRecordSha256": "f085485b9e4ff3c624356919a47550584868fe08ab7e86259fe3332cab76946d",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "prompt-caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+  ],
+  "before": {
+    "id": "exam-0073",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A service repeatedly sends an unchanged policy prefix followed by changing questions. Which API feature reduces repeated processing of that stable prefix? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "The platform supports 5-minute and 1-hour prompt-cache durations."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “The platform supports 5-minute and 1-hour prompt-cache durations.”. The longer TTL is useful for lower-frequency follow-up traffic. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0073",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0073",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A long system instruction is repeated before each user question. The model and request are eligible for prompt caching, but no cache breakpoint is currently present. Which change enables caching for the stable prefix? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set `stop_reason` to `cache_read` in the request body."
+      },
+      {
+        "id": "B",
+        "text": "Increase `max_tokens` until the prompt is automatically stored between requests."
+      },
+      {
+        "id": "C",
+        "text": "Place an appropriate `cache_control` breakpoint on the stable content, or use a supported automatic caching mode."
+      },
+      {
+        "id": "D",
+        "text": "Send the same prefix as a new tool definition so that it is not counted as prompt content."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Prompt caching uses a cache breakpoint, configured explicitly with `cache_control` or through a supported automatic mode. `stop_reason` is response metadata, `max_tokens` controls output, and a tool definition is not a substitute for a stable prompt prefix.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0073",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `stop_reason` is returned completion metadata, not a request caching control.",
+      "B": "Incorrect: output token limits do not enable prompt caching.",
+      "C": "Correct: an eligible stable prefix needs the supported cache breakpoint/automatic caching configuration.",
+      "D": "Incorrect: changing the semantic role of content does not create the documented cache behavior."
+    }
+  }
+}

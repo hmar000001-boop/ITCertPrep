@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0082",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "948e1e5512dc1878e1ff8b22b454a4d5ab54c7d4f3efae3fea1017829e8e1770",
+  "revisedRecordSha256": "916cda59f37faf88210e2281f41e61722f4846541bbb9ee59d17188d03035545",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-stop-reasons",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-stop-reasons",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0082",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A Messages API response can finish naturally, reach its output limit, or request tools. Which response field communicates these distinct completion states? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "The Messages API can return end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal, and model_context_window_exceeded."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “The Messages API can return end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal, and model_context_window_exceeded.”. Applications should interpret stop_reason rather than treating every successful response as identical. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0082",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0082",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A client must distinguish a natural model completion, output-limit truncation, a tool request, and a refusal. Which response field communicates these completion states? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`usage`, which lists the response’s token counts and completion state."
+      },
+      {
+        "id": "B",
+        "text": "`stop_reason`, which identifies values such as `end_turn`, `max_tokens`, `tool_use`, and `refusal`."
+      },
+      {
+        "id": "C",
+        "text": "`content_block_stop`, which is a JSON field on every non-streaming response."
+      },
+      {
+        "id": "D",
+        "text": "HTTP status 200, which distinguishes all model-level completion reasons."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "`stop_reason` carries the model-level completion reason, including natural completion, output limit, tool use and refusal. `usage` reports token accounting; `content_block_stop` is a streaming event; HTTP 200 alone does not explain how the model turn ended.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0082",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-stop-reasons",
+      "messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `usage` is for token accounting, not the model’s stop reason.",
+      "B": "Correct: `stop_reason` distinguishes the listed model-turn outcomes.",
+      "C": "Incorrect: `content_block_stop` is a streaming event, not a response field containing all completion states.",
+      "D": "Incorrect: HTTP success does not distinguish natural completion from truncation, tool use or refusal."
+    }
+  }
+}

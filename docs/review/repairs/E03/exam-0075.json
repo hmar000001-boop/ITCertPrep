@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0075",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "22a700b45d7ca83f3d7b92b1dd44045af3ff3dc88462f888b4d3bdb6263dde31",
+  "revisedRecordSha256": "a7b9cc8c9aca12da45565c60b36633b218aa75e490174551f83914417feb39d3",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "security-safety/deterministic-guardrails-least-privilege",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "multiple-response",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+    }
+  ],
+  "before": {
+    "id": "exam-0075",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A document will be used across many requests. The team wants to avoid retransmitting the same file bytes every time. Which API capability BEST fits? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Files API supports PDFs as document content for Claude."
+      },
+      {
+        "id": "B",
+        "text": "Send the same large document bytes on every request instead of reusing a file reference."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Files API uploads return file identifiers that can be referenced in subsequent requests."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Files API uploads return file identifiers that can be referenced in subsequent requests.” and “The Files API supports PDFs as document content for Claude.”. Reusing a file avoids retransmitting the same bytes for each request. Uploaded documents can be referenced later by file_id. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0075",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0075",
+    "topicId": "security-safety",
+    "sectionId": "deterministic-guardrails-least-privilege",
+    "type": "multiple-response",
+    "prompt": "A multi-tenant application uses the Files API. A browser request includes a `file_id`, and all customer uploads are stored in one shared workspace. Which TWO safeguards best prevent one customer from accessing another customer’s file? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Resolve file references through a server-side tenant-to-file mapping; never trust a file ID supplied directly by an end user."
+      },
+      {
+        "id": "B",
+        "text": "Send the workspace API key to the browser so the Files API can decide which end-user owns each file."
+      },
+      {
+        "id": "C",
+        "text": "Use separate workspaces as tenant isolation boundaries and scope credentials/access to the intended workspace."
+      },
+      {
+        "id": "D",
+        "text": "Treat an opaque `file_id` as proof that the caller owns the file because IDs cannot be guessed."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "Files are available to API keys with access to their workspace and are not scoped to an end user or session. A multi-tenant service should keep file IDs server-side, verify each tenant-to-file mapping, and use separate workspaces as the documented isolation boundary.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0075",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: file IDs are workspace-scoped references, not end-user authorization tokens; the application must verify the tenant-to-file relationship server-side.",
+      "B": "Incorrect: exposing workspace credentials to clients defeats the server-side trust boundary, and the Files API does not provide end-user authorization based on opaque IDs.",
+      "C": "Correct: the Files API documentation identifies workspaces as the file isolation boundary for multi-tenant applications.",
+      "D": "Incorrect: unpredictability does not replace authorization; a user-supplied ID must not be trusted."
+    }
+  }
+}

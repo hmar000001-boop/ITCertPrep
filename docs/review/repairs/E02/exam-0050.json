@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0050",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "cd7a26f11a21aaa4a90169c558531115e51df2f2c25282fae316e99d92cc7e0a",
+  "revisedRecordSha256": "f2253913e1265aa9c6071e1a7c5ece008d0ef14bd90b02c0326c7e3bf7298b6a",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "model-selection-optimization/cost-diagnosis-optimization",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "prompt-caching",
+      "batch-processing"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "prompt-caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "sourceId": "batch-processing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    }
+  ],
+  "before": {
+    "id": "exam-0050",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about cost constraint. Which interpretation BEST matches the documented requirement-analysis approach? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Change the model before investigating an HTTP integration error."
+      },
+      {
+        "id": "B",
+        "text": "Cost is a legitimate infrastructure or solution constraint."
+      },
+      {
+        "id": "C",
+        "text": "Functional requirements describe what the system must do."
+      },
+      {
+        "id": "D",
+        "text": "Hard-code the API credential into application source code."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Cost is a legitimate infrastructure or solution constraint.” and “Functional requirements describe what the system must do.”. Model selection, batching, caching, and token budgets can all be influenced by cost targets. Examples include what data the application must transform or what action it must perform. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0050",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0050",
+    "topicId": "model-selection-optimization",
+    "sectionId": "cost-diagnosis-optimization",
+    "type": "multiple-response",
+    "prompt": "A team sends a long unchanged policy prefix with each request; another set of requests can wait until a later processing window. Which TWO choices target these separate cost drivers? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase `max_tokens` for every response so more of the prompt is reused."
+      },
+      {
+        "id": "B",
+        "text": "Use prompt caching for the repeated stable prefix when the prompt meets the caching requirements."
+      },
+      {
+        "id": "C",
+        "text": "Use the Message Batches API for the latency-tolerant request set, which is processed asynchronously at discounted pricing."
+      },
+      {
+        "id": "D",
+        "text": "Enable streaming for every request because streaming reduces the billed input tokens."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "B and C address different costs: prompt caching reduces repeated processing of an eligible stable prefix, while the Batch API provides discounted asynchronous processing for latency-tolerant work. Increasing output limits or streaming does not reduce the repeated input-token cost.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0050",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-caching",
+      "batch-processing"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: increasing the output limit does not reduce repeated input-prefix processing.",
+      "B": "Correct: prompt caching is the appropriate mechanism for an eligible stable repeated prefix.",
+      "C": "Correct: Batch API is appropriate for latency-tolerant requests and offers discounted asynchronous processing.",
+      "D": "Incorrect: streaming changes delivery timing, not the number of input tokens billed for the stable prefix."
+    }
+  }
+}

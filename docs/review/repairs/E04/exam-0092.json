@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0092",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "182cec67b819e6fdc86a33f66850f4a63ae19f875ea4ae2b8e3da8ea19fc60a5",
+  "revisedRecordSha256": "f7494861a0082bf0a52b6323ef2e8cdbc1d7f0b7edb1e8bbfef8eb47f8724b46",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "models-overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0092",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving change review. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Prompt, model, and tool changes should be reviewed like other production-impacting changes."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Prompt, model, and tool changes should be reviewed like other production-impacting changes.”. These components can materially change behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0092",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0092",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A prompt and model change passes a developer’s local test but has not been evaluated against the staging configuration or deployment settings. Which release-control action is strongest? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Promote immediately because the local test passed."
+      },
+      {
+        "id": "B",
+        "text": "Review the model/prompt version change, run the relevant regression/evaluation suite against the target environment, and promote the recorded configuration through CI."
+      },
+      {
+        "id": "C",
+        "text": "Update the production prompt manually after release and record the change only if a user reports a problem."
+      },
+      {
+        "id": "D",
+        "text": "Disable model pinning so staging and production can independently use the newest available version."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Prompt and model versions are production-impacting configuration and must be reviewed, evaluated against the target environment, and promoted through a traceable CI/release path. A local happy-path test does not validate the staging configuration; post-release manual edits and moving model aliases undermine control.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0092",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview",
+      "eval-design"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a local test does not validate target-environment settings or regression behavior.",
+      "B": "Correct: review and test the exact versioned configuration that will be promoted.",
+      "C": "Incorrect: unreviewed production edits bypass change control and reproducibility.",
+      "D": "Incorrect: unpinned moving versions can produce environment drift."
+    }
+  }
+}

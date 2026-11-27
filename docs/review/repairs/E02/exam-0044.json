@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0044",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4f8c7b9113c60c220ba68a387eea868bd4f32e39e49dd145c412f439638450d5",
+  "revisedRecordSha256": "45c3473328d6ad4f1d659625db916b1eb6f045e817d0f066df20caed9043f25d",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "parallel-tool-use",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "parallel-tool-use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+    },
+    {
+      "sourceId": "legacy-docs-en-api-messages-d86edb",
+      "url": "https://platform.claude.com/docs/en/api/messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0044",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A client must prevent Claude from requesting parallel tool calls because the available operations have ordering dependencies. Which tool-use control is designed for that constraint? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "disable_parallel_tool_use can be set when the application requires at most one tool call per turn."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “disable_parallel_tool_use can be set when the application requires at most one tool call per turn.”. This is a control over tool-call concurrency, not a replacement for tool validation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0044",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0044",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A request must allow Claude to choose whether to call a tool, but it must not emit multiple tool calls in the same response. Which configuration expresses that constraint? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set the tool schema’s `strict` field to `false`."
+      },
+      {
+        "id": "B",
+        "text": "Remove the tool descriptions and expect the model to serialize calls."
+      },
+      {
+        "id": "C",
+        "text": "Set `tool_choice` to `{ \"type\": \"none\" }` so no tool can be called."
+      },
+      {
+        "id": "D",
+        "text": "Use `tool_choice: { \"type\": \"auto\", \"disable_parallel_tool_use\": true }`."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "With `type: \"auto\"`, Claude may choose whether to call a tool; `disable_parallel_tool_use: true` limits the response to at most one tool call. `none` disables tool use entirely, and schema strictness addresses input shape rather than call concurrency.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0044",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "parallel-tool-use",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `strict` controls schema conformance, not whether calls are parallel.",
+      "B": "Incorrect: tool descriptions do not reliably enforce serialization.",
+      "C": "Incorrect: `none` prevents tool use entirely, whereas the scenario allows one tool call.",
+      "D": "Correct: `auto` leaves the call decision to Claude, while `disable_parallel_tool_use` limits the response to at most one call."
+    }
+  }
+}

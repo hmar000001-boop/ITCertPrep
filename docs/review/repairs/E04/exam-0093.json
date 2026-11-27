@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0093",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "82852d8a4f7c592144fb95070be47566f940263f6c0e261072c6fa876e0c18bb",
+  "revisedRecordSha256": "a7455de64870e7a90b2c595bd26fd5af3b2c078def9f0cc36fc66431c141b97e",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "eval-testing-debugging/evaluation-design",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "eval-design",
+      "tool-use-loop"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+      "sourceId": "tool-use-loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    }
+  ],
+  "before": {
+    "id": "exam-0093",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving code review generated code. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Claude-generated code remains subject to normal review practices."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Claude-generated code remains subject to normal review practices.”. Generation does not remove the need for human or automated validation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0093",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0093",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "evaluation-design",
+    "type": "single-choice",
+    "prompt": "A team changes a prompt used to select tools for a support agent. Which check best establishes that the change has not caused regressions before deployment? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Confirm only that the prompt file can be opened by the application."
+      },
+      {
+        "id": "B",
+        "text": "Ask the model to describe why the new prompt should work and treat the explanation as test evidence."
+      },
+      {
+        "id": "C",
+        "text": "Run a versioned regression/evaluation set that checks expected tool selection, arguments, and outcomes across representative cases."
+      },
+      {
+        "id": "D",
+        "text": "Compare only the character count of the old and new prompts."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Prompt changes that affect tool selection should be tested against representative cases with explicit expected behavior, including the selected tool, arguments and task outcome. File readability, model self-explanation, and character count do not establish behavioral correctness.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0093",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "eval-design",
+      "tool-use-loop"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: file readability checks deployment syntax but not behavior.",
+      "B": "Incorrect: a model’s explanation of its prompt is not independent test evidence.",
+      "C": "Correct: a versioned evaluation set checks tool behavior and task outcomes across cases.",
+      "D": "Incorrect: prompt length alone is not a measure of tool-selection quality."
+    }
+  }
+}

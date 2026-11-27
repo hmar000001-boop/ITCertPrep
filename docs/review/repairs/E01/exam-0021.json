@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0021",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "793f6e022c087dfe7dc4f9580a0c55ad7c2e406eeda48d1f2c3f0f5faf181a0b",
+  "revisedRecordSha256": "35ff763ff7d9ecd215685e74d37e80c6e397c03f4c0386c0c7d765b8210efb66",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "security-safety/deterministic-guardrails-least-privilege",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    }
+  ],
+  "before": {
+    "id": "exam-0021",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about permission mode: A tool may be available while still subject to a permission or approval policy. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tool availability and whether a call executes without approval are separate concerns in agent runtimes."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Tool availability and whether a call executes without approval are separate concerns in agent runtimes.”. A tool may be available while still subject to a permission or approval policy. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0021",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0021",
+    "topicId": "security-safety",
+    "sectionId": "deterministic-guardrails-least-privilege",
+    "type": "single-choice",
+    "prompt": "An Agent SDK configuration sets `allowed_tools=[\"Read\"]`. The team assumes Claude can no longer see or request any other built-in tool. Which change actually denies a named tool rather than merely auto-approving a matching call? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add the named tool to `disallowed_tools` or a matching deny rule."
+      },
+      {
+        "id": "B",
+        "text": "Add more tool names to `allowed_tools` so the allow list becomes an exclusive inventory."
+      },
+      {
+        "id": "C",
+        "text": "Switch to `bypassPermissions`, which turns all available tools into unavailable tools."
+      },
+      {
+        "id": "D",
+        "text": "Add a sentence to the system prompt stating that Claude must not use the named tool."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "In the Agent SDK, `allowed_tools` contributes allow rules for calls; it is not an exclusive declaration of which tools exist. A deny rule such as `disallowed_tools` is the control for denying a named tool or matching call. Permission mode and prompt wording do not change that distinction.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0021",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: `disallowed_tools`/deny rules are the explicit mechanism for denying a tool call.",
+      "B": "Incorrect: `allowed_tools` adds allow rules; it does not remove all unlisted tool definitions.",
+      "C": "Incorrect: `bypassPermissions` is an approval mode, not a tool-inventory deny list.",
+      "D": "Incorrect: natural-language instructions are not a deterministic tool restriction."
+    }
+  }
+}

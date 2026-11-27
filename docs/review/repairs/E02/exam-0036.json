@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0036",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "bb6e34e20339610ed2bd89201db2d1ce32fc1aa37a3be448e1ac3cf3c2853357",
+  "revisedRecordSha256": "3fbc83414e0fc74ec755772d164825ff9d4e165dba6d5e6a3adf5853aaa37292",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "tools-mcp/tool-design-response-shaping",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-n-agents-and-tools-tool-use-overview-340790"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "tool-use-loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    }
+  ],
+  "before": {
+    "id": "exam-0036",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about tool-set curation: Unnecessary tools can add ambiguity and context cost. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Giving an agent more tools does not automatically improve results; tool sets should fit the task."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Giving an agent more tools does not automatically improve results; tool sets should fit the task.”. Unnecessary tools can add ambiguity and context cost. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0036",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-n-agents-and-tools-tool-use-overview-340790"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0036",
+    "topicId": "tools-mcp",
+    "sectionId": "tool-design-response-shaping",
+    "type": "single-choice",
+    "prompt": "A support agent has 35 tools, many with overlapping names and broad descriptions. The model frequently selects the wrong tool or supplies malformed arguments. What is the strongest first design correction? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reduce and group the exposed tool set around the current task, give tools distinct descriptions, and define precise input schemas."
+      },
+      {
+        "id": "B",
+        "text": "Expose every internal API and rely on the model to infer which one is safe from its name."
+      },
+      {
+        "id": "C",
+        "text": "Remove input schemas so Claude can invent parameters as needed."
+      },
+      {
+        "id": "D",
+        "text": "Combine every operation into one tool with a vague description and an untyped text argument."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Tool design affects selection and argument quality. A smaller, task-relevant set with distinct descriptions and precise schemas reduces ambiguity and constrains inputs. Broad exposure, schema removal, and one vague catch-all tool increase ambiguity rather than solving it.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0036",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: smaller, task-relevant tool sets and clear schemas reduce selection ambiguity and malformed arguments.",
+      "B": "Incorrect: exposing everything increases ambiguity and does not enforce safety.",
+      "C": "Incorrect: removing schemas makes argument shape less constrained.",
+      "D": "Incorrect: a vague catch-all tool removes useful distinctions and weakens input validation."
+    }
+  }
+}

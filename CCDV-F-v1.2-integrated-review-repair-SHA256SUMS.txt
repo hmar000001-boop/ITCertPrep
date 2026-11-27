@@ -1,0 +1,10 @@
+230957467bd66d39f0bd4f567f491b7570dcd1c30f72555db9f97993872e1216  src/content/claude-certified-developer-foundations.json
+b3b011f293dc91e20343133afe23e48513093082780527336e8c8fb27370e6b1  docs/review/baseline/CCDV-F-v1.2-provisional-baseline.json
+0fe7bf02f481e96fd7d5148a963c78d108814a5fb48597d2cedb10e9541b798a  docs/review/CCDV-F-v1.2-provisional-question-review-plan.md
+6999d08a9dad7caa2c7b0b741dc25e72d681ab1ddf41c743f95671ac5a753e3a  CCDV-F-v1.2-review-progress-status.md
+0a89a7aab57e50caf83d6e8269ed8cd84021968ac6e0ae1cf54dae915999e640  CCDV-F-v1.2-review-progress-status.json
+9f855668aa533b07b218ee5ae1d04930fef47b8579fbc0a16a9387bd3531b086  CCDV-F-v1.2-provisional-question-review-tracker-updated.csv
+9f855668aa533b07b218ee5ae1d04930fef47b8579fbc0a16a9387bd3531b086  docs/review/CCDV-F-v1.2-provisional-question-review-tracker.csv
+886ef80bfdb83b8dd6a7b3ba201b14fa7dcd2c1242d55353b74a9f2e131b3a2d  docs/review/CCDV-F-v1.2-collection-repair-ledger.csv
+6f935a3509431c7da464eaa1544d8f3cc32b3608c475c80323f10f260bab15eb  docs/review/CCDV-F-v1.2-review-status-2026-11-27.md
+3063627ede4d1653980ae3c1a4505a16916af6720c58b8b697ae298ed203fd36  README.md

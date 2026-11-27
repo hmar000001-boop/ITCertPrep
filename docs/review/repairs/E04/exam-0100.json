@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0100",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "dce11e5aa2f3174108e371b350ae285980db182b20f855914fcb44b0e5810ad0",
+  "revisedRecordSha256": "2cc85c3dd915f15d93b00555216e4d8cf4a1fe6147dd98589534c469fa959289",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "eval-testing-debugging/failure-mode-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0100",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A production engineering team is reviewing a change involving observability hook point. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Application boundaries should emit enough information to identify whether a problem is in integration or model output."
+      },
+      {
+        "id": "B",
+        "text": "Change the model before investigating an HTTP integration error."
+      },
+      {
+        "id": "C",
+        "text": "REST APIs use HTTP resources and methods to expose application functionality."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Application boundaries should emit enough information to identify whether a problem is in integration or model output.” and “REST APIs use HTTP resources and methods to expose application functionality.”. Logging and traces support this isolation. Claude integrations commonly communicate through HTTP-based APIs. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0100",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0100",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "failure-mode-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A production dashboard must help engineers distinguish Claude API failures from application-side integration defects. Which TWO pieces of structured evidence are most useful to capture for each failed request? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The HTTP status and structured API error type/message, so the failure class can be identified."
+      },
+      {
+        "id": "B",
+        "text": "The model’s natural-language answer only, with no transport or response metadata."
+      },
+      {
+        "id": "C",
+        "text": "The API `request_id`, so the specific failing request can be correlated during investigation."
+      },
+      {
+        "id": "D",
+        "text": "The developer’s guess about the cause, stored instead of the original response details."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C provide actionable diagnostic evidence: HTTP status/error type distinguishes classes such as invalid request, authentication, rate limit, timeout and overload; the request ID supports correlation with provider-side diagnostics. A natural-language answer or an unverified guess cannot replace structured failure data.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0100",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "messages-api"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: status and error type/message identify the failure class and guide the recovery path.",
+      "B": "Incorrect: answer text alone omits the transport/API evidence required for integration diagnosis.",
+      "C": "Correct: the request ID is a correlation handle for a specific API failure.",
+      "D": "Incorrect: a hypothesis is not evidence and should not replace the raw failure metadata."
+    }
+  }
+}

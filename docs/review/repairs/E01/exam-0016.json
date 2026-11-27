@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0016",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "6c7215ad734e8b896a237eb6e194690caf95e2e330eef7d1a7543f4ccef4214c",
+  "revisedRecordSha256": "9c67a0ab0f8bd4587bcff81100f79541b230f0f430d8be06c6b461a9d716af6f",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "managed-agents-environment",
+      "agent-sdk-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "managed-agents-environment",
+      "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0016",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about deployment ownership: The blueprint explicitly expects developers to recognize the self-hosted versus Anthropic-hosted choice. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An agent deployment can be hosted by the application or use Anthropic-managed infrastructure, with operational tradeoffs."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “An agent deployment can be hosted by the application or use Anthropic-managed infrastructure, with operational tradeoffs.”. The blueprint explicitly expects developers to recognize the self-hosted versus Anthropic-hosted choice. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0016",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0016",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A company must run the agent’s bash and file operations inside its own Kubernetes cluster, while Claude’s model inference remains on Anthropic infrastructure. Which Managed Agents environment should it select? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A self-hosted sandbox, where the company runs the worker that executes bash and file operations on its infrastructure."
+      },
+      {
+        "id": "B",
+        "text": "An Anthropic-managed cloud environment, because it places the sandbox inside the company cluster."
+      },
+      {
+        "id": "C",
+        "text": "The Agent SDK, because it is the Managed Agents option for an Anthropic-hosted harness with self-hosted workers."
+      },
+      {
+        "id": "D",
+        "text": "A client SDK request, because Messages API requests execute shell commands inside the customer cluster automatically."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Managed Agents supports a self-hosted sandbox: the customer runs a worker on its infrastructure to execute bash and file operations, while the agent/model remains on Anthropic’s side. The Anthropic-managed cloud option runs its sandbox on Anthropic infrastructure. The Agent SDK is a separate application-process library, and a direct client request does not create the customer’s worker environment.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0016",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "managed-agents-environment",
+      "agent-sdk-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: the self-hosted sandbox runs tools and code on the customer’s infrastructure.",
+      "B": "Incorrect: the cloud environment is Anthropic-managed, not inside the customer’s Kubernetes cluster.",
+      "C": "Incorrect: the Agent SDK and Managed Agents have different execution models.",
+      "D": "Incorrect: Messages API requests do not automatically execute shell commands in a customer cluster."
+    }
+  }
+}

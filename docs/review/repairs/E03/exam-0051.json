@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0051",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "a079ac10314a10d01ac656b689fc3699757940e3825568bd1197f20f67532057",
+  "revisedRecordSha256": "44af2fb17f30a185485443776828a0b017d164658c1c6feb345623ad213ffed2",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "model-selection-optimization/cost-diagnosis-optimization",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "prompt-caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+  ],
+  "before": {
+    "id": "exam-0051",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about cost requirement. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cost constraints are legitimate solution requirements and can change model or API choices."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Cost constraints are legitimate solution requirements and can change model or API choices.”. Cost must be considered alongside quality and latency. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0051",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0051",
+    "topicId": "model-selection-optimization",
+    "sectionId": "cost-diagnosis-optimization",
+    "type": "single-choice",
+    "prompt": "A team’s usage report shows that every request repeats the same long policy prefix before a short changing question. The prefix is eligible for prompt caching. Which optimization directly targets this repeated input cost? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use prompt caching with an appropriate cache breakpoint for the stable prefix."
+      },
+      {
+        "id": "B",
+        "text": "Increase the output-token limit so the policy prefix is generated once and reused automatically."
+      },
+      {
+        "id": "C",
+        "text": "Switch to streaming because streamed requests do not bill repeated input tokens."
+      },
+      {
+        "id": "D",
+        "text": "Use a larger model because model size determines whether input tokens are charged."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Prompt caching is the mechanism for reusing an eligible stable prefix across requests, reducing repeated input processing. Output limits and streaming do not remove repeated input tokens, and changing model size is not a caching mechanism.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0051",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-caching"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: caching is specifically designed for repeated eligible prompt prefixes; breakpoint placement and minimum cacheable content still matter.",
+      "B": "Incorrect: `max_tokens` limits generated output, not repeated prompt input or cache reuse.",
+      "C": "Incorrect: streaming changes delivery, not input-token accounting.",
+      "D": "Incorrect: model tier does not make prompt tokens free or automatically persist the prefix."
+    }
+  }
+}

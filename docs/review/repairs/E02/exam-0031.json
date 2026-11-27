@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0031",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7495452efe88b1b778d1f8044e22bd7793e77e529b4d6bc33f8e1801fa438799",
+  "revisedRecordSha256": "95307d1367f6caa02d30efde36462bbd3e9ae28cf3d4ad31ec5c7064602237a7",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions",
+      "agent-sdk-python-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    },
+    {
+      "sourceId": "agent-sdk-python-reference",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python"
+    }
+  ],
+  "before": {
+    "id": "exam-0031",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about allowed tools: Granting access to a tool does not make every other tool available. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An explicit allowed-tools list limits which tools an agent can use."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “An explicit allowed-tools list limits which tools an agent can use.”. Granting access to a tool does not make every other tool available. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0031",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0031",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A developer sets `allowed_tools=[\"Read\"]` in Agent SDK options and assumes every other tool is now unavailable. Which interpretation is correct? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`allowed_tools` adds allow/auto-approval rules for matching tools; other tools can still be evaluated by the configured permission mode, while `disallowed_tools` is used to deny/remove matching tools."
+      },
+      {
+        "id": "B",
+        "text": "`allowed_tools` is an exclusive allowlist that removes every tool not named, regardless of permission mode."
+      },
+      {
+        "id": "C",
+        "text": "`allowed_tools` changes only the model’s prompt and has no permission-system effect."
+      },
+      {
+        "id": "D",
+        "text": "`allowed_tools` disables all tools, including Read, unless each call is separately approved by a human."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "`allowed_tools` provides allow rules/auto-approval for matching tools; it is not a universal exclusive inventory of all tools. Other tools may still be governed by the permission mode or `canUseTool`, while `disallowed_tools` is the explicit deny mechanism. The other choices misstate the documented permission evaluation behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0031",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-permissions",
+      "agent-sdk-python-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: `allowed_tools` adds allow rules; tools not listed can still be handled by other permission rules.",
+      "B": "Incorrect: this treats `allowed_tools` as an exclusive allowlist, which is not its documented meaning.",
+      "C": "Incorrect: the setting participates in permission evaluation and is not merely prompt text.",
+      "D": "Incorrect: adding an allowed tool does not disable all tools or require a human approval for every call."
+    }
+  }
+}

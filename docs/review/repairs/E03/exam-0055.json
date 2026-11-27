@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0055",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "9fc1dd6a2ca4545bb98ffa6aa448ce62d2c6f551bf9bae61c7cd2e6991f42fbe",
+  "revisedRecordSha256": "a9a413e5913e1b22cd149dfc0a76439e607b68781129f40f805b856a068fd653",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "tools-mcp/mcp-server-development-integration",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "managed-agents-environment",
+      "managed-agents-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "mcp-connector-messages-api",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+    }
+  ],
+  "before": {
+    "id": "exam-0055",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about infrastructure boundary. Which interpretation BEST matches the documented requirement-analysis approach? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the same large document bytes on every request instead of reusing a file reference."
+      },
+      {
+        "id": "B",
+        "text": "Functional requirements describe what the system must do."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Infrastructure requirements describe constraints such as scale, availability, security, or deployment environment."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Infrastructure requirements describe constraints such as scale, availability, security, or deployment environment.” and “Functional requirements describe what the system must do.”. These requirements can materially change the architecture. Examples include what data the application must transform or what action it must perform. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0055",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0055",
+    "topicId": "tools-mcp",
+    "sectionId": "mcp-server-development-integration",
+    "type": "multiple-response",
+    "prompt": "A Claude Messages API application must connect to a remote MCP server that exposes selected CRM tools. Which TWO configuration statements are accurate? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A local STDIO MCP server can be connected directly through the Messages API remote MCP connector."
+      },
+      {
+        "id": "B",
+        "text": "Define the remote server in `mcp_servers` with its URL/authentication details and include a matching `mcp_toolset` in the request `tools` array."
+      },
+      {
+        "id": "C",
+        "text": "The connector requires every tool from the server to be enabled and provides no per-tool allow/deny configuration."
+      },
+      {
+        "id": "D",
+        "text": "The Messages API connector supports remote HTTP transports such as Streamable HTTP and SSE; it cannot directly connect to a local STDIO server."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "B and D describe the documented Messages API MCP connector. The `mcp_servers` entry defines the remote connection and authentication, and a matching `mcp_toolset` configures which tools are enabled. The server must be reachable over supported remote HTTP transport; local STDIO servers cannot be connected directly through this connector.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0055",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "mcp-connector-messages-api"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: the connector requires a publicly reachable remote HTTP server; it cannot directly launch a local STDIO process.",
+      "B": "Correct: the request supplies the MCP server connection definition and the matching MCP toolset.",
+      "C": "Incorrect: the connector supports enabling all tools, allowlisting/denylisting and per-tool configuration.",
+      "D": "Correct: Streamable HTTP and SSE are supported remote transports; local STDIO is not directly supported."
+    }
+  }
+}

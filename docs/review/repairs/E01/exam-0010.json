@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0010",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7065068e582543c1ebe145b263dbbd56c4896a2aacabd45e57f9a9d553937e05",
+  "revisedRecordSha256": "5011d4f083c5c0b28998864521ccb6a81cce1e5b6d6b7b14f2e7261105b4ad59",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0010",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "multiple-response",
+    "prompt": "A team is deciding whether to use a dynamic agent architecture and a supervisor to coordinate specialists. Which TWO statements accurately describe the tradeoffs and coordination pattern? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The flexibility of agent-driven decisions trades against higher operational complexity than a fixed workflow."
+      },
+      {
+        "id": "B",
+        "text": "Add more subagents even when the work is trivial and sequential."
+      },
+      {
+        "id": "C",
+        "text": "A manager or supervisor can coordinate specialized agents and combine their results."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “The flexibility of agent-driven decisions trades against higher operational complexity than a fixed workflow.” and “A manager or supervisor can coordinate specialized agents and combine their results.”. Choosing an agent should follow from the problem requirements rather than novelty. The manager decides delegation and synthesis while workers perform focused tasks. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0010",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0010",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "multiple-response",
+    "prompt": "A product needs adaptive investigation but must preserve a deterministic approval and execution path for refunds. Which TWO design choices create the clearest boundary? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the agent to gather and classify evidence, then pass a typed decision proposal to the controlled refund workflow."
+      },
+      {
+        "id": "B",
+        "text": "Let the agent submit a refund whenever its confidence exceeds a prompt-defined threshold."
+      },
+      {
+        "id": "C",
+        "text": "Keep refund authorization and payment execution in code-enforced workflow steps that require the recorded approval."
+      },
+      {
+        "id": "D",
+        "text": "Give all investigation subagents direct access to the payment processor so they can resolve cases independently."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C define a sound hybrid: the agent can interpret evidence and prepare a proposal, while deterministic application logic enforces authorization and executes the refund. B makes a prompt-defined confidence threshold the authority for a side effect. D spreads payment authority across workers and bypasses the required approval boundary.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0010",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: the agent handles adaptive evidence work without becoming the payment authority.",
+      "B": "Incorrect: confidence expressed in a prompt is not a deterministic authorization control.",
+      "C": "Correct: code-owned approval and execution steps preserve the auditable, deterministic path.",
+      "D": "Incorrect: specialist workers should not receive unnecessary payment authority."
+    }
+  }
+}

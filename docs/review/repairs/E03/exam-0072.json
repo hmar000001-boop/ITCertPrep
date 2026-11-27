@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0072",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "d7dcbf80cb8605266d02d18e160943185a90555d7024653246fed144b90ec23d",
+  "revisedRecordSha256": "fcd979ce9c8f336fd5c726a1c3a1443d0c44584245e911b0033cdacf66a4557b",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/application-boundaries-surfaces",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "aws-bedrock-messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "aws-bedrock-messages-api",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-messages-api.html"
+    }
+  ],
+  "before": {
+    "id": "exam-0072",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A production Claude integration has a requirement specifically about third-party providers: Provider-specific mechanics differ from the direct Anthropic API. Which implementation BEST matches the documented behavior. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Claude can be invoked through third-party cloud platforms that provide their own integration and authentication path."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Claude can be invoked through third-party cloud platforms that provide their own integration and authentication path.”. Provider-specific mechanics differ from the direct Anthropic API. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0072",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0072",
+    "topicId": "applications-integration",
+    "sectionId": "application-boundaries-surfaces",
+    "type": "single-choice",
+    "prompt": "A team deploys Claude through Amazon Bedrock using the recommended `bedrock-runtime` Messages endpoint. Which integration detail differs from a direct `api.anthropic.com` request? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the direct Anthropic API key and omit all provider-specific request version fields."
+      },
+      {
+        "id": "B",
+        "text": "Use the Bedrock endpoint and AWS authentication (such as SigV4), and include the Bedrock-required Anthropic version value in the InvokeModel request body."
+      },
+      {
+        "id": "C",
+        "text": "Use the Claude web interface session cookie as the API credential."
+      },
+      {
+        "id": "D",
+        "text": "Call the Agent SDK local executable instead of the Bedrock runtime endpoint."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Amazon Bedrock exposes a Messages-compatible endpoint but its request boundary uses the Bedrock endpoint and AWS authentication such as SigV4; InvokeModel requests include the documented `anthropic_version` field. A direct Anthropic API key and endpoint are not interchangeable with Bedrock runtime authentication.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0072",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "aws-bedrock-messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: this ignores the endpoint and authentication model of Bedrock runtime.",
+      "B": "Correct: Bedrock runtime uses its regional endpoint, AWS credentials/signing and required Anthropic version field.",
+      "C": "Incorrect: web-session cookies are not the documented Bedrock API authentication method.",
+      "D": "Incorrect: a local Agent SDK executable is a different integration path and does not call Bedrock by itself."
+    }
+  }
+}

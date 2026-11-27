@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0067",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "9cb1ff0edbb77a15c27b5d3894035dc9a49ecd007fab548cc56ff844c8f04193",
+  "revisedRecordSha256": "a496f3c916817c541d973ca6afda1ad6cdc34e4336a21e27042ffb1a73d6fd13",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0067",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including lifecycle continuity. Which statement BEST matches the blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "A Claude integration remains part of the broader IT system life cycle after the API call is working."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “A Claude integration remains part of the broader IT system life cycle after the API call is working.”. Operations, maintenance, and change management remain necessary. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0067",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0067",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A new prompt template is deployed to staging, but the application has no record of which prompt version produced a response. What configuration practice best closes this gap? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rely on the commit date and infer the prompt version from the developer who deployed it."
+      },
+      {
+        "id": "B",
+        "text": "Assign and record an explicit prompt version with the release configuration so test results and deployed behavior can be traced."
+      },
+      {
+        "id": "C",
+        "text": "Overwrite the old prompt file in place and delete previous versions."
+      },
+      {
+        "id": "D",
+        "text": "Use a different untracked prompt in each environment so teams can experiment independently."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Explicit prompt versioning creates traceability between evaluation results, environment configuration and deployed behavior. Commit dates are indirect, overwriting destroys history, and untracked prompts prevent reproducible comparison.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0067",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "eval-design"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a timestamp or author does not unambiguously identify the exact prompt artifact.",
+      "B": "Correct: an explicit version can be recorded with the release and linked to test evidence.",
+      "C": "Incorrect: deleting prior versions removes the history needed to reproduce behavior.",
+      "D": "Incorrect: untracked environment prompts make differences hard to identify and validate."
+    }
+  }
+}

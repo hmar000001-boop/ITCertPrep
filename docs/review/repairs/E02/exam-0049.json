@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0049",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "71841bca29de504124aaf14f18f12088f1557943212e8f196a4196dd61db8810",
+  "revisedRecordSha256": "c2373ed41f89fb58c5b04d4dc225eb7a1364c756e4dab59762759fdffe66695a",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0049",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about throughput requirement. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Throughput requirements describe the volume of work the solution must process."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Throughput requirements describe the volume of work the solution must process.”. High-volume work may favor asynchronous or batch patterns. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0049",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0049",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A chat interface must show partial output to a user as soon as it is generated, and the user may interrupt while generation continues. Which Messages API behavior best supports this interaction? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the Batch API and poll for the completed result after the entire conversation finishes."
+      },
+      {
+        "id": "B",
+        "text": "Wait for the full non-streaming JSON response before displaying any content."
+      },
+      {
+        "id": "C",
+        "text": "Convert every assistant response to a client-side tool call."
+      },
+      {
+        "id": "D",
+        "text": "Use Messages API streaming and consume the server-sent events as the response is generated."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Streaming delivers server-sent events progressively, allowing the interface to render output as it arrives and respond to user interruption. Batch processing is for asynchronous bulk work, and non-streaming waits for the completed response.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0049",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming",
+      "messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: Batch API is intended for asynchronous work and does not provide immediate progressive chat output.",
+      "B": "Incorrect: non-streaming waits until the completed response is available.",
+      "C": "Incorrect: tool calls are not a mechanism for progressively rendering generated text.",
+      "D": "Correct: streaming emits server-sent events while generation proceeds, enabling incremental display."
+    }
+  }
+}

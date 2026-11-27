@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0045",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "001148a3f54b129115cbbe93a0aaf4848cac9db8fa8f2c0b30482033bca3c94d",
+  "revisedRecordSha256": "c7168a20392cca0ca59333bcf5231930bebebab6cbecbc053f4887a25aff9f2c",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "agent-sdk-dynamic-workflows"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+      "sourceId": "agent-sdk-dynamic-workflows",
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-08-dynamic-workflows"
+    }
+  ],
+  "before": {
+    "id": "exam-0045",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about agent orchestration cost: Parallelism can improve throughput while increasing spend. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Subagents and workflows can consume materially more tokens than a single agent."
+      },
+      {
+        "id": "B",
+        "text": "Let the model decide whether an irreversible action needs approval."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Code-defined dynamic workflows are useful when orchestration itself should be repeatable and enforceable."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Subagents and workflows can consume materially more tokens than a single agent.” and “Code-defined dynamic workflows are useful when orchestration itself should be repeatable and enforceable.”. Parallelism can improve throughput while increasing spend. The script can make verification structural instead of optional. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0045",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0045",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A team considers using five specialist subagents for independent research tasks instead of one agent. Which TWO trade-offs are accurate? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Parallel independent workers can reduce wall-clock latency compared with running the tasks serially."
+      },
+      {
+        "id": "B",
+        "text": "Multiple agents always use fewer total tokens than one agent because their contexts are separate."
+      },
+      {
+        "id": "C",
+        "text": "Parallel subagents guarantee that every returned finding is correct without review."
+      },
+      {
+        "id": "D",
+        "text": "More subagents and their outputs can increase total token use and cost, so delegation should be justified by task scale or verification needs."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "A and D capture the trade-off: concurrent independent work can reduce elapsed time, but additional agents and their work increase token consumption and cost. Parallelism does not imply lower spend or guarantee correctness.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0045",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "agent-sdk-dynamic-workflows"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: parallel independent tasks can reduce elapsed time compared with serial execution.",
+      "B": "Incorrect: separate contexts do not mean fewer total tokens; each worker still consumes tokens.",
+      "C": "Incorrect: parallelism does not guarantee correctness; results still require validation.",
+      "D": "Correct: additional agents and returned work can raise token use and cost."
+    }
+  }
+}

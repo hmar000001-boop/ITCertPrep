@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0059",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "5972ebf364dfdbbda036c2f0a56c6c80dc29732d513f92de9b4a8d8194fcb5a8",
+  "revisedRecordSha256": "b1a6f31d005cecbb9cb926ca05e6432d4443f986581d8e3374d536c770ff4a94",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    }
+  ],
+  "before": {
+    "id": "exam-0059",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including develop phase. Which statement BEST matches the blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Development is part of the system life cycle."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Development is part of the system life cycle.”. It covers designing and implementing the solution. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0059",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0059",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A repository needs durable project instructions for Claude Code that teammates receive when they clone the repository. Which file is the best place for shared project guidance? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A developer’s private shell history."
+      },
+      {
+        "id": "B",
+        "text": "A runtime log file generated after each request."
+      },
+      {
+        "id": "C",
+        "text": "A local machine-specific cache that is not checked into the repository."
+      },
+      {
+        "id": "D",
+        "text": "A repository-level `CLAUDE.md` containing shared project instructions and conventions."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "A project-level `CLAUDE.md` is the appropriate version-controlled location for shared instructions and conventions. Shell history, generated logs and a private local cache are not reliable shared configuration artifacts.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0059",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: shell history is personal, unstructured and not a team instruction artifact.",
+      "B": "Incorrect: runtime logs record past events, not current shared project guidance.",
+      "C": "Incorrect: an unshared local cache does not propagate guidance to teammates.",
+      "D": "Correct: repository-level `CLAUDE.md` provides shared project instructions."
+    }
+  }
+}

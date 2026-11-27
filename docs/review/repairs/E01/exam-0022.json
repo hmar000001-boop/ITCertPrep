@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0022",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "24ff69f0bc26da6cc37b1af200c0efd345aaf8b3084c869427ba8ced7e031ef3",
+  "revisedRecordSha256": "cba7b2e88d620891ba6edc98c732c68d01da7dd823e73e2e315666b2e7fd0219",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0022",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about agent harness: It is part of the system around the model, not the model itself. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "An agent harness is the surrounding execution layer that controls tools, permissions, state, and loop behavior."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “An agent harness is the surrounding execution layer that controls tools, permissions, state, and loop behavior.”. It is part of the system around the model, not the model itself. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0022",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0022",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A team adopts the Agent SDK because it wants Claude Code’s agent loop, tools, sessions, and hooks. Which responsibility still belongs to the application rather than being automatically defined by the SDK? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The SDK’s own agent-loop orchestration and built-in tool integration."
+      },
+      {
+        "id": "B",
+        "text": "The business-specific authorization policy for whether a particular customer may approve a particular payment."
+      },
+      {
+        "id": "C",
+        "text": "The SDK’s session and context-management capabilities."
+      },
+      {
+        "id": "D",
+        "text": "The SDK’s hook registration and event dispatch mechanism."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The SDK supplies the agent loop, tools, context management, sessions and hooks, but the application must define its business authorization rules and connect them to deterministic enforcement. The SDK cannot infer which customer is allowed to approve a specific payment from a generic agent configuration.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0022",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the Agent SDK supplies this agent-loop capability.",
+      "B": "Correct: customer- and transaction-specific business authority is application/domain logic and must be enforced by the application.",
+      "C": "Incorrect: sessions and context management are documented SDK capabilities.",
+      "D": "Incorrect: hooks are part of the SDK’s supported extension/control surface."
+    }
+  }
+}

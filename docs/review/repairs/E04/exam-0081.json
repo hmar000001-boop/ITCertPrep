@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0081",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "c9f2b08fb7636a106fdf46f268bdc221c956906b0112f51f797969769d38cc03",
+  "revisedRecordSha256": "142d1fcd1c2abc2c838d95b041ff3f1ef004edf96c80806b6df78f40100971a8",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-about-claude-pricing-41496b"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "message-batch-api-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "message-batch-api-reference",
+      "url": "https://platform.claude.com/docs/en/api/messages/batches"
+    }
+  ],
+  "before": {
+    "id": "exam-0081",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A cost report shows that a high-volume offline workload can tolerate delayed results. Which documented pricing characteristic makes the Batch API attractive? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Batch API is discounted relative to synchronous token pricing while accepting asynchronous processing."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “The Batch API is discounted relative to synchronous token pricing while accepting asynchronous processing.”. The engineering tradeoff is cost versus immediacy. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0081",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-about-claude-pricing-41496b"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0081",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A batch has entered `canceling` after an operator requests cancellation. Some requests are already in progress and cannot be interrupted. What should the application expect? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "In-progress non-interruptible requests may complete before cancellation is finalized; the batch can then reach its final canceled state."
+      },
+      {
+        "id": "B",
+        "text": "Every active request is guaranteed to stop immediately and all completed results are erased."
+      },
+      {
+        "id": "C",
+        "text": "The batch is automatically converted into synchronous Messages requests."
+      },
+      {
+        "id": "D",
+        "text": "Cancellation changes the batch into a prompt-caching operation."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Batch cancellation is asynchronous: requests already in progress and not interruptible may complete before the batch finalizes cancellation. Cancellation does not erase completed work or convert the operation into another API capability.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0081",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "message-batch-api-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: the API documents a `canceling` state while in-progress non-interruptible requests may finish.",
+      "B": "Incorrect: cancellation is not an instantaneous rollback and does not erase completed results.",
+      "C": "Incorrect: canceling a batch does not convert it into synchronous requests.",
+      "D": "Incorrect: cancellation and prompt caching are unrelated features."
+    }
+  }
+}

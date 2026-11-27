@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0068",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "aa14e5e9d7ad9a44c436bddf4fc2e9fbb20932de5d534ce0e3e3554b7641cbec",
+  "revisedRecordSha256": "de6868083a34e20662d172107e906ff758c682763e7c258204f2fef7860a9eb1",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api",
+      "vision"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+    },
+    {
+      "sourceId": "vision",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    }
+  ],
+  "before": {
+    "id": "exam-0068",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A production Claude integration has a requirement specifically about PDF input: Uploaded documents can be referenced later by file_id. Which implementation BEST matches the documented behavior. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "The Files API supports PDFs as document content for Claude."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “The Files API supports PDFs as document content for Claude.”. Uploaded documents can be referenced later by file_id. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0068",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0068",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A service analyzes the same large PDF in many separate Messages API requests. It currently uploads the document bytes with every request. Which change best uses the Files API? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the PDF to a tool schema and include it as the `tool_choice` value."
+      },
+      {
+        "id": "B",
+        "text": "Resend the PDF bytes in every request because file references cannot be reused."
+      },
+      {
+        "id": "C",
+        "text": "Upload the PDF once, retain the returned `file_id`, and reference it in supported document content blocks for later requests."
+      },
+      {
+        "id": "D",
+        "text": "Place the PDF text in the `stop_reason` field so later requests can access it."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Files API supports a create-once/use-many-times pattern: upload the file, retain its `file_id`, and reference it in later Messages requests where the model supports that file type. Uploading bytes repeatedly wastes transfer; unrelated request fields do not store documents.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0068",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api",
+      "vision"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `tool_choice` configures tool behavior; it is not a file-reference mechanism.",
+      "B": "Incorrect: the Files API exists to avoid retransmitting content on every request.",
+      "C": "Correct: reuse the uploaded file identifier in a supported document block and respect model/file-type support.",
+      "D": "Incorrect: `stop_reason` describes completion state and cannot store document content."
+    }
+  }
+}

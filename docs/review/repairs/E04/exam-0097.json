@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0097",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7d86abf373baa778b64683adcefceb6af653769f95e57dbe1de89a5d37f237ee",
+  "revisedRecordSha256": "807f16ee2a02e2996a815b05fee38f3b4165bec0c4b2f1e0625351b0640c5de4",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    }
+  ],
+  "before": {
+    "id": "exam-0097",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving large refactor. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Large-scale refactoring may span many modules and requires broader planning and validation."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Large-scale refactoring may span many modules and requires broader planning and validation.”. The change should be managed as a system-level engineering effort. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0097",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0097",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A long-running Messages API request repeatedly reaches an upstream timeout before the application receives a complete response. Which documented integration adjustment can help with long-running responses? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase the prompt length so the API can complete faster."
+      },
+      {
+        "id": "B",
+        "text": "Use the streaming Messages API for long-running requests and handle stream-level errors/incomplete termination explicitly."
+      },
+      {
+        "id": "C",
+        "text": "Assume every HTTP 504 is a model refusal and show a refusal message to the user."
+      },
+      {
+        "id": "D",
+        "text": "Retry the same request without limits and ignore the timeout category."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The API error guidance identifies `timeout_error` and recommends streaming Messages API for long-running requests. Streaming still requires handling errors that occur after the initial HTTP response and detecting incomplete streams; it does not turn a timeout into a refusal or justify unlimited retries.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0097",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: increasing prompt length does not fix a request timeout and may add work.",
+      "B": "Correct: use streaming for long-running Messages requests and handle mid-stream failures/terminal events.",
+      "C": "Incorrect: HTTP 504 timeout is an integration timeout, not a model refusal stop reason.",
+      "D": "Incorrect: unbounded retries can amplify load and hide the root cause."
+    }
+  }
+}

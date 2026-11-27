@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0070",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "20a3d6f06e80a1ec4c0b779b69cf2a37aca82ed73d7d6968a5d8903bd3a31f51",
+  "revisedRecordSha256": "a8eb50f08c1609b5ab90cc4cd90f3224bff5d5501d79dff68a82312e40b3b82e",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-about-claude-pricing-41496b"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "batch-processing",
+      "message-batch-api-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "batch-processing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    },
+    {
+      "sourceId": "message-batch-api-reference",
+      "url": "https://platform.claude.com/docs/en/api/messages/batches"
+    }
+  ],
+  "before": {
+    "id": "exam-0070",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "The workload is explicitly asynchronous and cost is a major constraint. Which API tradeoff gives the documented pricing benefit while accepting delayed completion? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Batch API provides a 50% discount on both input and output token charges relative to synchronous pricing."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "The Batch API is discounted relative to synchronous token pricing while accepting asynchronous processing."
+      },
+      {
+        "id": "D",
+        "text": "Change the model before investigating an HTTP integration error."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “The Batch API provides a 50% discount on both input and output token charges relative to synchronous pricing.” and “The Batch API is discounted relative to synchronous token pricing while accepting asynchronous processing.”. The tradeoff is asynchronous processing rather than immediate realtime responses. The engineering tradeoff is cost versus immediacy. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0070",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-about-claude-pricing-41496b"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0070",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A team submits many independent Messages API requests in one Batch. It wants to understand both the pricing trade-off and the processing model. Which TWO statements are correct? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Message Batches API processes requests asynchronously rather than returning every individual response synchronously at submission time."
+      },
+      {
+        "id": "B",
+        "text": "Every request in a batch must be identical and share one response body."
+      },
+      {
+        "id": "C",
+        "text": "The documented Batch API pricing offers a 50% discount relative to standard API pricing for the covered usage."
+      },
+      {
+        "id": "D",
+        "text": "The API guarantees that results are returned in the exact order requests were submitted."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "explanation": "A and C are distinct Batch API properties: processing is asynchronous, and the published pricing offers a 50% discount for covered usage. Batch requests need not be identical, and results are not guaranteed to arrive in submission order, so clients should correlate them by `custom_id`.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0070",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "batch-processing",
+      "message-batch-api-reference"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: clients submit the batch and retrieve status/results later; this is asynchronous processing.",
+      "B": "Incorrect: a batch contains multiple individual Message requests, not one shared response.",
+      "C": "Correct: the documented pricing discount is 50% for covered usage compared with standard pricing.",
+      "D": "Incorrect: result order is not guaranteed; correlate each line using its `custom_id`."
+    }
+  }
+}

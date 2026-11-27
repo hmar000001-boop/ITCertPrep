@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0032",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "0a16af9c5cb9cf33c3105121b398624d516bc6e717abc72c056e3e2007141c2d",
+  "revisedRecordSha256": "6a78ce1bdf470d29605acbea0e601de3dbab8dc1940293c9a401096cca6f3c6f",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "eval-testing-debugging/evaluation-design",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0032",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about PydanticAI: It is listed alongside other frameworks for multi-step agent work. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "PydanticAI is named in the guide as an example of an agentic abstraction framework."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “PydanticAI is named in the guide as an example of an agentic abstraction framework.”. It is listed alongside other frameworks for multi-step agent work. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0032",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0032",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "evaluation-design",
+    "type": "single-choice",
+    "prompt": "A team is evaluating an agent that can call tools. A final answer can look correct even when the agent skipped a required verification step. Which evaluation design best detects that failure? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grade only the final prose response and ignore intermediate actions because they are not user-visible."
+      },
+      {
+        "id": "B",
+        "text": "Include task cases with expected tool/action criteria and inspect the execution trajectory as well as the final outcome."
+      },
+      {
+        "id": "C",
+        "text": "Run one hand-picked happy-path prompt and infer reliability from that single result."
+      },
+      {
+        "id": "D",
+        "text": "Increase the model’s token limit and treat longer answers as evidence of correct execution."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "For a tool-using agent, evaluation should include realistic cases and assess whether the required actions and verification occurred, not just whether the final wording looks plausible. A final-answer-only grader can miss skipped actions; one happy path gives weak coverage; output length is not a correctness metric.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0032",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: final prose alone can conceal a skipped required tool or verification action.",
+      "B": "Correct: evaluate the trajectory/actions as well as the final outcome using cases with expected action criteria.",
+      "C": "Incorrect: a single happy path provides weak coverage and does not reveal skipped steps across varied cases.",
+      "D": "Incorrect: longer output is not evidence that the required actions occurred."
+    }
+  }
+}

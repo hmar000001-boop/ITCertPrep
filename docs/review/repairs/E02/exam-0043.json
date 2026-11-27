@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0043",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "11eb3216221462ed055e53ca4a21cc6cf64d2ab15cfea550f0ff5b7ed20f9a07",
+  "revisedRecordSha256": "dd9b28d066fb8789b61d39577509d7f9d24f0cfcb1972bbbf46e9809b47e0035",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "prompt-context-engineering/context-management-long-sessions",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "context-editing"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "context-windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "sourceId": "context-editing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+    }
+  ],
+  "before": {
+    "id": "exam-0043",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about memory concept: Memory must still be bounded and relevant so it does not become uncontrolled context growth. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Memory is included by the official blueprint as an agent pattern for retaining useful information across work."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Memory is included by the official blueprint as an agent pattern for retaining useful information across work.”. Memory must still be bounded and relevant so it does not become uncontrolled context growth. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0043",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0043",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "context-management-long-sessions",
+    "type": "single-choice",
+    "prompt": "An assistant must remember a customer’s approved shipping preference across separate sessions without sending the entire customer history on every request. Which application design is most appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Assume the Messages API automatically persists all prior conversation content for every new request."
+      },
+      {
+        "id": "B",
+        "text": "Copy the entire historical transcript into every prompt regardless of relevance."
+      },
+      {
+        "id": "C",
+        "text": "Store durable customer facts in application-managed persistent storage and retrieve only the relevant facts when needed."
+      },
+      {
+        "id": "D",
+        "text": "Rely on the model’s hidden reasoning to preserve the preference after the session ends."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Messages API request context is supplied by the application; durable cross-session facts therefore need application-managed storage or another explicitly configured persistence mechanism. Retrieve only relevant facts to control context size. The other choices assume automatic persistence or rely on hidden state that is not a storage contract.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0043",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "context-editing"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the Messages API does not automatically persist complete conversation history across separate requests/sessions.",
+      "B": "Incorrect: copying the entire transcript wastes context and can expose irrelevant data.",
+      "C": "Correct: persist durable facts in application-managed storage and retrieve only the subset relevant to the new task.",
+      "D": "Incorrect: hidden reasoning is not a durable or accessible persistence mechanism."
+    }
+  }
+}

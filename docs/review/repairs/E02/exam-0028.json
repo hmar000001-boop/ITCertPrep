@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0028",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "33dcbc4fb433d386b43eb0a2031a03b2f05b3f7e900a5c509fe0e19e0b97f36f",
+  "revisedRecordSha256": "ce5ad7ab0bb8f0d7f8b3fe499999fd06bbe0da39fb7e1c27db2cab4a9d8864bd",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-python-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-python-reference",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python"
+    }
+  ],
+  "before": {
+    "id": "exam-0028",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about run spend limit: The limit provides a hard economic boundary for an execution. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Agentic workflows can impose a maximum spend budget."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Agentic workflows can impose a maximum spend budget.”. The limit provides a hard economic boundary for an execution. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0028",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0028",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A team runs the Claude Agent SDK in its own service and wants to limit spend for one agentic run. Which option and caveat are accurately described by the SDK? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a Messages API `max_tokens` value; it caps the total dollar cost of all tool calls."
+      },
+      {
+        "id": "B",
+        "text": "Use a Managed Agents session budget; it pauses the session and can be resumed."
+      },
+      {
+        "id": "C",
+        "text": "Use the Agent SDK `max_budget_usd` option; budget enforcement is checked after API calls, so final spend can exceed the configured value by up to an in-flight call."
+      },
+      {
+        "id": "D",
+        "text": "Use `max_turns`; it is a dollar-denominated limit that guarantees no spend beyond the exact amount."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Agent SDK exposes `max_budget_usd` as a spend-control option. The budget is checked after an API call completes, so a run can exceed the configured amount by the cost of that call. Managed Agents session budgets have different pause/resume semantics; `max_tokens` and `max_turns` limit output/turns, not dollars.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0028",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-python-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `max_tokens` limits generated output tokens, not total spend.",
+      "B": "Incorrect: Managed Agents session budgets have pause/resume semantics and are a different runtime control.",
+      "C": "Correct: `max_budget_usd` is the Agent SDK spend option; checks occur after calls, so the in-flight call can take spend beyond the threshold.",
+      "D": "Incorrect: `max_turns` limits turns, not a dollar amount."
+    }
+  }
+}

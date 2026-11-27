@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0030",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "249dae3f5fb50738096040f44686d76ae29015f05cd76b0540f46159f3a12e55",
+  "revisedRecordSha256": "897b5ebddca1a7191b836e5986d638bfe01dc7226024c084d0d55c0c5625fe19",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "C",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "C",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0030",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about agent SDK orchestration: It can coordinate tools, subagents, hooks, and workflow behavior. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Use a larger model without changing the orchestration design."
+      },
+      {
+        "id": "C",
+        "text": "The Claude Agent SDK provides agent-oriented orchestration primitives rather than requiring every application to build the full loop itself."
+      },
+      {
+        "id": "D",
+        "text": "A pre-tool hook can inspect or deny a tool action before it executes."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “The Claude Agent SDK provides agent-oriented orchestration primitives rather than requiring every application to build the full loop itself.” and “A pre-tool hook can inspect or deny a tool action before it executes.”. It can coordinate tools, subagents, hooks, and workflow behavior. This creates a deterministic guardrail in front of risky operations. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0030",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0030",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A team uses the Agent SDK and wants both SDK-managed agent orchestration and a deterministic guard before risky tools execute. Which TWO statements correctly describe the design? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The application must implement every model/tool turn itself because the Agent SDK supplies only an HTTP client."
+      },
+      {
+        "id": "B",
+        "text": "A `PostToolUse` hook can reliably prevent the pending operation before it runs."
+      },
+      {
+        "id": "C",
+        "text": "The Agent SDK provides an agent loop and related capabilities so the application need not build the whole loop from raw Messages API calls."
+      },
+      {
+        "id": "D",
+        "text": "A `PreToolUse` hook can inspect a pending tool call and allow, block, or modify it before execution."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D describe separate responsibilities: the SDK supplies an agent-oriented runtime, and `PreToolUse` is the pre-execution control point. A misstates the SDK’s role. `PostToolUse` runs after execution and is therefore too late to prevent that call.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0030",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: the SDK supplies agent-loop capabilities; an application does not have to recreate the complete loop from raw Messages calls.",
+      "B": "Incorrect: `PostToolUse` runs after a call and cannot block that pending action.",
+      "C": "Correct: the Agent SDK supplies agent-oriented orchestration and runtime capabilities.",
+      "D": "Correct: `PreToolUse` is the hook that can inspect and block or modify a call before execution."
+    }
+  }
+}

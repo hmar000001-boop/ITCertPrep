@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0025",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "25df738c0261a4b5b1782db81d763c245f660b54c555bde302beb99fde0355cc",
+  "revisedRecordSha256": "6c86ff2198b7943ba7b1e8dd687ecc2cdef7f0f16524c401d62f91f364d7f670",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks",
+      "agent-sdk-permissions"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    },
+    {
+      "sourceId": "agent-sdk-permissions",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+    }
+  ],
+  "before": {
+    "id": "exam-0025",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about post-tool audit: The hook runs independently of the model choosing to log the event. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the model decide whether an irreversible action needs approval."
+      },
+      {
+        "id": "B",
+        "text": "A post-tool hook can perform deterministic follow-up work such as audit logging after a tool executes."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "An explicit allowed-tools list limits which tools an agent can use."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “A post-tool hook can perform deterministic follow-up work such as audit logging after a tool executes.” and “An explicit allowed-tools list limits which tools an agent can use.”. The hook runs independently of the model choosing to log the event. Granting access to a tool does not make every other tool available. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0025",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0025",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "multiple-response",
+    "prompt": "A compliance team is documenting hook responsibilities for an Agent SDK workflow. Which TWO statements correctly distinguish pre-execution enforcement from post-execution auditing? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`PostToolUse` is the reliable point to deny a destructive operation before it reaches the tool."
+      },
+      {
+        "id": "B",
+        "text": "`PostToolUse` runs after a tool returns and can record its result for audit."
+      },
+      {
+        "id": "C",
+        "text": "`PreToolUse` always runs after the tool output has been added to the conversation."
+      },
+      {
+        "id": "D",
+        "text": "`PreToolUse` can inspect a pending call and block or modify it before the tool executes."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "B and D correctly describe hook timing. `PostToolUse` is useful for recording the completed tool result; `PreToolUse` can inspect the pending action and deny or modify it before execution. The reverse timing claims in A and C would make the security control too late or misclassify the event.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0025",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks",
+      "agent-sdk-permissions"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: `PostToolUse` is after execution and cannot prevent the action that has already occurred.",
+      "B": "Correct: this is the after-execution audit point for a successful tool result.",
+      "C": "Incorrect: `PreToolUse` fires before execution, not after the tool result is added.",
+      "D": "Correct: `PreToolUse` is the event for deterministic inspection, denial or modification before execution."
+    }
+  }
+}

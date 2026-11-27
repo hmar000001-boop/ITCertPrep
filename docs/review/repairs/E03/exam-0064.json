@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0064",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "859e5daaf980772a5e698d97ad1e600a1161e03278bc9a136d971683c3b0a15a",
+  "revisedRecordSha256": "1c0d8d9d0d4c61588d38bf5d382945400c11da30dd5bdd09f37c9dd4226d1fb8",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-plugins",
+      "code-settings"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-hooks",
+      "url": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0064",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including life-cycle framework. Which statement BEST matches the blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Systems life-cycle frameworks organize development, implementation, operation, and maintenance."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Systems life-cycle frameworks organize development, implementation, operation, and maintenance.”. They provide a repeatable way to manage systems over time. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0064",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0064",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team needs a project-wide pre-execution check that blocks a risky Claude Code tool action before it runs. Which configuration approach is appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put a sentence in `CLAUDE.md` and assume natural-language instructions deterministically block the action."
+      },
+      {
+        "id": "B",
+        "text": "Configure only a `PostToolUse` hook, because it can prevent the pending operation from executing."
+      },
+      {
+        "id": "C",
+        "text": "Ask each developer to remember to run a manual review after every tool call, without recording the shared control."
+      },
+      {
+        "id": "D",
+        "text": "Declare the appropriate `PreToolUse` hook in the supported project hook/settings configuration and make the hook enforce the check before execution."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "A `PreToolUse` hook is the pre-execution control point. Registering it in the supported project hook/settings configuration makes the control part of the shared, reviewable project setup. `CLAUDE.md` can communicate guidance but is not a deterministic execution hook; `PostToolUse` runs too late; an informal manual check is not a shared enforced control.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0064",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-hooks",
+      "code-settings",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: project instructions do not themselves provide deterministic pre-execution blocking.",
+      "B": "Incorrect: `PostToolUse` runs after a tool finishes and cannot prevent that operation.",
+      "C": "Incorrect: an unrecorded manual habit is not a reliable shared control.",
+      "D": "Correct: configure a project-scoped `PreToolUse` hook so the check runs before the action."
+    }
+  }
+}

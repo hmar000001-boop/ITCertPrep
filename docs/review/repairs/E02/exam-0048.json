@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0048",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "22ea04b76da31ec2cea19f7e7abb12890785f21b56bfa1f6e299838de61159a7",
+  "revisedRecordSha256": "280cba799ab2d3b4b1904ebe8bd8f9356b8d5ed7c861cce11409e9f23e4b0fd5",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "security-safety/api-key-credential-handling",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-auth",
+      "managed-agents-security"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-auth",
+      "url": "https://platform.claude.com/docs/en/api/overview#authentication"
+    },
+    {
+      "sourceId": "managed-agents-security",
+      "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+    }
+  ],
+  "before": {
+    "id": "exam-0048",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about infrastructure requirements. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Infrastructure requirements describe constraints or needs of the environment in which the solution runs."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Infrastructure requirements describe constraints or needs of the environment in which the solution runs.”. They can include capacity, connectivity, deployment, or runtime constraints. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0048",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0048",
+    "topicId": "security-safety",
+    "sectionId": "api-key-credential-handling",
+    "type": "single-choice",
+    "prompt": "A desktop application is distributed to customers. It calls the Claude API directly and includes a long-lived Anthropic API key in its packaged configuration. What is the strongest correction? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Obfuscate the key in the application bundle so users cannot find it easily."
+      },
+      {
+        "id": "B",
+        "text": "Place the key in a prompt instruction and ask Claude not to reveal it."
+      },
+      {
+        "id": "C",
+        "text": "Move the credential to a trusted server-side component, keep it out of the client bundle, and apply controlled access and rotation."
+      },
+      {
+        "id": "D",
+        "text": "Use one shared key in a public repository so deployments remain consistent."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "A distributed client cannot keep a long-lived embedded secret confidential. A trusted backend should hold the credential and enforce access, monitoring and rotation. Obfuscation, prompt instructions, or public storage do not protect the secret.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0048",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-auth",
+      "managed-agents-security"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: obfuscation does not make a client-embedded credential secret from the client owner.",
+      "B": "Incorrect: prompt text does not protect a credential embedded in a distributed application.",
+      "C": "Correct: a trusted backend should hold the key and control access, monitoring and rotation.",
+      "D": "Incorrect: public source control exposes the credential rather than protecting it."
+    }
+  }
+}

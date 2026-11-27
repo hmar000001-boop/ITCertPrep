@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0062",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2b909e2677ee72b21db6d39c304f7a1486a71c8e7c7d8351366ce4c854702162",
+  "revisedRecordSha256": "4bcfae7d139a34726d776e924d45f1a7597c317e27b89cab8473f2d0d16932b0",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    }
+  ],
+  "before": {
+    "id": "exam-0062",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including maintain phase. Which statement BEST matches the blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Maintenance is part of the life cycle."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Maintenance is part of the life cycle.”. Production software continues to evolve after initial release. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0062",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0062",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "single-choice",
+    "prompt": "A developer has a model configured in `.claude/settings.json` and also exports `ANTHROPIC_MODEL` in the shell. For one run, the developer supplies a `--model` flag. There is no managed model restriction. Which value controls that session? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The project settings file always wins over all command-line flags and environment variables."
+      },
+      {
+        "id": "B",
+        "text": "The `ANTHROPIC_MODEL` environment variable always overrides the `--model` flag."
+      },
+      {
+        "id": "C",
+        "text": "The `--model` flag selects the model for that session, overriding the environment variable and file value."
+      },
+      {
+        "id": "D",
+        "text": "Claude Code ignores all three values and selects a model randomly for each request."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Claude Code documents a `--model` flag for the current session. For a model setting, that flag overrides the value supplied by ANTHROPIC_MODEL and the model configured in settings files; an organization-managed model restriction can constrain the available choices, which this scenario explicitly excludes.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0062",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the model flag is a per-session override and takes precedence over the file setting.",
+      "B": "Incorrect: the documented model flag overrides both the environment variable and file settings for that session.",
+      "C": "Correct: the model flag is a per-session override; managed restrictions are excluded by the scenario.",
+      "D": "Incorrect: the documented precedence and per-session override mechanisms determine the effective model."
+    }
+  }
+}

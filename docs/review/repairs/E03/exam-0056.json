@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0056",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "5b7711cbf6078515acb5799bf5e42012cd73824deb2cabc4dbf8f464f8cd45aa",
+  "revisedRecordSha256": "238e12e3dddc916ef34cca98204e0c420fed7ae9c23422965d734a1f43a5ec94",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "managed-agents-overview",
+      "managed-agents-sessions"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "managed-agents-overview",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+    },
+    {
+      "sourceId": "managed-agents-sessions",
+      "url": "https://platform.claude.com/docs/en/managed-agents/sessions"
+    }
+  ],
+  "before": {
+    "id": "exam-0056",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about solution architecture. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Requirements should be evaluated in the context of the proposed solution architecture."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Requirements should be evaluated in the context of the proposed solution architecture.”. Architecture choices affect how requirements are satisfied. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0056",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0056",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A long-running code-assistance task completes an initial turn and its Managed Agents session becomes idle. Later, the user asks the agent to run tests against files it changed earlier. The application needs the same conversation history and sandbox state. What should it do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a new session for the follow-up; the agent definition automatically carries over the prior session transcript and sandbox files."
+      },
+      {
+        "id": "B",
+        "text": "Send a new `user.message` event to the existing session; the session retains its conversation history and its sandbox is checkpointed when idle."
+      },
+      {
+        "id": "C",
+        "text": "Create a new environment because an idle session discards its sandbox and conversation history."
+      },
+      {
+        "id": "D",
+        "text": "Archive the session after the first turn; archived sessions continue accepting user events and resume automatically."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Managed Agents sessions persist between interactions. Sending another `user.message` to the existing session resumes the task with its conversation history, and the sandbox is checkpointed when the session becomes idle. Creating a new session does not automatically inherit the earlier session state; an archived session is not the mechanism for continuing work.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0056",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "managed-agents-overview",
+      "managed-agents-sessions"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a new session references an agent and environment but does not automatically inherit another session’s transcript or filesystem state.",
+      "B": "Correct: send a new user.message event to the existing session; Managed Agents retains the history and checkpoints the sandbox when idle.",
+      "C": "Incorrect: idle sessions preserve their state; creating a new environment is not required to resume them.",
+      "D": "Incorrect: archiving prevents new events from being sent to the session; use an idle, non-archived session for follow-up work."
+    }
+  }
+}

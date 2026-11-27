@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0057",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "093b7407b0b59e7b1d134f1c9e9449f7f42709938492bcaa2a942cb846f87563",
+  "revisedRecordSha256": "df9597b49529905234a64c6415654523ef15e6540bc2cb4e5b0f43d138b6dee2",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    }
+  ],
+  "before": {
+    "id": "exam-0057",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about latency requirement. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Latency targets can determine whether a synchronous, streaming, or batch design is appropriate."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Latency targets can determine whether a synchronous, streaming, or batch design is appropriate.”. A strict interactive deadline differs from an overnight workload. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0057",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0057",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A chat application must show text as Claude generates it so users perceive progress during a long response. The application is not submitting an offline batch. Which API mode best fits? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the Message Batches API and wait for all requests to complete."
+      },
+      {
+        "id": "B",
+        "text": "Use Messages API streaming and process the server-sent events as they arrive."
+      },
+      {
+        "id": "C",
+        "text": "Use only the Files API because it stores generated text incrementally."
+      },
+      {
+        "id": "D",
+        "text": "Use non-streaming Messages requests and display a progress bar unrelated to response events."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Messages API streaming sends server-sent events while generation proceeds, supporting progressive rendering. Batch processing is designed for asynchronous bulk work; Files API stores files, and an unrelated progress bar does not deliver partial model output.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0057",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: Batch API is not the interactive progressive-output path.",
+      "B": "Correct: streaming exposes message/content-block events as generation proceeds.",
+      "C": "Incorrect: the Files API is for file storage and references, not streaming text.",
+      "D": "Incorrect: a UI animation does not provide the actual partial response content."
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0060",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4efaedb3be0ddb6fb682dfff584bd3bd5a3895c976b61a785966baebf6cfe5bb",
+  "revisedRecordSha256": "9301e4971e17c909e0704f37b46066f30d3d8f8ecfde91217f12f5e7d6af2586",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "C",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "C",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "models-overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0060",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including implement stage. Which statement BEST matches the blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Hard-code the API credential into application source code."
+      },
+      {
+        "id": "C",
+        "text": "Implement is an explicit life-cycle stage named by the blueprint."
+      },
+      {
+        "id": "D",
+        "text": "Development is part of the system life cycle."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Implement is an explicit life-cycle stage named by the blueprint.” and “Development is part of the system life cycle.”. It covers putting the developed system into its intended environment. It covers designing and implementing the solution. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0060",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0060",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A release process must make two changes reproducible across development, staging and production. Which TWO controls directly support the guide’s Configuration and SDLC Integration objective? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let each environment silently select the newest model and prompt at runtime."
+      },
+      {
+        "id": "B",
+        "text": "Store production credentials in the checked-in `CLAUDE.md` so all developers share them."
+      },
+      {
+        "id": "C",
+        "text": "Pin the intended Claude model/version in deployment configuration and review changes before promotion."
+      },
+      {
+        "id": "D",
+        "text": "Version the prompt/configuration artifacts and validate the effective environment settings in CI before release."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D provide reproducibility and controlled promotion: pin the model version, version prompt/config artifacts, and validate environment-specific effective settings in CI. Auto-upgrading silently and committing secrets undermine reproducibility and security.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0060",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: silent upgrades create environment drift and unreviewed behavior changes.",
+      "B": "Incorrect: credentials do not belong in shared instructions or source control.",
+      "C": "Correct: model-version pinning makes the deployed model choice explicit and reviewable.",
+      "D": "Correct: versioned prompts/configuration plus CI checks make environment effects visible before promotion."
+    }
+  }
+}

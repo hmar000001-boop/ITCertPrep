@@ -1,53 +1,68 @@
-# CCDV-F v1.2 provisional question review — status (2026-11-27)
+# CCDV-F v1.2 provisional question review — consolidated status (2026-11-27)
 
-## Scope
+## Scope and baseline
 
-The frozen review queue contains **1,219 provisional questions**: 317 exam-practice questions and 902 knowledge checks. The December 7, 2026 exam guide is the only target blueprint. The full bank is preserved unchanged while reviews are underway.
+The frozen provisional queue contains **1,219 questions**: 317 exam-practice items and 902 knowledge checks. The sole target is the Claude Certified Developer – Foundations Exam Guide v1.1 effective **December 7, 2026**. The 164 records previously tagged `december-blueprint-structured-review` are outside this provisional queue. The immutable v1.2 baseline remains unchanged.
 
-## Progress
+## Current progress
 
-| Work unit | Records | First-pass complete | Independent pass | Promoted |
-|---|---:|---:|---:|---:|
-| Priority triage P00 | 11 | 11 | 0 | 0 |
-| Exam batch E01 | 25 | 25 | 0 | 0 |
-| Exam batch E02 | 25 | 25 | 0 | 0 |
-| Unique question IDs covered (P00 ∪ E01 ∪ E02) | 60 | 60 | 0 | 0 |
-| Remaining first-pass queue | 1,159 | 0 | — | 0 |
+| Workstream | Records | Full first pass | Collection repair | Post-revision independent blind verification | Mock promotions |
+|---|---:|---:|---:|---:|---:|
+| E01 (`exam-0001`–`exam-0025`) | 25 | 25 | 25 | 0 / 25 | 0 |
+| E02 (`exam-0026`–`exam-0050`) | 25 | 25 | 25 | 0 / 25 | 0 |
+| E03 (`exam-0051`–`exam-0075`) | 25 | 25 | 25 | 0 / 25 | 0 |
+| E04 (`exam-0076`–`exam-0100`) | 25 | 25 | 25 | 0 / 25 | 0 |
+| **Unique full first-pass records** | **100** | **100 / 1,219** | **100 / 100 repaired** | **0 / 100** | **0** |
 
-`exam-0010` is in both P00 and E01. E02 covers a separate range (`exam-0026`–`exam-0050`), so 11 + 25 + 25 work-unit records represent 60 unique question IDs, not 61. Every reviewed question remains `legacy-provisional`, `mockEligible=false`, and `independent_verification=PENDING`.
+The 11-item P00 priority triage is not counted as a completed full first pass. It overlaps the regular exam queue. No knowledge-check item has completed its full first pass. E01/E02's 50 initial blind checks were performed on the original versions; they do not verify the revised records. All 100 revised E01–E04 questions remain provisional and `mockEligible=false`.
 
-## E01 findings
+## Repair transition completed
 
-- Two confirmed answer-key defects: `exam-0015` and `exam-0025`. Both treat Agent SDK `allowed_tools` as an exclusive allowlist. The current official permissions guide distinguishes `allowed_tools` (auto-approval/permission behavior) from `disallowed_tools` (tool/call restriction).
-- One multiple-response mismatch: `exam-0020` keys a second response unrelated to the turn-budget scenario.
-- Four duplicate/near-duplicate families require deduplication or genuinely different decisions: `exam-0007`/`exam-0009`, `exam-0005`/`exam-0010`, `exam-0002`/`exam-0011`, and `exam-0012`/`exam-0013`.
-- `exam-0018` overlaps the hook lifecycle decision in `exam-0017`; it should test a distinct hook event or be retired.
-- Recurring weakness: generic filler distractors and explanations that mostly repeat the answer rather than explain why alternatives are wrong.
-- No E01 records were edited or promoted in this first pass.
+The working application collection now contains repairs for all 100 E01–E04 questions. The first-pass reports were used as the source for this backfill; the full first-pass analysis was not repeated. Each item has a question-specific audit file with an immutable-baseline `before` snapshot, a revised `after` snapshot, source evidence and a canonical revised-record SHA-256. The repair ledger and tracker agree with the live JSON. The tracker preserves the first-pass stem/objective/source snapshot in its original columns and records the revised collection state separately in `working_prompt`, `working_domain`, `working_objective`, `working_source_ids`, `working_item_type` and `working_answer_key`.
 
-## E02 findings
+### E01 — exam-0001 to exam-0025
 
-- `exam-0031` is a critical content defect: it claims `allowed_tools` is an exclusive tool allowlist. Current official Agent SDK permissions documentation says unlisted tools remain available and are evaluated by the permission mode; `disallowed_tools` is the removal/deny mechanism.
-- `exam-0032`, `exam-0033`, and `exam-0034` falsely state that the December exam guide names PydanticAI, Strands and/or LangGraph. The current guide does not name those frameworks in Domain 1. Retire or replace the family; do not repair only the citation.
-- `exam-0028` and `exam-0029` are near-duplicate Agent SDK spend-budget items. Their “hard cap” wording is too absolute because the official Cookbook says spend can already have exceeded the configured budget when the terminal budget error is raised.
-- Multiple-response key mismatches: `exam-0040`, `exam-0045`, and `exam-0050` each key at least one statement that does not answer the stated scenario.
-- `exam-0042` gives an incomplete answer to what an application must do after `stop_reason: tool_use`; the full client contract is execute each tool, preserve the assistant content, return matching `tool_result` blocks, and continue.
-- Objective re-mapping is needed for Messages API tool-use/parallel-call items (`exam-0035`, `exam-0037`, `exam-0042`, `exam-0044`), tool-set design (`exam-0036`), and context bloat (`exam-0039`).
-- Duplicate/overlap families include spend budget (`exam-0028`/`exam-0029`), unsupported framework-name attribution (`exam-0032`–`exam-0034`), `end_turn` termination (`exam-0038`/`exam-0041`), and memory (`exam-0043`/`exam-0047`).
-- No E02 records were edited or promoted in this first pass.
+All 25 records repaired, including architecture/runtime selection, least-privilege permissions, Agent SDK/Managed Agents boundaries, hooks, turn limits, sandbox configuration and duplicate-concept separation. See `CCDV-F-v1.2-E01-collection-repair-report.md` and `repairs/E01/`.
 
-## Review method
+### E02 — exam-0026 to exam-0050
 
-Each item is checked independently against: (1) exact December objective; (2) current official product/spec documentation; (3) answer-key correctness by solving the prompt before viewing the key; (4) every distractor; (5) explanation quality; (6) duplicates and cross-bank conflicts; (7) exam format/response count; and (8) source freshness/version. Every proposed change keeps the original prompt/options/key and an explicit before/after diff.
+All 25 records repaired. Corrections distinguish dynamic workflow barriers, hook timing, SDK run-budget versus Managed Agents session-budget behavior, tool loop/stop reasons, context management, memory, credential placement, refusal and parallel tool execution. See `CCDV-F-v1.2-E02-collection-repair-report.md` and `repairs/E02/`.
 
-A separate second reviewer must re-open the official source and solve the item without relying on the first-pass conclusion. Same-reviewer rechecking may be recorded as an adversarial self-check but not as independent approval. No item enters a timed mock pool until both passes and any adjudication are complete.
+### E03 — exam-0051 to exam-0075
 
-## Next work
+All 25 records repaired. Generic requirements/lifecycle content was replaced with guide-aligned agent, evaluation, configuration, Messages API, Files API, Batch API and MCP connector scenarios. The revised orchestrator item tests evidence-dependent sequential routing rather than duplicating independent parallel subagents; a separate item tests resuming a stateful Managed Agents session. See `CCDV-F-v1.2-E03-collection-repair-report.md` and `repairs/E03/`.
 
-1. Independent, blind re-solve of E01 and E02 (50 records across the two batches, plus the P00 overlap review), with fresh source opening and option-by-option verification.
-2. Continue E03–E13 for the remaining exam-practice queue; record each question's first-pass verdict and stage before/after fixes without editing the live collection.
-3. Process K01–K37 (902 knowledge checks) by objective using the learning-quality gate, not exam-item rules.
-4. Run cross-bank consistency, duplicate, source freshness, objective coverage, blueprint distribution and mock-pool eligibility checks.
-5. Promote only after first-pass review, independent blind verification, adjudication of disagreements, and all blocking findings are closed.
+### E04 — exam-0076 to exam-0100
 
-The detailed E02 first-pass findings are in `CCDV-F-v1.2-batch-E02-first-pass-review.md`. All E02 records remain provisional; their original content has not been changed.
+All 25 records repaired. API items now test exact streaming events, response fields, token usage, tool-result correlation, Batch API lifecycle, model-dependent tool forcing, thinking configuration, API error/retry handling, Files/integration behavior and deployment configuration. Generic REST/refactoring filler was replaced with Claude-specific integration scenarios. See `CCDV-F-v1.2-E04-collection-repair-report.md` and `repairs/E04/`.
+
+## Independent verification and promotion
+
+**Post-revision independent verification: 0/100.** The prior E01/E02 blind review (50 items) assessed the pre-revision records and cannot be reused as a verification of the revised collection. E03/E04 also await post-revision blind verification. A separate answer-key-free packet is provided at `docs/review/blind-verification/E01-E04-post-repair-blind-packet.json`; it withholds correct answers, explanations, option rationales and first-pass findings. The independent reviewer must solve each item against the official sources before receiving the staged explanation/rationale supplement.
+
+All 100 repaired records retain `reviewStatus=legacy-provisional` and `mockEligible=false`. No provisional item has been promoted. The pre-existing 140-item mock-eligible pool outside the provisional queue remains unchanged.
+
+## Validation
+
+- Collection validator passed: 1,383 total records, 457 exam-practice and 926 knowledge checks; all 1,219 provisional records retained.
+- Existing 140-item mock-eligible pool and 70-item mock form constraints retained.
+- Answer-position distributions remain within validator thresholds.
+- SQLite schema v6 and migration smoke tests v3→v4→v5→v6 passed.
+- All 100 `before` audit snapshots match the immutable baseline; all `after` snapshots match the live app JSON; all canonical hashes match the repair ledger.
+- The reproducible `python scripts/validate_repair_audit.py` check passes: 100/100 records reconciled across live collection, immutable baseline, per-question audits, tracker working fields and repair ledger; 0 issues.
+
+## Revised batch strategy
+
+Forward delivery batches use up to **40 questions**, processed in four internal blocks of 10. E01–E04 retain original 25-item boundaries. Exam batches E05–E10 cover the remaining 217 exam-practice questions; knowledge checks K01–K23 cover 902 records. Total: 33 delivery batches rather than 50, a 34% reduction in repeated setup/reporting cycles without reducing individual review depth.
+
+Next first-pass batch: E05, `exam-0101`–`exam-0140` (40 items). It follows completion of the E01–E04 post-revision independent verification/adjudication gate.
+
+## Source-of-truth artifacts
+
+- `CCDV-F-v1.2-review-progress-status.md` — concise project-root progress.
+- `CCDV-F-v1.2-review-progress-status.json` — machine-readable synchronized progress.
+- `docs/review/CCDV-F-v1.2-provisional-question-review-tracker.csv` — canonical question-level tracker; root `...-updated.csv` is a synchronized mirror.
+- `docs/review/CCDV-F-v1.2-collection-repair-ledger.csv` — original/revised hashes and repair state for all 1,219 records.
+- `docs/review/repairs/E01/` through `E04/` — 100 individual before/after audit records.
+- `docs/review/blind-verification/E01-E04-post-repair-blind-packet.json` — answer-key-free independent-verification packet.
+- `docs/review/CCDV-F-v1.2-revised-batch-schedule-2026-11-27.csv` — revised batch schedule.

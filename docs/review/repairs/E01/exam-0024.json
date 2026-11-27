@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0024",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2197a477785c520b630b66de4af0260e3b8c2a8e6277e6b47c4ad439fd74e1e7",
+  "revisedRecordSha256": "a7c13a3ea95144bdd37448ba2c944a00ac75060b9653cfb1f9d2289aac2b0846",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "managed-agents-session-operations",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "managed-agents-session-operations",
+      "url": "https://platform.claude.com/docs/en/managed-agents/session-operations"
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+    }
+  ],
+  "before": {
+    "id": "exam-0024",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about self-hosted deployment: This can provide direct infrastructure control but shifts operational responsibility to your team. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Self-hosted agent deployment keeps the agent runtime in infrastructure you operate."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Self-hosted agent deployment keeps the agent runtime in infrastructure you operate.”. This can provide direct infrastructure control but shifts operational responsibility to your team. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0024",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0024",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "An operator permanently deletes a Claude Managed Agents session to remove its transcript and sandbox. The agent had also referenced a PDF uploaded separately through the Files API. Which cleanup outcome is correct? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Archiving the session deletes its history and sandbox, so no further cleanup is needed."
+      },
+      {
+        "id": "B",
+        "text": "Deleting the Agent definition automatically deletes every session and every separately uploaded Files API file."
+      },
+      {
+        "id": "C",
+        "text": "Deleting the session removes its record, events and associated sandbox; the separately uploaded Files API file must be deleted separately if it also needs removal."
+      },
+      {
+        "id": "D",
+        "text": "Deleting the Files API file also deletes the Managed Agents session transcript and sandbox."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Managed Agents session deletion is permanent for the session record, events and associated sandbox. Files uploaded through the Files API are separate resources and are not deleted with the session, so the application must manage their deletion separately.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0024",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "managed-agents-session-operations",
+      "files-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: archiving preserves the session history and blocks new events; it is not the same as permanent deletion.",
+      "B": "Incorrect: deleting an Agent definition is not the documented operation for deleting a session and its independent Files API resources.",
+      "C": "Correct: a session deletion removes session-owned resources, but Files API uploads are independent and unaffected.",
+      "D": "Incorrect: the Files API file and Managed Agents session have separate lifecycles."
+    }
+  }
+}

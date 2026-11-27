@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0071",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7eac1c5817867869af8ed88fd084efd4d0dc6a191ca07f689e72f8050e6aca5b",
+  "revisedRecordSha256": "1b8891f593a1706ae99410f695fd81d5ee8d6955ec3038fa2e4ce86b695cacb3",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "message-batch-api-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "message-batch-api-reference",
+      "url": "https://platform.claude.com/docs/en/api/messages/batches"
+    }
+  ],
+  "before": {
+    "id": "exam-0071",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A service must process hundreds of thousands of non-urgent requests overnight, and immediate interactive responses are unnecessary. Which API strategy best fits the workload? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Realtime APIs fit interactive latency requirements; batch fits latency-tolerant bulk workloads."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Realtime APIs fit interactive latency requirements; batch fits latency-tolerant bulk workloads.”. The decision is driven by the business requirement rather than by raw model capability. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0071",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0071",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "An application has submitted a Message Batch and saved its `message_batch_id`. It needs to know when the batch has completed before downloading the results. What should it do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retrieve the batch resource by its ID and poll its processing status until it reaches a terminal state, then use the returned results URL."
+      },
+      {
+        "id": "B",
+        "text": "Resend the original batch creation request until the same response is returned."
+      },
+      {
+        "id": "C",
+        "text": "Assume the batch is complete as soon as the create endpoint returns its ID."
+      },
+      {
+        "id": "D",
+        "text": "Wait for a `message_stop` event on the original HTTP connection; batches do not have a status resource."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The Batch API has a retrieve endpoint that can be polled by batch ID. Once processing ends, the response provides the results URL. Creating again may submit duplicate work; the create response does not mean processing is complete, and a batch is not a single streaming Messages response.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0071",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "message-batch-api-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: poll the batch resource and retrieve results only after processing completes.",
+      "B": "Incorrect: resubmitting creation can create duplicate batch work.",
+      "C": "Incorrect: the returned batch ID identifies the asynchronous job; it does not mean completion.",
+      "D": "Incorrect: batch processing has its own status and results endpoints, not one streaming response connection."
+    }
+  }
+}

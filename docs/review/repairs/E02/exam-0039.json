@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0039",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "68b9c10eb0fd73dfb07d7f4d23d98a0816aa87ef92665fce43bf2550e7055573",
+  "revisedRecordSha256": "90bed475660b43a47195458510b7d1a64f955a61ee93848e44d0ffc5ba1b7439",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "prompt-context-engineering/context-management-long-sessions",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "context-windows"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "context-editing"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "context-windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "sourceId": "context-editing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+    }
+  ],
+  "before": {
+    "id": "exam-0039",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about context bloat risk: Context should be curated rather than assumed to improve indefinitely. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Appending every tool result indefinitely can degrade useful context."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Appending every tool result indefinitely can degrade useful context.”. Context should be curated rather than assumed to improve indefinitely. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0039",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "context-windows"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0039",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "context-management-long-sessions",
+    "type": "single-choice",
+    "prompt": "A long-running agent’s context is dominated by verbose outputs from tools that completed several stages ago. The application still needs a concise record of their conclusions. Which strategy best addresses the problem? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep every raw tool response forever because context windows do not have practical limits."
+      },
+      {
+        "id": "B",
+        "text": "Increase the number of tools to make old results less prominent."
+      },
+      {
+        "id": "C",
+        "text": "Resend all old raw outputs at the beginning of every turn."
+      },
+      {
+        "id": "D",
+        "text": "Use context-management techniques to remove or compact stale tool content while retaining the relevant summary needed for later work."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Long sessions require deliberate context management. Stale, verbose tool results can be removed or compacted after the required facts are summarized, preserving useful state without repeatedly carrying the entire raw output. The other options grow context rather than managing it.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0039",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "context-windows",
+      "context-editing"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: context windows are finite, and carrying all raw output indefinitely causes context growth.",
+      "B": "Incorrect: adding tools does not reduce existing context and may generate more output.",
+      "C": "Incorrect: resending old output makes the context problem worse.",
+      "D": "Correct: summarize relevant facts and remove/compact stale tool content with supported context-management techniques."
+    }
+  }
+}

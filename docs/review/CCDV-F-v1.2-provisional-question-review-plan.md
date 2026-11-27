@@ -16,7 +16,7 @@ The 164 questions already tagged `december-blueprint-structured-review` are outs
 1. **Question-by-question, not sample-only.** Every provisional item receives an explicit decision. Passing a batch-level structural check does not validate its members.
 2. **Source-first.** Open the exact official document and relevant section supporting each technical claim. A URL being on an official domain is not proof that it supports the claim.
 3. **Guide versus technical source separation.** The exam guide is authoritative for exam scope and format; Anthropic product documentation is authoritative for Anthropic API, Claude Code and Managed Agents behavior; the MCP specification is authoritative for MCP protocol behavior.
-4. **No silent repair.** Preserve the original question snapshot and ID. Record every changed stem, option, answer, explanation, source or objective mapping in the audit record.
+4. **Traceable in-place repair.** Preserve the immutable original question snapshot and stable ID. During the same first-pass review, repair, rewrite, remap or retire each item as justified; record every changed stem, option, answer, explanation, source or objective mapping in a before/after audit record. Do not defer accepted fixes to a later collection-wide repair pass.
 5. **No unsupported inference.** Mark an item `needs-source` or `retired` when official sources do not support a defensible answer. Do not use general web articles or vendor blogs to fill gaps.
 6. **Mock eligibility is earned.** An item enters a timed exam pool only after all exam-item gates pass. Knowledge checks remain learning items and are not automatically promoted to exam questions.
 7. **Version-sensitive facts are dated.** Models, API headers, features, pricing, MCP versions, SDK flags and product names require a current official source and a `verifiedAt` date.
@@ -38,6 +38,8 @@ For every question, record:
 - Duplicate/near-duplicate family ID and cross-item consistency verdict.
 - Difficulty label as an editorial estimate only; do not claim it is an official Anthropic difficulty classification.
 - Disposition: `verified`, `revised-verified`, `needs-source`, `needs-rewrite`, or `retired`.
+- Repair action and state; exact before/after JSON diff; revised record version/hash; and any replacement or retirement rationale.
+- Post-revision independent-verification result and rationale, kept separate from the first-pass verdict.
 - Mock eligibility and rationale, reviewer, review date and reviewer notes.
 
 ## 4. Review gates
@@ -102,13 +104,13 @@ A second reviewer must re-open the original question, inspect the official sourc
 
 ### Stage 1 — Exam-practice questions (317 items)
 
-Review all 317 first because they are the only legacy records intended for exam simulation. Work in stable batches of 25 (last batch smaller), grouped by official domain and objective. Within the queue, review previously flagged/security-sensitive and multiple-response records early, but do not assume any previous flag is still valid without re-reading the current item. A separate P00 priority pass may triage high-risk items first; it is not a substitute for their full objective/source/question review in the regular queue or for the independent second pass.
+Review all 317 first because they are the only legacy records intended for exam simulation. E01–E04 were completed using the original 25-question boundaries. From E05 onward, use delivery batches of up to 40 questions, kept in stable objective order and processed in four internal review blocks of 10 (final blocks may be smaller). The internal blocks are for omission control only; each question receives the full individual review. Within the queue, review previously flagged/security-sensitive and multiple-response records early, but do not assume any previous flag is still valid without re-reading the current item. A separate P00 priority pass may triage high-risk items first; it is not a substitute for their full objective/source/question review in the regular queue or for the independent second pass.
 
-Per batch: (1) freeze the exact input records; (2) run mechanical precheck; (3) inspect each source and cited subsection; (4) solve each question independently before reading its current key; (5) evaluate every option and each keyed response; (6) check objective fit and duplicates; (7) draft any revision with before/after diff; (8) have a second reviewer re-solve and re-open the source; (9) adjudicate; (10) update tracker and versioned JSON; (11) run batch regression checks. Do not edit the import collection while the batch is still under review.
+Per 10-question internal block, use one integrated review-and-repair workflow: (1) freeze the exact input records and retain the immutable baseline; (2) run mechanical precheck; (3) inspect each official source and cited subsection; (4) solve each question independently before reading its current key; (5) evaluate every option and each keyed response; (6) check objective fit and duplicate families; (7) decide the disposition and immediately repair, rewrite, remap or retire the item in the working collection where evidence supports that action; (8) write the exact before/after diff and source evidence to the audit record; (9) send the revised item for independent blind re-solving against the source, without exposing the first-pass answer; (10) adjudicate any disagreement; (11) synchronize the tracker and collection record; and (12) run block regression checks. The working collection is updated as each item is completed; it is not necessary to wait for the entire 1,219-item queue and then run a separate manual repair pass. The frozen baseline is never edited. A revised item stays `mockEligible=false` and retains its provisional status until post-revision independent verification and adjudication pass.
 
 ### Stage 2 — Knowledge checks (902 items)
 
-Review in stable batches of 25, grouped by the same domain/objective hierarchy. Validate learning value and lesson alignment rather than forcing every item into exam-style scenarios. Collapse or retire only true duplicates; retain useful questions that test different misconceptions or retrieval cues.
+Review in stable batches of 40 actual records (final batch smaller), kept in stable domain/objective order and processed in internal blocks of 10. Apply the same integrated review-and-repair workflow: update the working collection and its before/after audit record as each knowledge check is completed, rather than scheduling a separate collection-fix pass after all 902 reviews. Validate learning value and lesson alignment rather than forcing every item into exam-style scenarios. Collapse or retire only true duplicates; retain useful questions that test different misconceptions or retrieval cues. Knowledge checks are also source-checked and repaired during their first pass, but they are not made mock eligible by that process.
 
 ### Stage 3 — Cross-bank consistency
 
@@ -129,11 +131,28 @@ After individual reviews:
 - Knowledge checks stay in learning mode unless explicitly redesigned and reviewed as exam-practice items.
 - Regenerate a 70-item weighted mock form only from eligible questions, with no duplicates, correct `Select N` instructions and auditable selection metadata.
 
-## 6. Batch sizing and queue
+## 6. Batch sizing and queue — revised 2026-11-27
 
-The queue is 317 exam-practice items (13 batches of up to 25) followed by 902 knowledge checks (37 batches of up to 25): 50 planned batches total. Each batch must be completed and its output verified before the next begins. A smaller batch is preferable to rushing through source-heavy or ambiguous questions.
+The original plan used 25-question batches: 13 exam-practice batches and 37 knowledge-check batches (50 total). To reduce repeated setup and reporting overhead without reducing question-level scrutiny, the forward delivery batch size is now **40 actual records**, processed in four internal blocks of 10. Every question still receives the full review gates and its own recorded verdict. The internal blocks are not samples and no batch can be marked complete until every item has been reviewed.
 
-The tracker file `CCDV-F-v1.2-provisional-question-review-tracker.csv` contains one row per provisional question, stable IDs, objective, source IDs, original prompt, track, priority, sequence and batch number. Review decisions are to be written into that tracker and mirrored into the versioned JSON audit metadata.
+Completed exam batches E01–E04 retain their original boundaries of 25 items each. The remaining 217 exam-practice records are scheduled as:
+
+| Batch | Range | Actual count |
+|---|---|---:|
+| E01 | exam-0001–exam-0025 | 25 — complete |
+| E02 | exam-0026–exam-0050 | 25 — complete |
+| E03 | exam-0051–exam-0075 | 25 — complete |
+| E04 | exam-0076–exam-0100 | 25 — complete |
+| E05 | exam-0101–exam-0140 | 40 — next |
+| E06 | exam-0141–exam-0180 | 40 |
+| E07 | exam-0181–exam-0220 | 40 |
+| E08 | exam-0221–exam-0260 | 40 |
+| E09 | exam-0261–exam-0300 | 39 (`exam-0291` is absent) |
+| E10 | exam-0301–exam-0318 | 18 |
+
+The 902 knowledge checks are grouped into K01–K23: K01–K22 contain 40 actual records each and K23 contains 22. The groups remain in stable question-ID/objective order. Overall, the revised schedule uses 33 delivery batches rather than 50 (17 fewer; 34% reduction).
+
+The canonical active tracker is `docs/review/CCDV-F-v1.2-provisional-question-review-tracker.csv`; the project-root `CCDV-F-v1.2-provisional-question-review-tracker-updated.csv` is a synchronized mirror. Their `review_batch` labels reflect this revised schedule; `review_order`, original question IDs and existing verdict fields are preserved. Exact question boundaries and internal block boundaries are recorded in `CCDV-F-v1.2-revised-batch-schedule-2026-11-27.csv`.
 
 ## 7. Exit criteria
 
@@ -148,7 +167,7 @@ The 1,219 provisional questions are not considered reviewed until all 1,219 have
 
 ## 8. First review batch — P00
 
-The P00 first-pass source and item analysis has been completed for the following current v1.2 records: `exam-0010`, `exam-0260`, `exam-0262`, `exam-0270`, `exam-0275`, `exam-0282`, `exam-0284`, `exam-0285`, `exam-0288`, `exam-0297`, `exam-0298`. Detailed findings are in `CCDV-F-v1.2-provisional-batch-P00-initial-findings.md`; first-pass verdicts are recorded in the tracker. The P00 status is a triage/source review only. All 11 remain `legacy-provisional`, `mockEligible=false`, and must still pass the full normal-batch gates and independent answer-key review. Next, continue the 317 exam-practice questions in the established E01–E13 objective order.
+The P00 first-pass source and item analysis has been completed for the following current v1.2 records: `exam-0010`, `exam-0260`, `exam-0262`, `exam-0270`, `exam-0275`, `exam-0282`, `exam-0284`, `exam-0285`, `exam-0288`, `exam-0297`, `exam-0298`. Detailed findings are in `CCDV-F-v1.2-provisional-batch-P00-initial-findings.md`; first-pass verdicts are recorded in the tracker. The P00 status is a triage/source review only. All 11 remain `legacy-provisional`, `mockEligible=false`, and must still pass the full normal-batch gates and independent answer-key review. Next, continue full first-pass review at E05 (`exam-0101`–`exam-0140`) under the revised 40-question delivery policy; all 11 P00 items must still pass their normal-batch gates and any required independent verification.
 
 ## 9. Authoritative source policy
 
@@ -161,28 +180,48 @@ Allowed evidence is limited to:
 A source link is not evidence by itself. Record the relevant subsection and what it establishes. When official material does not answer the claim, mark the item `needs-source` or retire/rewrite it rather than importing third-party claims.
 
 
-## 10. Current execution status — 2026-11-27
+## 10. Integrated collection repair — effective 2026-11-27
 
-The audit baseline and tracker are frozen. The current tracker contains 1,219 provisional records: 317 exam-practice items and 902 knowledge checks. Only the December 7, 2026 CCDV-F Exam Guide v1.1 is the target blueprint.
+The review is now **review-and-repair**, not review-only. The first-pass reviewer must correct the working question collection during the same question-level review whenever a supported correction is possible. A separate collection-wide repair pass after all 1,219 first-pass reviews is not part of the plan.
 
-| Work unit | First-pass status | Independent verification | Mock promotion |
-|---|---:|---:|---:|
-| Priority security/API triage P00 | 11 / 11 | 0 / 11 | 0 |
-| Normal exam batch E01 | 25 / 25 | 0 / 25 | 0 |
-| Normal exam batch E02 | 25 / 25 | 0 / 25 | 0 |
-| Unique records first-pass reviewed | 60 | 0 | 0 |
-| Remaining provisional records without first pass | 1,159 | — | 0 |
+Operating rules:
 
-P00 and E01 overlap on `exam-0010`; E02 covers `exam-0026`–`exam-0050` and adds 25 new IDs. Therefore P00 ∪ E01 ∪ E02 contains 60 unique records. All 60 remain `legacy-provisional` and `mockEligible=false`, with independent verification pending. The source collection remains unchanged.
+- The frozen v1.2 baseline under `docs/review/baseline/` remains immutable and is used to prove lineage and preserve original wording.
+- The active working collection is `src/content/claude-certified-developer-foundations.json`. After each item is fully assessed, apply its evidence-supported correction, rewrite, objective remapping or retirement decision there and record the exact before/after diff in a versioned audit/repair ledger.
+- Keep `mockEligible=false` while a revised exam item awaits independent blind verification. Do not present a first-pass repair as a fully released item.
+- The independent verifier receives the revised item and official source, solves it without seeing the first-pass key or recommendation, and records a separate result. Any disagreement is adjudicated before promotion.
+- If an item cannot be made defensible, mark it `needs-source`, `needs-rewrite` or `retired` in the review ledger and keep it excluded from mock exams; do not manufacture an answer merely to fill a slot.
+- The end-of-project cross-bank checks remain necessary, but they are regression/consistency checks, not a deferred pass to repair all 1,219 questions.
 
-E02 first-pass findings include: (a) one critical false security claim about Agent SDK `allowed_tools` (`exam-0031`); (b) three false claims that the December guide names specific frameworks (`exam-0032`–`exam-0034`); (c) spend-budget duplicate/overstatement (`exam-0028`/`exam-0029`); (d) multiple-response key mismatches (`exam-0040`, `exam-0045`, `exam-0050`); (e) an incomplete client tool-use next-step answer (`exam-0042`); and (f) objective misalignment for tool-loop, tool-set and context-management items. See `CCDV-F-v1.2-batch-E02-first-pass-review.md` for question-by-question evidence and disposition.
+**Transition for already-reviewed E01–E04 — backfill complete:** all 100 records (`exam-0001`–`exam-0100`) have now been repaired in the active working collection from their existing question-level first-pass findings. The original first-pass reports and immutable baseline are preserved. Per-question before/after audit records are stored under `docs/review/repairs/E01/` through `E04/`; the repair ledger and tracker contain the matching revised-record hashes. No full first-pass review was repeated. E01/E02's 50 earlier blind checks were conducted on the pre-revision versions and do not count as verification of the revised items. All 100 revised records therefore require post-revision independent blind verification.
 
-### Next sequence
+**Current implementation state — 2026-11-27:** E01–E04 collection repair backfill is complete (100/100). The active application question JSON has changed; the immutable 1,219-record baseline has not. Post-revision independent verification is 0/100, and mock promotions remain 0. The next work is the independent blind verification and adjudication of the 100 revised E01–E04 questions. Once that gate is completed, continue with E05 review-and-repair (`exam-0101`–`exam-0140`) in four internal blocks of 10; do not repeat the completed first-pass analysis for E01–E04.
 
-1. Conduct independent blind verification of E01 and E02. The second reviewer must reopen each official source, solve the question without seeing the first-pass conclusion, test every option and record agreement/disagreement. Same-reviewer self-check is not independent approval.
-2. Process E03–E13 until all 317 provisional exam-practice questions have a first-pass disposition and an independent disposition.
-3. Process K01–K37 (902 knowledge checks) by objective, applying Gate D: teachability, conceptual accuracy, misconception detection, explanation quality and source traceability. Do not apply exam-stem criteria blindly to knowledge checks.
-4. Run cross-bank duplicate/conflict checks, source freshness checks, blueprint objective coverage, domain weight audit and mock-pool eligibility validation.
-5. Promote only after both passes, adjudication of disagreements, resolution of critical/high defects and a successful automated validation run.
+## 11. Current execution status — 2026-11-27
 
-The first-pass reviews do not silently change the live JSON. Every proposed correction is staged with the original item, revised item, rationale, official evidence and reviewer decision. It is merged only after independent verification.
+The audit baseline and 1,219-record provisional queue remain frozen. The only target is the December 7, 2026 CCDV-F Exam Guide v1.1.
+
+| Work unit | Records | Full first pass | Collection repair | Post-revision independent blind verification | Mock promotion |
+|---|---:|---:|---:|---:|---:|
+| P00 priority/source triage | 11 | Triage only; not a full first pass | Not part of repair count | 0 | 0 |
+| E01 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
+| E02 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
+| E03 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
+| E04 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
+| **Unique full first-pass records** | **100** | **100 / 1,219** | **100 / 100 repaired** | **0 / 100 revised items verified** | **0** |
+
+The P00 triage overlaps the regular queue and is not included in the 100 full first-pass count. All 100 first-pass items are exam-practice questions; no knowledge check has completed its full first pass. The historical 50 E01/E02 blind checks were performed on the original versions; they do not count as verification of the revised versions. All 100 revised items remain provisional and `mockEligible=false`. No promotion has occurred.
+
+E04 completed 25/25 first-pass reviews and cleared 0/25 for mock exams. Its quality-dimension results were: technical correctness 20 pass/5 partial; objective alignment 12/6/7; exact answer key 18/4/3; distractor quality 0/0/25; explanation quality 1/21/3. The detailed report is `CCDV-F-v1.2-E04-first-pass-review.md`.
+
+### Next sequence — verification, then integrated first pass
+
+1. Send the answer-key-free E01–E04 revised-question packet to an independent reviewer. They must solve all 100 revised items against the supplied official sources before receiving any answer key, explanations or first-pass findings.
+2. After the reviewer submits independent answers and evidence, provide the staged explanation/rationale material for assessment of explanation quality. Adjudicate every answer-key or technical disagreement; update the tracker and verification record. Do not count self-review as independent verification.
+3. Keep all 100 revised questions `mockEligible=false` until verification and adjudication pass. Promote only individually cleared items; do not batch-promote.
+4. Continue E05 (`exam-0101`–`exam-0140`) as review-and-repair in four internal blocks of 10. Write each completed item into the working collection and repair ledger during that block; do not create a later collection-wide fix queue for E05.
+5. Apply the same review-and-repair method to E06–E10 and K01–K23. For every revised item, independent blind verification follows the repair before release eligibility.
+6. Run cross-bank consistency, duplicate/conflict analysis, source freshness, objective coverage, blueprint distribution and mock-pool eligibility checks as regression/release gates; any issue found is repaired and re-verified before release, not silently deferred.
+
+Every question remains provisional until its technical claim, exact answer key, distractors, explanation and December objective mapping pass. The integrated workflow removes a separate manual repair pass; it does not remove the independent blind verification or the final regression/release gates.
+

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0026",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "21ee095adeaadcba3082d9536aab6602cec83406eececaeb457c0949311ccac4",
+  "revisedRecordSha256": "931aa4767cca3c4e3a4aadf7248227dc27218ae62f45f537ba2ddd46b856423d",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-dynamic-workflows"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-dynamic-workflows",
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-08-dynamic-workflows"
+    }
+  ],
+  "before": {
+    "id": "exam-0026",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A scripted dynamic workflow must start three independent specialist tasks concurrently and wait for all of them before continuing. Which orchestration primitive fits? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A workflow parallel primitive runs independent agents concurrently and waits at a barrier before continuing."
+      },
+      {
+        "id": "B",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “A workflow parallel primitive runs independent agents concurrently and waits at a barrier before continuing.”. This is distinct from serial delegation in the lead agent’s conversation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0026",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-laude-agent-sdk-08-dynamic-workflows-98af91"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0026",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A compliance analysis has 12 independent documents to check. The orchestration must launch the checks concurrently and wait until every check has returned before producing the combined report. Which dynamic-workflow primitive provides that barrier? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use `parallel([...])` to run the agents concurrently and wait for all results before the script continues."
+      },
+      {
+        "id": "B",
+        "text": "Use `pipeline(...)` to serialize every document through each stage before any result is available."
+      },
+      {
+        "id": "C",
+        "text": "Put every source document and intermediate result into the lead agent’s prompt and ask it to remember all 12."
+      },
+      {
+        "id": "D",
+        "text": "Launch background work without collecting completion results, then publish whichever responses arrive first."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "`parallel([...])` is the documented fan-out barrier: the script starts the independent agents concurrently and does not continue past the call until all have completed. `pipeline` is for per-item staged processing, not a single all-results barrier. Putting everything in one context does not enforce that every document is checked, and publishing partial returns violates the stated completion requirement.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0026",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-dynamic-workflows"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: `parallel` fans out the independent agents and waits for every result before continuing.",
+      "B": "Incorrect: `pipeline` stages each item through a sequence; it is not the requested concurrent all-results barrier.",
+      "C": "Incorrect: a large lead context does not structurally guarantee that every specialist task runs and returns.",
+      "D": "Incorrect: publishing first arrivals ignores the requirement to wait for all checks."
+    }
+  }
+}

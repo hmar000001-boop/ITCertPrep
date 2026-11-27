@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0017",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "166c6e6f7f78950d58a35ba6222ad286099ebd988f49f95bf13c66f1f55391b6",
+  "revisedRecordSha256": "3e9606c3df1d71ac5df90301681b7a7581f26a4a887d8fd611dd7e2adb3010f5",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0017",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about pre-tool safety: This creates a deterministic guardrail in front of risky operations. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "A pre-tool hook can inspect or deny a tool action before it executes."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “A pre-tool hook can inspect or deny a tool action before it executes.”. This creates a deterministic guardrail in front of risky operations. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0017",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0017",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A deployment agent proposes `rm -rf /srv/customer-data`. The policy requires this action to be blocked before execution unless a separate authorization service approves it. Which hook event is the correct interception point? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`PostToolUse`, because it runs before Claude receives the result."
+      },
+      {
+        "id": "B",
+        "text": "`PreToolUse`, because it receives the pending tool call and can deny or modify it before execution."
+      },
+      {
+        "id": "C",
+        "text": "`SessionEnd`, because it runs before each tool command."
+      },
+      {
+        "id": "D",
+        "text": "`SubagentStop`, because it controls every tool call made by the parent agent."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "`PreToolUse` fires before the tool executes and can return a deny decision or modify the input. `PostToolUse` is after the tool has returned, so it is appropriate for audit/result processing rather than preventing the operation. Session and subagent lifecycle events are not the per-call pre-execution boundary.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0017",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `PostToolUse` runs after a successful tool result, so the destructive action has already occurred.",
+      "B": "Correct: `PreToolUse` is the deterministic pre-execution hook and can block the call.",
+      "C": "Incorrect: `SessionEnd` concerns session lifecycle, not each pending tool call.",
+      "D": "Incorrect: `SubagentStop` reports a subagent lifecycle event and does not guard the parent’s individual tool call."
+    }
+  }
+}

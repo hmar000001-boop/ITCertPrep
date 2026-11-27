@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0069",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "209e42813edd57fd9dee984cbb061813c62da2ff93e549bdd38bac66488858d9",
+  "revisedRecordSha256": "5cf9c7c9bafa86787039e070645ac99931d415b6155ddcb16da03588e2df8174",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-api",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    },
+    {
+      "sourceId": "legacy-docs-en-api-messages-d86edb",
+      "url": "https://platform.claude.com/docs/en/api/messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0069",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer must control how Claude uses the supplied tools. The requirement is specifically about tool choice none. Which configuration is the BEST fit. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "tool_choice none prevents Claude from using the provided tools."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “tool_choice none prevents Claude from using the provided tools.”. The model can still answer without tool calls. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0069",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0069",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A request includes tool definitions for a shared code path, but this particular turn must be answered without invoking any tool. Which `tool_choice` value expresses that requirement? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`{ \"type\": \"auto\" }` because it guarantees that no tool is selected."
+      },
+      {
+        "id": "B",
+        "text": "`{ \"type\": \"tool\", \"name\": \"none\" }` because `none` is a tool name."
+      },
+      {
+        "id": "C",
+        "text": "`{ \"type\": \"any\" }` because the model can decide not to call a tool."
+      },
+      {
+        "id": "D",
+        "text": "`{ \"type\": \"none\" }` to disable tool use for this request."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "`tool_choice` is an object; `{ \"type\": \"none\" }` prevents tool use for the request. `auto` allows Claude to choose, `any` requires a tool call, and `tool` selects a named tool.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0069",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-api",
+      "legacy-docs-en-api-messages-d86edb"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `auto` lets Claude choose whether to use a tool; it does not guarantee no tool call.",
+      "B": "Incorrect: the `tool` variant requires a valid named tool, not the literal value `none`.",
+      "C": "Incorrect: `any` requires Claude to use a tool rather than disabling tools.",
+      "D": "Correct: `type: none` explicitly disables tool use for the request."
+    }
+  }
+}

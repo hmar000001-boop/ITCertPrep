@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0053",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "fac1d397c3c146b4cb16f707a5833bf76cb61e4df9ba0d0e819d3611c3d6e1d9",
+  "revisedRecordSha256": "ff93c57dc021953b2b8fa31075ac8a7221924afb264ea79301cdc8885e10eac3",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "eval-testing-debugging/evaluation-design",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0053",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about nonfunctional requirement. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Many infrastructure constraints are nonfunctional qualities rather than business-visible features."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Many infrastructure constraints are nonfunctional qualities rather than business-visible features.”. A production design must account for qualities beyond the core feature itself. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0053",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0053",
+    "topicId": "eval-testing-debugging",
+    "sectionId": "evaluation-design",
+    "type": "single-choice",
+    "prompt": "A team changes the prompt that controls an agent’s invoice-approval workflow. Which evaluation best checks that the change has not introduced a regression? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask one developer to read the new prompt and approve it without running test cases."
+      },
+      {
+        "id": "B",
+        "text": "Compare only the length of the new and old model responses."
+      },
+      {
+        "id": "C",
+        "text": "Run a versioned evaluation set containing normal, boundary, and adversarial invoice cases; score required decisions and tool actions against expected outcomes."
+      },
+      {
+        "id": "D",
+        "text": "Test only the single invoice used in the development demonstration."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "A versioned evaluation set should include representative and difficult cases and evaluate both decisions and required tool actions. Prompt review and response length alone do not establish behavior; one demonstration case provides insufficient coverage.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0053",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "eval-design"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a text-only review cannot show whether behavior changed on actual cases.",
+      "B": "Incorrect: response length is not a measure of decision or tool correctness.",
+      "C": "Correct: a representative evaluation suite tests outcomes and action behavior across normal, boundary and adversarial examples.",
+      "D": "Incorrect: one demo case is too narrow to detect regressions."
+    }
+  }
+}

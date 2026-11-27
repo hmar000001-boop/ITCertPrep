@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0007",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2e32dee34af1dc8547fa34d3900329ab695f9740cafb48fcf5b0526e91b4907a",
+  "revisedRecordSha256": "5e3e5a8a4330849a431af57c77427733d578df9d96e5227fcef859994f9f833d",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0007",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A document pipeline always follows the same validation, extraction, transformation, and persistence steps. The branching logic is known and audited in advance. Which approach BEST matches this requirement. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Use a predefined workflow when the sequence and branching are known in advance."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Use a predefined workflow when the sequence and branching are known in advance.”. A fixed four-stage pipeline has explicit steps and branching rules; dynamic autonomy is unnecessary. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0007",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0007",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A nightly invoice pipeline always validates the schema, checks vendor identity, calculates tax, and writes an approved result. The order and branching rules are fixed and audited. What should coordinate execution? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A free-form agent that decides whether each validation step is necessary."
+      },
+      {
+        "id": "B",
+        "text": "A deterministic workflow that executes the known stages and records each gate result."
+      },
+      {
+        "id": "C",
+        "text": "A set of parallel agents that write to the same invoice row without coordination."
+      },
+      {
+        "id": "D",
+        "text": "A single prompt that asks Claude to infer whether the invoice should be stored."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The path is fully specified and audited, so a deterministic workflow should own the sequence and gates. Letting the model skip steps conflicts with the invariant; parallel writes risk inconsistent state; a prompt-only response cannot replace the required validation and persistence controls.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0007",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the scenario requires every validation stage to run under fixed policy.",
+      "B": "Correct: known sequence and auditable gates are a strong fit for a code-defined workflow.",
+      "C": "Incorrect: concurrent shared-record mutations create ordering and consistency risks.",
+      "D": "Incorrect: a text answer does not execute the validated workflow or persist its outcome."
+    }
+  }
+}

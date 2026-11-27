@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0034",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2809b9d83b01a78dacde1af036b1db1b2aa50dee9945356b23ba8418b9d7f074",
+  "revisedRecordSha256": "e1a6ac34b58e17c5b728de73c12bff7e9971d88f1a15fffa06a87c3bf819fa45",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    }
+  ],
+  "before": {
+    "id": "exam-0034",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about Strands: It is one example, not the only supported framework. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Strands is named in the guide as an example of an agentic abstraction framework."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Strands is named in the guide as an example of an agentic abstraction framework.”. It is one example, not the only supported framework. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0034",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0034",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A service receives HTTP 529 with `overloaded_error` from the first-party Claude API. Which handling is most appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry immediately in a tight loop because 529 means the request body is malformed."
+      },
+      {
+        "id": "B",
+        "text": "Change the system prompt and resend without recording the response status."
+      },
+      {
+        "id": "C",
+        "text": "Treat it as an authentication failure and rotate the API key before every attempt."
+      },
+      {
+        "id": "D",
+        "text": "Treat it as temporary service overload; apply bounded retry/backoff, honor retry guidance when present, and retain the request ID for diagnosis."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "HTTP 529 with `overloaded_error` indicates temporary API overload. A client should use bounded retry behavior and honor retry headers/guidance where present, while logging the request ID. A 400 indicates a request problem, 401 authentication, and prompt changes do not resolve service overload.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0034",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: immediate unbounded retries can amplify overload and `529` is not a malformed request indicator.",
+      "B": "Incorrect: prompt changes do not address service-side overload.",
+      "C": "Incorrect: `529 overloaded_error` is not an authentication failure; `401` indicates authentication problems.",
+      "D": "Correct: use bounded retries/backoff and retain the request ID for investigation."
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0065",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "c3f5c6c71d923be817afe12a5e1c9305a4fea6fdc9498ee05c6ad8e014384388",
+  "revisedRecordSha256": "3f0d4ab31a74dec65f60153b1df3a88ad96b3d0c358da1a8ef0f772af6738104",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "B"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "B"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "api-auth"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "api-auth",
+      "url": "https://platform.claude.com/docs/en/api/overview#authentication"
+    }
+  ],
+  "before": {
+    "id": "exam-0065",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A team is planning the complete production life cycle of a Claude feature, including operational ownership. Which statement BEST matches the blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shipping a Claude feature includes operating and maintaining it after implementation."
+      },
+      {
+        "id": "B",
+        "text": "Development is part of the system life cycle."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Shipping a Claude feature includes operating and maintaining it after implementation.” and “Development is part of the system life cycle.”. Production readiness extends beyond the initial API integration. It covers designing and implementing the solution. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0065",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0065",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A team wants repository-wide behavior to remain consistent while protecting secrets and preserving release traceability. Which TWO practices are appropriate? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep shared project instructions in a version-controlled `CLAUDE.md` and review changes to it."
+      },
+      {
+        "id": "B",
+        "text": "Keep shared non-secret project settings in the project configuration and validate them in CI."
+      },
+      {
+        "id": "C",
+        "text": "Commit long-lived production API keys into the project settings file for convenience."
+      },
+      {
+        "id": "D",
+        "text": "Let each developer silently override the production model and prompt without recording the changes."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B are appropriate shared configuration practices: version-control project instructions and non-secret project settings, and validate them in CI. Secrets should not be committed, and silent untracked overrides undermine environment reproducibility.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0065",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "api-auth"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: shared instructions should be version controlled and reviewed with the codebase.",
+      "B": "Correct: shared project settings can be validated in CI to detect drift or invalid configuration.",
+      "C": "Incorrect: long-lived credentials must be kept in a secret store or controlled environment, not source control.",
+      "D": "Incorrect: unrecorded overrides destroy reproducibility and auditability."
+    }
+  }
+}

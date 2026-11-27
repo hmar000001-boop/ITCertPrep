@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0090",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "ff4bdc6d76164a103bb3428948dd41dd512fc0150985b8e1fd19a23dac598c31",
+  "revisedRecordSha256": "4e5fd8c5443c6359d478194631fe0c452fd258aa44c34269ee300b5df51baff5",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/configuration-sdlc",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "C",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "C",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview",
+      "eval-design"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "code-settings",
+      "url": "https://code.claude.com/docs/en/settings"
+    },
+    {
+      "sourceId": "models-overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "sourceId": "eval-design",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ],
+  "before": {
+    "id": "exam-0090",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A production engineering team is reviewing a change involving REST API. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Hard-code the API credential into application source code."
+      },
+      {
+        "id": "C",
+        "text": "REST APIs use HTTP resources and methods to expose application functionality."
+      },
+      {
+        "id": "D",
+        "text": "JSON is a common data interchange format for API requests and responses."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “REST APIs use HTTP resources and methods to expose application functionality.” and “JSON is a common data interchange format for API requests and responses.”. Claude integrations commonly communicate through HTTP-based APIs. Claude tool schemas and many API payloads are represented as JSON. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0090",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0090",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A release engineer is preparing a Claude application for promotion from staging to production. Which TWO changes make the model and prompt configuration reproducible and reviewable? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let production resolve an unpinned `latest` model alias and use whichever prompt is on the engineer’s workstation."
+      },
+      {
+        "id": "B",
+        "text": "Commit the production API key in the project configuration so the release always uses the same credential."
+      },
+      {
+        "id": "C",
+        "text": "Pin the intended model identifier/version in the release configuration and review the change before promotion."
+      },
+      {
+        "id": "D",
+        "text": "Version the prompt artifact and run CI checks against the effective staging/production configuration before release."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "C and D address reproducibility: pin the model/version, version the prompt, and validate the environment-specific configuration in CI before promotion. A moving alias and workstation prompt cause drift; credentials should not be committed to source control.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0090",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "code-settings",
+      "models-overview",
+      "eval-design"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect: moving aliases and untracked local prompts can produce different behavior across environments.",
+      "B": "Incorrect: credentials are secrets and must not be embedded in version-controlled project configuration.",
+      "C": "Correct: model pinning makes the selected version explicit and subject to review.",
+      "D": "Correct: versioned prompts and environment-specific CI checks help reproduce and validate deployed behavior."
+    }
+  }
+}

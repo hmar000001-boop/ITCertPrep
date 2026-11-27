@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0027",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "40b2cd4f52d7e19a9e711fe8cb43734c85d09f250be531b939aef72adcbd2c36",
+  "revisedRecordSha256": "9798c087852e8afea98d2676881f795b3a0c19b4a7ddcbabae1479a3aad7eafc",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-sdk-construction-hooks",
+    "objectiveAfter": "agents-workflows/agent-sdk-construction-hooks",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-hooks",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+  ],
+  "before": {
+    "id": "exam-0027",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about post-tool hook: Audit logging is an example of deterministic follow-up behavior. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "A post-tool hook can deterministically perform follow-up work after a tool completes."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “A post-tool hook can deterministically perform follow-up work after a tool completes.”. Audit logging is an example of deterministic follow-up behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0027",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0027",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-sdk-construction-hooks",
+    "type": "single-choice",
+    "prompt": "An Agent SDK application must record the tool result after execution for an audit trail. The record must reflect the completed result, not merely the proposed input. Which hook is the right point? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`PreToolUse`, because it runs after the tool has returned and contains the result."
+      },
+      {
+        "id": "B",
+        "text": "`PostToolUse`, because it runs after the tool call and can inspect the completed result."
+      },
+      {
+        "id": "C",
+        "text": "A prompt instruction asking Claude to remember to write the audit entry before deciding whether to call the tool."
+      },
+      {
+        "id": "D",
+        "text": "A UI callback that records only the assistant’s natural-language summary and omits the tool result."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "`PostToolUse` runs after the tool executes, so it is the appropriate hook for recording the completed result. `PreToolUse` is the pre-execution gate, not the after-result point. Prompt-only logging is not deterministic, and logging only the model summary loses the structured tool result needed for an audit trail.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0027",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-hooks"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `PreToolUse` runs before execution, so it cannot inspect the completed result.",
+      "B": "Correct: `PostToolUse` is the after-execution hook and can record the returned result.",
+      "C": "Incorrect: prompt instructions do not make audit logging deterministic or guarantee a structured record.",
+      "D": "Incorrect: a UI summary can omit the tool result and is not the Agent SDK post-tool hook."
+    }
+  }
+}

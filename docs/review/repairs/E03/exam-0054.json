@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0054",
+  "batch": "E03",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "0c4d7be6d49c0651047b9407af048a0a96de4063194cb7b09998dd6c392d4cbf",
+  "revisedRecordSha256": "c5b2b0152827c47805e39a194db8fd4490814692910a506717d2a68b4e0a5c36",
+  "firstPassDisposition": "repaired-from-E03-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-subagents"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    }
+  ],
+  "before": {
+    "id": "exam-0054",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A product team is refining a Claude feature and the requirement is specifically about business to technical. Which interpretation BEST matches the documented requirement-analysis approach. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Business requirements must be translated into concrete functional and infrastructure requirements."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Business requirements must be translated into concrete functional and infrastructure requirements.”. The technical design should trace back to the business need. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0054",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0054",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A document-ingestion incident must be diagnosed in stages. The lead first inspects the trace; depending on whether a Files API `file_id` was created, the next investigation must go to either a Files API specialist or a content-parsing specialist. The lead then produces one finding. Which coordination pattern best fits? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Launch every specialist concurrently before examining the trace, even though the next task depends on the first result."
+      },
+      {
+        "id": "B",
+        "text": "Use a fixed workflow that always sends every incident to the Files API specialist and ignores whether a `file_id` exists."
+      },
+      {
+        "id": "C",
+        "text": "Have independent agents send separate final answers directly to the user without a coordinating component."
+      },
+      {
+        "id": "D",
+        "text": "Use a lead/orchestrator that evaluates the first result, routes a bounded follow-up to the relevant specialist, and synthesizes the findings."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The next diagnostic step depends on evidence from the initial trace, so the lead should choose the appropriate specialist after seeing that result and then integrate the response. An unconditional parallel fan-out ignores the dependency; a fixed route ignores the branch condition; independent final answers do not produce the required single finding.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0054",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "agent-sdk-subagents"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the specialist choice depends on the first trace result, so unconditional parallel fan-out does unnecessary work and does not use the dependency.",
+      "B": "Incorrect: the workflow hard-codes one path and ignores the evidence that determines which subsystem failed.",
+      "C": "Incorrect: independent publication omits the required lead decision and final synthesis.",
+      "D": "Correct: the orchestrator can inspect the initial result, select the relevant bounded follow-up, and synthesize one conclusion."
+    }
+  }
+}

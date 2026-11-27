@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0041",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "8aa8193929d48fbbe6dde278c79fd37d3b54f6a972e2c2b32c55c62b7441d135",
+  "revisedRecordSha256": "a15b1834408c781c626f31dcd716df448f61819bf9a073509fd598d207c63d40",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "legacy-docs-en-claude-api-primer-9f4c71"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-stop-reasons",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    }
+  ],
+  "before": {
+    "id": "exam-0041",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A client tool loop receives a response whose stop_reason is end_turn. What should the application do? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A non-tool terminal stop such as end_turn ends the client tool loop."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “A non-tool terminal stop such as end_turn ends the client tool loop.”. The model has completed the current turn without requesting another client tool action. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0041",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0041",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A Messages response contains a refusal indicator and refusal content. Which interpretation should the application make? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model has refused the request; this is a response-level refusal signal, not a transient HTTP overload that should be blindly retried."
+      },
+      {
+        "id": "B",
+        "text": "The response indicates that the client must execute a pending `tool_use` block."
+      },
+      {
+        "id": "C",
+        "text": "The model reached the configured output-token limit, so the request should be extended automatically."
+      },
+      {
+        "id": "D",
+        "text": "The stream has not ended because a refusal is always represented by `content_block_stop`."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A refusal stop reason indicates that the model refused the request. The application should handle it as a model response and apply its product’s refusal behavior, rather than retrying it as a transport failure or confusing it with tool use or output truncation.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0041",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-stop-reasons"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: the refusal stop reason marks a refusal response and should be handled as a model outcome, not blindly retried as a transport fault.",
+      "B": "Incorrect: a pending tool request is indicated by `tool_use`, not a refusal.",
+      "C": "Incorrect: output-token truncation is indicated by `max_tokens`, not refusal.",
+      "D": "Incorrect: `content_block_stop` closes an individual content block; it is not the refusal signal."
+    }
+  }
+}

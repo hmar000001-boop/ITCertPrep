@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0086",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4d02a0731805baa431c7f336c7e056486e63e592211badbf29cb44c62f030845",
+  "revisedRecordSha256": "b7615659cb4e4c749ff5c00ef154a92d3d5201efa56288ac6bc22a5ffa8d0938",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    }
+  ],
+  "before": {
+    "id": "exam-0086",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A request fails before model generation because its payload is too large for the endpoint. Which response status and debugging category should the team investigate. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The first-party API documents request-size limits and returns 413 when a request is too large."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “The first-party API documents request-size limits and returns 413 when a request is too large.”. Messages, Token Counting, Batch, and Files endpoints have distinct limits. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0086",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0086",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A request sent to the first-party Claude Messages API fails with HTTP 413 and `request_too_large` before generation begins. What does this indicate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The request exceeded the documented size limit for that first-party endpoint; inspect payload size and endpoint-specific limits."
+      },
+      {
+        "id": "B",
+        "text": "Claude refused the prompt for safety reasons and the application should inspect `stop_reason: refusal`."
+      },
+      {
+        "id": "C",
+        "text": "The organization hit a rate limit and must wait for a 429 reset."
+      },
+      {
+        "id": "D",
+        "text": "The model completed successfully but the stream did not emit `message_stop`."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "For the first-party Claude API, HTTP 413 `request_too_large` indicates the request exceeded the endpoint’s request-size limit. This is an integration/payload problem, not a model refusal, rate limit or incomplete successful stream. Other provider platforms may have different limits, so the scenario names the first-party API.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0086",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: 413 indicates a payload-size violation; inspect the request and the limit for the specific endpoint.",
+      "B": "Incorrect: a refusal is a model response outcome, not an HTTP 413 payload-size error.",
+      "C": "Incorrect: rate limiting is reported with 429 `rate_limit_error`, not 413.",
+      "D": "Incorrect: this request failed before generation and is not a successful streaming response."
+    }
+  }
+}

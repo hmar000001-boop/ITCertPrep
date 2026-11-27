@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0091",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "dfe38a7c21713861fee5eca292e89e9c88c253678c44cd18cdbbb6453ae5a50d",
+  "revisedRecordSha256": "b4251c7857df29595d3797a79d12216ca89fb36a6184539532191882f6d20290",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api-api-reference"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "files-api-api-reference",
+      "url": "https://platform.claude.com/docs/en/api/files"
+    }
+  ],
+  "before": {
+    "id": "exam-0091",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving incremental change. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Incremental changes reduce blast radius and make failures easier to isolate."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Incremental changes reduce blast radius and make failures easier to isolate.”. This is valuable when changing prompts, model versions, or tool logic. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0091",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0091",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A document-ingestion worker retrieves a stored Files API `file_id` before sending a PDF to Messages API. The API returns HTTP 404 with `error_code: \"file_expired\"`. What is the correct recovery? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry indefinitely with the same expired file ID until the service restores its contents."
+      },
+      {
+        "id": "B",
+        "text": "Rotate the API key because `file_expired` is an authentication failure."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload the source PDF to obtain a new `file_id`, update the server-side file reference, and retry the Messages request with the new ID."
+      },
+      {
+        "id": "D",
+        "text": "Treat the response as a model refusal and show the API error as Claude’s answer."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Files API reports an expired file as `file_expired` with HTTP 404. The old file content is unavailable, so the ingestion service must upload a fresh copy, store the newly returned file ID, and retry using that reference.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0091",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api-api-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the API identifies an expired file whose content is no longer available; replaying the same ID does not restore it.",
+      "B": "Incorrect: `file_expired` is a file lifecycle error, not an authentication error.",
+      "C": "Correct: a new upload creates a new file resource; the application must update its stored reference before retrying.",
+      "D": "Incorrect: the file expired before document processing; it is not a model refusal."
+    }
+  }
+}

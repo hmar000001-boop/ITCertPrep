@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0004",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "c934c41b4b72f4f1138a956bb4bdbce65f300448962c69d6d97f2e628273c1f2",
+  "revisedRecordSha256": "0aff29756aac87a1160a0da4f4f6217d1384f877015f068309e81abb789209a1",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "managed-agents-overview"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "sourceId": "managed-agents-overview",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+    }
+  ],
+  "before": {
+    "id": "exam-0004",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about tradeoff framing: These dimensions determine whether dynamic or fixed orchestration is appropriate. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "B",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Architecture selection should be driven by requirements such as determinism, flexibility, latency, cost, and operational control."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Architecture selection should be driven by requirements such as determinism, flexibility, latency, cost, and operational control.”. These dimensions determine whether dynamic or fixed orchestration is appropriate. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0004",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0004",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A regulated claims workflow has a fixed sequence, explicit approval points, and a strict audit requirement; every branch is known and must be reproducible. Which architecture is the strongest default? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An unconstrained agent that chooses both the order of steps and whether to request approval."
+      },
+      {
+        "id": "B",
+        "text": "A group of agents that concurrently mutate the same claim record."
+      },
+      {
+        "id": "C",
+        "text": "A free-form agent loop that can skip any stage when it predicts the result."
+      },
+      {
+        "id": "D",
+        "text": "A code-defined workflow with explicit branches, logged decisions, and enforced approval gates."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The known sequence, reproducibility requirement, auditability and explicit approvals favor a code-defined workflow. Agentic flexibility is not inherently superior when the path is known and must be governed. Shared concurrent mutations and a loop that may skip stages undermine the stated controls.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0004",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-overview",
+      "managed-agents-overview"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: the model would control the sequence and approval decision that the business requires the system to enforce.",
+      "B": "Incorrect: concurrent writes to the same claim record are not a deterministic audit-friendly design.",
+      "C": "Incorrect: allowing stages to be skipped contradicts the fixed, auditable process.",
+      "D": "Correct: explicit code-owned steps and approval gates satisfy the known-path and audit constraints."
+    }
+  }
+}

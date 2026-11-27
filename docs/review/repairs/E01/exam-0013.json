@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0013",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "ab696fd78ba7fe3bdcd2d00c8ee87f1f45ecf5c7a254659c1ac8c22f284e8396",
+  "revisedRecordSha256": "95ad8e056f6779ff79169ac7d3409b920f4f18b5e49e641e8d9016e55d37e874",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/agent-pattern-diagnosis",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    }
+  ],
+  "before": {
+    "id": "exam-0013",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A production agent design has a requirement specifically about context isolation: A subagent can return a concise result instead of every intermediate artifact. Which approach BEST matches the documented design principle. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Isolating side work in a subagent can prevent intermediate logs from consuming the main context."
+      },
+      {
+        "id": "D",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Isolating side work in a subagent can prevent intermediate logs from consuming the main context.”. A subagent can return a concise result instead of every intermediate artifact. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0013",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-gent-sdk-01-the-chief-of-staff-agent-a6aabf"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0013",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "single-choice",
+    "prompt": "A code-review parent delegates a security scan and a style review. The two workers need different instructions and different tool access, and neither should edit the repository. What should the parent configure? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "One shared agent with every tool enabled and a single generic instruction for both reviews."
+      },
+      {
+        "id": "B",
+        "text": "Two workers that can both edit files, because isolation is provided automatically by separate prompts."
+      },
+      {
+        "id": "C",
+        "text": "Specialized subagent definitions with distinct instructions and restricted, read-only tool sets."
+      },
+      {
+        "id": "D",
+        "text": "A fixed prompt that asks the parent to pretend two independent reviews were completed."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Subagents support specialized instructions and tool restrictions for focused work. The parent should define separate review roles and expose only the tools needed for read-only analysis. Separate prompts do not automatically guarantee file-system isolation or safe permissions, so the shared write-capable setup is not acceptable.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0013",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: a broad shared agent loses specialization and least-privilege separation.",
+      "B": "Incorrect: separate instructions do not by themselves prevent write-capable tool use.",
+      "C": "Correct: purpose-specific instructions and narrow tool sets fit the stated reviews.",
+      "D": "Incorrect: asserting that reviews happened is not a substitute for executing them."
+    }
+  }
+}

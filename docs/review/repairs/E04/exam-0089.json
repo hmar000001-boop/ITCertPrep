@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0089",
+  "batch": "E04",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "0f7314036a6806b340bdcfb2988a9c815874d2ae15e3a1de1035c10f03c45996",
+  "revisedRecordSha256": "f001d71df38f5e86137517e85e869004d39b31f514a3ab1d643c40c60b424fb6",
+  "firstPassDisposition": "repaired-from-E04-first-pass-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-stop-reasons",
+      "messages-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-stop-reasons",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    },
+    {
+      "sourceId": "messages-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+    }
+  ],
+  "before": {
+    "id": "exam-0089",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A response stops because the configured output-token ceiling is reached. Which stop reason should the application expect? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "max_tokens limits the number of output tokens Claude can generate for a request."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “max_tokens limits the number of output tokens Claude can generate for a request.”. A response can stop with max_tokens when this limit is reached. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0089",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-ld-with-claude-handling-stop-reasons-78cb16"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0089",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A Messages response stops because generation reaches the request’s configured output-token ceiling. Which exact `stop_reason` value should the integration record? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`tool_use`"
+      },
+      {
+        "id": "B",
+        "text": "`end_turn`"
+      },
+      {
+        "id": "C",
+        "text": "`pause_turn`"
+      },
+      {
+        "id": "D",
+        "text": "`max_tokens`"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "`stop_reason: \"max_tokens\"` indicates that the output-token limit was reached. `max_tokens` is also the request parameter that sets the ceiling, but the question asks for the returned stop-reason value. The other values represent tool use, normal turn completion or a paused turn.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0089",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-stop-reasons",
+      "messages-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: `tool_use` means the model requests tool execution.",
+      "B": "Incorrect: `end_turn` means the model turn ended normally.",
+      "C": "Incorrect: `pause_turn` indicates a paused turn, not reaching the output-token ceiling.",
+      "D": "Correct: the returned stop reason is `max_tokens` when the configured output limit is reached."
+    }
+  }
+}

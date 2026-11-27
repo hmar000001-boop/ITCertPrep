@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0006",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "04667f65d96883a82bdec65031cd03b4f7bc0bf5cacc201417815bbf9abb81c7",
+  "revisedRecordSha256": "97b8aac64e24734ae31663f22b5e0cab29c4893869b34c23a91b754cf8fd3f94",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "managed-agents-multiagent"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+      "sourceId": "managed-agents-multiagent",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
+    }
+  ],
+  "before": {
+    "id": "exam-0006",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "One coordinating component must assign focused tasks to several specialists and then combine their results into one answer. Which architecture BEST fits. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A supervisor pattern can delegate work and then synthesize worker outputs into a single result."
+      },
+      {
+        "id": "B",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "C",
+        "text": "Force every task through a single fixed sequence even when the next action is unknown."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “A supervisor pattern can delegate work and then synthesize worker outputs into a single result.”. The supervisor remains responsible for coordinating the broader task. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0006",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0006",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "single-choice",
+    "prompt": "A compliance review is divided into evidence collection, policy comparison, and exception analysis. Each task needs a different specialist prompt, and one component must assemble the final recommendation. Which pattern fits? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An orchestrator delegates focused tasks to specialists and synthesizes their returned findings."
+      },
+      {
+        "id": "B",
+        "text": "A fixed workflow asks one model to perform every specialist task in one uninterrupted prompt."
+      },
+      {
+        "id": "C",
+        "text": "Independent agents each publish a final customer decision without a coordinating component."
+      },
+      {
+        "id": "D",
+        "text": "A single agent receives every available tool and is instructed to decide its own access policy."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The scenario requires decomposition into specialized work and a single synthesis point, which is the orchestrator/subagent pattern named in Domain 1. A fixed workflow may be useful for known steps, but it does not express the requested specialist delegation. Independent final decisions conflict, and unrestricted tool access is not an orchestration strategy.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0006",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "managed-agents-multiagent"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct: an orchestrator assigns bounded specialist tasks and combines their outputs into one decision.",
+      "B": "Incorrect: it does not provide the requested specialist context or delegated work.",
+      "C": "Incorrect: multiple independent final decisions do not produce the required single recommendation.",
+      "D": "Incorrect: broad tool access neither decomposes the task nor creates a synthesis responsibility."
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0035",
+  "batch": "E02",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "860d25090b5eaf72e82cf0edaf74d2d9d00f3bd08b1ccd5ed2560971876e7865",
+  "revisedRecordSha256": "92b92333576748465ccf1643dbac1217165737b63d7b85278cc2379d7787f089",
+  "firstPassDisposition": "repaired-from-E02-first-pass-review",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/agent-pattern-diagnosis",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "B"
+    ],
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "optionRationalesAdded": true,
+    "typeAfter": "single-choice",
+    "workingRevision": "r1-cross-batch-refined"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "messages-tool-error-results",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    }
+  ],
+  "before": {
+    "id": "exam-0035",
+    "topicId": "agents-workflows",
+    "sectionId": "agent-pattern-diagnosis",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about tool-use loop: The loop continues while the API indicates tool use is required. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Client-side tool loops continue when stop_reason is tool_use."
+      },
+      {
+        "id": "B",
+        "text": "A tool-use loop repeats model reasoning and tool execution until the model reaches a non-tool terminal state."
+      },
+      {
+        "id": "C",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent unrestricted access to every available tool."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “A tool-use loop repeats model reasoning and tool execution until the model reaches a non-tool terminal state.” and “Client-side tool loops continue when stop_reason is tool_use.”. The loop continues while the API indicates tool use is required. The application executes the requested tool and sends back tool_result blocks. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0035",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0035",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A client-side lookup tool call fails because a downstream service returns HTTP 503. The application must report the failure to Claude as the result of that tool call, rather than presenting it as success. Which response is correct? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send a normal assistant text message saying that the tool failed, without returning a tool result."
+      },
+      {
+        "id": "B",
+        "text": "Return a `tool_result` with the error text but omit the error indicator so Claude treats it as successful output."
+      },
+      {
+        "id": "C",
+        "text": "Return a `tool_result` for the original `tool_use_id`, include a concise error description, and set `is_error: true`."
+      },
+      {
+        "id": "D",
+        "text": "Start a new conversation and omit the pending tool result so Claude can infer the failure from silence."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The application executes client-side tools. When a tool fails or the call is invalid, it should return a matching tool_result with an error description and `is_error: true`, allowing Claude to adapt or explain the failure.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0035",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-tool-error-results"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect: Claude is waiting for the result of the issued client-side tool call; an assistant text message does not complete that tool result.",
+      "B": "Incorrect: this misrepresents a failed tool execution as a normal successful result.",
+      "C": "Correct: client-side tool failures are returned as a corresponding tool_result with `is_error: true` and diagnostic content.",
+      "D": "Incorrect: omitting the result leaves the tool-use turn unresolved and gives Claude no reliable failure information."
+    }
+  }
+}

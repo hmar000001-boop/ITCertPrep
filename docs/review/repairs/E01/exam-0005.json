@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0005",
+  "batch": "E01",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "932128c8971278a6b9f9dfdf43a696add52c197f0a41ef4a360b0b72229c82ca",
+  "revisedRecordSha256": "bb3d02097c19e554df7b5906f2bdd3cd2c994adff1bd5159d9ad6196931229c3",
+  "firstPassDisposition": "repaired-from-existing-first-pass-and-independent-verification-findings",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "agents-workflows/architecture-runtime-selection",
+    "objectiveAfter": "agents-workflows/architecture-runtime-selection",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "B"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "B"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "managed-agents-multiagent"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    },
+    {
+      "sourceId": "agent-sdk-subagents",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+      "sourceId": "managed-agents-multiagent",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
+    }
+  ],
+  "before": {
+    "id": "exam-0005",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "multiple-response",
+    "prompt": "A production agent design has a requirement specifically about agent tradeoff: The choice is an engineering tradeoff, not a rule that agents are always better. Which approach BEST matches the documented design principle? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agents provide flexibility by dynamically selecting actions, but they add latency, cost, and control complexity compared with fixed workflows."
+      },
+      {
+        "id": "B",
+        "text": "A manager or supervisor can coordinate specialized agents and combine their results."
+      },
+      {
+        "id": "C",
+        "text": "Give the agent unrestricted access to every available tool."
+      },
+      {
+        "id": "D",
+        "text": "Append every intermediate artifact to one ever-growing context."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Agents provide flexibility by dynamically selecting actions, but they add latency, cost, and control complexity compared with fixed workflows.” and “A manager or supervisor can coordinate specialized agents and combine their results.”. The choice is an engineering tradeoff, not a rule that agents are always better. The manager decides delegation and synthesis while workers perform focused tasks. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0005",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0005",
+    "topicId": "agents-workflows",
+    "sectionId": "architecture-runtime-selection",
+    "type": "multiple-response",
+    "prompt": "A team is choosing between a fixed workflow and an agentic design for a research product. Which TWO statements accurately describe the architecture tradeoff and coordinator role? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An agent can adapt its next action to intermediate results, but this adds orchestration and control complexity compared with a fixed path."
+      },
+      {
+        "id": "B",
+        "text": "An orchestrator can delegate bounded tasks to specialist subagents and synthesize their returned findings."
+      },
+      {
+        "id": "C",
+        "text": "A dynamic agent is always faster and less expensive than a fixed workflow, regardless of task dependencies."
+      },
+      {
+        "id": "D",
+        "text": "Specialist agents should share one unrestricted mutable conversation so that no result needs to be summarized."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "A and B are correct: agentic execution can adapt to intermediate observations, while adding complexity; an orchestrator can delegate focused tasks and synthesize results. C makes an unsupported universal speed/cost claim. D discards the value of context isolation and creates unnecessary shared-state coupling.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0005",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "agent-sdk-subagents",
+      "managed-agents-multiagent"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct: adaptive decisions are useful where needed but add orchestration/control complexity.",
+      "B": "Correct: orchestration includes task decomposition and synthesis of specialist results.",
+      "C": "Incorrect: performance and cost depend on the workload, dependencies, model calls and tool work.",
+      "D": "Incorrect: isolated specialist contexts are useful; the parent should receive relevant final findings rather than an unrestricted shared transcript."
+    }
+  }
+}
