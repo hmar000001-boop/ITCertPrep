@@ -1,0 +1,1550 @@
+{
+  "packetTitle": "CCDV-F v1.2 E05 post-repair independent blind verification",
+  "targetExamGuide": "Claude Certified Developer – Foundations Exam Guide v1.1, effective 2026-12-07",
+  "batch": "E05",
+  "questionRange": "exam-0101..exam-0140",
+  "questionCount": 40,
+  "instructions": "Solve each revised question independently using the linked official sources. Lock answers and evidence before any owner-only key or explanation is provided. Assess technical correctness, exact answer set, objective fit, every distractor and explanation quality (the last after Stage 2). Do not infer or request the first-pass key. Keep each item provisional until disagreements are adjudicated.",
+  "questions": [
+    {
+      "questionId": "exam-0101",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A billing administrator confirms that the organization reached its monthly API spend cap. A Messages request returns HTTP 429 with `error.details.error_code` equal to `enforced_spend_limit_reached`. What should the integration do next? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stop repeated automatic retries and surface the spend-cap condition for billing or access remediation; resume only when access is restored."
+        },
+        {
+          "id": "B",
+          "text": "Retry every few seconds because every HTTP 429 is a temporary rate-limit window."
+        },
+        {
+          "id": "C",
+          "text": "Treat the response as HTTP 529 overload and switch immediately to a different model."
+        },
+        {
+          "id": "D",
+          "text": "Change the request JSON schema because a spend-cap response indicates malformed input."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0102",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A raw REST client authenticates with the supported `x-api-key` header and sends a JSON Messages request, but the request omits `anthropic-version`. Which change satisfies the documented request-header requirements? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add `anthropic-workspace-id` and use it as a substitute for the API version header."
+        },
+        {
+          "id": "B",
+          "text": "Add a `retry-after` header to the request so the server can infer the API version."
+        },
+        {
+          "id": "C",
+          "text": "Change `max_tokens` to a value containing the desired API version."
+        },
+        {
+          "id": "D",
+          "text": "Include the required `anthropic-version` header; `x-api-key` remains a supported legacy API-key header."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Authentication — Claude Platform Docs",
+          "url": "https://platform.claude.com/docs/en/api/overview#authentication",
+          "relevantSections": "API overview, Authentication: required anthropic-version header and supported x-api-key legacy fallback."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0103",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A browser-based application receives HTTP 401 with the message `CORS requests are not allowed for this Organization`, even though the same API key works from the server. What should the integration change? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rotate the API key because every HTTP 401 proves that the credential is malformed or expired."
+        },
+        {
+          "id": "B",
+          "text": "Remove the `Origin` header in browser JavaScript and keep the API key in the browser request."
+        },
+        {
+          "id": "C",
+          "text": "Send the Claude API request from the application’s own backend instead of calling the API directly from the browser."
+        },
+        {
+          "id": "D",
+          "text": "Convert the response to HTTP 403 by changing the workspace permissions before retrying."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0104",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A user-facing application waits for a long Messages API response and receives HTTP 504. Product requirements call for progressive output, and the client must still detect failures that occur after streaming begins. Which design is most appropriate? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increase `max_tokens` and treat the request as complete as soon as the HTTP headers arrive."
+        },
+        {
+          "id": "B",
+          "text": "Switch to the Message Batches API because batches return progressive text deltas to the same interactive request."
+        },
+        {
+          "id": "C",
+          "text": "Retry the same non-streaming request indefinitely; a 504 guarantees the next request will finish."
+        },
+        {
+          "id": "D",
+          "text": "Use Messages API streaming for incremental delivery, while implementing explicit stream-error handling because streaming does not guarantee the request cannot fail."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0105",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "An application sends a 150 MB Messages API request containing a large source document inline and receives HTTP 413 `request_too_large`. The source file itself is within the Files API upload limit. Which TWO changes fit the documented limits and usage pattern? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep the Messages API request body within its 128 MB request-size limit; a larger request can be rejected with 413."
+        },
+        {
+          "id": "B",
+          "text": "Treat the Files API 500 MB upload limit as though it also raises the Messages API request-body limit to 500 MB."
+        },
+        {
+          "id": "C",
+          "text": "Increase `max_tokens`, because the output-token budget controls the maximum request-body size."
+        },
+        {
+          "id": "D",
+          "text": "Upload the large source file through the Files API and reference its `file_id` in the appropriate Messages content block instead of embedding the file bytes inline."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0106",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A Messages API request fails with HTTP 400 `invalid_request_error`. The integration team is preparing a support case and needs to identify the exact failed API call. Which response value should it record with the diagnostic event? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The assistant message `stop_reason`, because it uniquely identifies every rejected request."
+        },
+        {
+          "id": "B",
+          "text": "The `request-id` response header returned with the API response."
+        },
+        {
+          "id": "C",
+          "text": "The `retry-after` response header, even when the response does not provide one."
+        },
+        {
+          "id": "D",
+          "text": "A `tool_use_id` from the response content, even though no assistant message was created."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0107",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A user uploads a Word `.docx` contract, but the application attempts to reference it as a Messages API `document` block and receives an unsupported-format error. What is the documented correction? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rename the `.docx` file to `.pdf` without changing its contents, then resend the same file ID."
+        },
+        {
+          "id": "B",
+          "text": "Convert the document to plain text and include its text content directly in the Messages request."
+        },
+        {
+          "id": "C",
+          "text": "Send the Word file as an `image` block because all non-PDF documents use image input."
+        },
+        {
+          "id": "D",
+          "text": "Wrap the original file ID in a `container_upload` block even when the goal is ordinary document reading."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0108",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "An analytics workflow uploads a large CSV dataset so Claude’s code-execution tool can analyze and chart the rows. Which Messages content block should reference the uploaded dataset? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A `document` block with `media_type: application/pdf`, regardless of the CSV’s actual type."
+        },
+        {
+          "id": "B",
+          "text": "An `image` block, because datasets are rendered as visual content before execution."
+        },
+        {
+          "id": "C",
+          "text": "A `container_upload` block containing the uploaded `file_id` for the code-execution tool."
+        },
+        {
+          "id": "D",
+          "text": "A plain text block containing only the `file_id`, with no file content or upload block."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0109",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "Two workers update the same resource. The second worker receives HTTP 409 because the resource was modified concurrently after it was read. What should the integration do before trying again? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Repeat the update with the stale version until the server accepts it."
+        },
+        {
+          "id": "B",
+          "text": "Treat the response as authentication failure and rotate the API key."
+        },
+        {
+          "id": "C",
+          "text": "Ignore the conflict and mark the resource as updated locally."
+        },
+        {
+          "id": "D",
+          "text": "Read the current resource state, reconcile the concurrent change, and retry only after resolving the conflict."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0110",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "An operations team is classifying two failures from the same integration: one response is HTTP 401 and the other is HTTP 403. Which TWO mappings are correct? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "HTTP 401 maps to `PermissionDeniedError`; inspect the resource’s business rules first."
+        },
+        {
+          "id": "B",
+          "text": "HTTP 401 maps to `AuthenticationError`; check whether the credential is missing, invalid, or otherwise rejected."
+        },
+        {
+          "id": "C",
+          "text": "HTTP 403 maps to `PermissionDeniedError`; investigate whether the authenticated credential has permission for the requested resource."
+        },
+        {
+          "id": "D",
+          "text": "HTTP 403 maps to `RateLimitError`; wait for a rate-limit window before checking access."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0111",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A handler receives HTTP 429 with `error.type: rate_limit_error`, but a newly introduced `error.details.error_code` value is not in the handler’s local lookup table. What is the safest documented fallback? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Handle the error using its known `type` or HTTP status when the specific code is missing or unrecognized."
+        },
+        {
+          "id": "B",
+          "text": "Treat every unrecognized code as a successful response because the API has changed its schema."
+        },
+        {
+          "id": "C",
+          "text": "Retry without limits until a recognized error code appears."
+        },
+        {
+          "id": "D",
+          "text": "Parse the human-readable message text and make it the only stable programmatic discriminator."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0112",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A Python SDK handler sees HTTP 503 with a response body whose `error.type` is `overloaded_error`. The team expects the SDK to raise `OverloadedError`. Which interpretation matches the documented SDK mapping? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The SDK always maps by the body’s `error.type`, so the response is equivalent to HTTP 529."
+        },
+        {
+          "id": "B",
+          "text": "The SDK error-class table is based on HTTP status and error code; a 503 is handled through the general 5xx `InternalServerError` path, not the 529-specific class."
+        },
+        {
+          "id": "C",
+          "text": "The SDK maps every 503 to `AuthenticationError` because the service is temporarily unavailable."
+        },
+        {
+          "id": "D",
+          "text": "A 503 with an overloaded body is not an error and should be converted to a successful result."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0113",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "Before sending a large request, a service needs an input-token estimate without generating a Claude response. Which API operation is designed for this preflight check? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a normal Message with `max_tokens` set to zero and discard the generated response."
+        },
+        {
+          "id": "B",
+          "text": "Submit a Message Batch and use the batch status as a token-count estimate."
+        },
+        {
+          "id": "C",
+          "text": "Call `POST /v1/messages/count_tokens` with the intended input and model; the endpoint counts tokens without creating the Message."
+        },
+        {
+          "id": "D",
+          "text": "Estimate tokens from character count and treat the estimate as the API’s returned `input_tokens` value."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+          "relevantSections": "Token counting: POST /v1/messages/count_tokens; input_tokens and request inputs."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0114",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A preflight request returns `{ \"input_tokens\": 18420 }`. The engineer needs to explain precisely what this number represents before setting an input budget. Which interpretation is correct? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is the number of output tokens the model is expected to generate after tool execution."
+        },
+        {
+          "id": "B",
+          "text": "It is the count of user-visible text only; system instructions and tool definitions are excluded."
+        },
+        {
+          "id": "C",
+          "text": "It is the total number of tokens across both the input and the model’s future completion."
+        },
+        {
+          "id": "D",
+          "text": "It is the total input tokens across the supplied message list, system prompt, and tool definitions."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+          "relevantSections": "Token counting: POST /v1/messages/count_tokens; input_tokens and request inputs."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0115",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "A team is measuring the planned input size for a request that includes application instructions and two client-tool definitions. Which TWO components must be represented in the count request to include those inputs? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The output tokens Claude may generate later, because they are part of the request’s input total."
+        },
+        {
+          "id": "B",
+          "text": "The system prompt or system instructions supplied with the Message request."
+        },
+        {
+          "id": "C",
+          "text": "The client application’s database connection pool size, because it affects total token usage."
+        },
+        {
+          "id": "D",
+          "text": "The tool definitions supplied in the `tools` field."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+          "relevantSections": "Token counting: POST /v1/messages/count_tokens; input_tokens and request inputs."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0116",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A streaming client receives several `message_delta` events. Each event reports a newer `usage` value that already includes tokens counted earlier in the same response. How should the client update its usage display? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Treat each reported usage value as cumulative and replace the stored snapshot rather than summing every event."
+        },
+        {
+          "id": "B",
+          "text": "Add each event’s usage values together because each delta contains only the tokens created since the previous event."
+        },
+        {
+          "id": "C",
+          "text": "Ignore `message_delta` usage and count the characters received in `text_delta` events instead."
+        },
+        {
+          "id": "D",
+          "text": "Wait for a `ping` event because it contains the authoritative token count for the full response."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0117",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A tool call arrives over SSE as multiple `input_json_delta` fragments, and the first fragment is not valid standalone JSON. What should the stream consumer do? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Parse each fragment independently and execute the tool as soon as the first property appears."
+        },
+        {
+          "id": "B",
+          "text": "Accumulate the partial JSON fragments for that content block and parse the completed input when the block closes."
+        },
+        {
+          "id": "C",
+          "text": "Discard all fragments because tool inputs are delivered only in `text_delta` events."
+        },
+        {
+          "id": "D",
+          "text": "Treat `content_block_start` as the final parsed tool input, even when its input object is incomplete."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0118",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A direct SSE integration encounters a newly introduced event type after a platform update. The event is not one of the types recognized by the current client release. What is the recommended compatibility behavior? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Terminate every stream because the documented event sequence can never change."
+        },
+        {
+          "id": "B",
+          "text": "Convert the unknown event into a visible text delta so the user can inspect its raw payload."
+        },
+        {
+          "id": "C",
+          "text": "Handle unknown event types gracefully while continuing to process recognized events and preserving failure handling."
+        },
+        {
+          "id": "D",
+          "text": "Treat every unknown event as a completed `message_stop` event."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0119",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A UI stream parser occasionally receives `event: ping` between content events. Users report that the chat transcript sometimes displays the word “ping” as if Claude wrote it. What should the parser change? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Append `ping` to the active assistant text block because every SSE event contributes to message content."
+        },
+        {
+          "id": "B",
+          "text": "Treat `ping` as the event that confirms the model has reached its final stop reason."
+        },
+        {
+          "id": "C",
+          "text": "Discard all later content blocks after the first `ping` event because it closes the message."
+        },
+        {
+          "id": "D",
+          "text": "Recognize `ping` as a keepalive event and do not render it as assistant-authored content."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0120",
+      "domain": "applications-integration",
+      "objective": "messages-api-mechanics",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "A stream contains both assistant text and a tool call. The parser currently routes every `content_block_delta` to the text renderer. Which TWO handling rules correct this defect? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Treat every `content_block_delta` payload as user-visible text, regardless of the nested delta type."
+        },
+        {
+          "id": "B",
+          "text": "Parse every `input_json_delta` fragment immediately as a complete tool-input object."
+        },
+        {
+          "id": "C",
+          "text": "Render `text_delta` content as incremental assistant text for its indexed content block."
+        },
+        {
+          "id": "D",
+          "text": "Accumulate `input_json_delta` partial JSON for the tool-use block and parse it after the block is complete."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0121",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A retrieval application sends two source documents in one Messages request. It enables citations on the first document but omits the citations setting on the second. Which change is required for the request to use document citations correctly? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set `citations.enabled=true` on each document; a request cannot mix documents with citations enabled and disabled."
+        },
+        {
+          "id": "B",
+          "text": "Enable citations only on the last document because the setting applies backward to earlier documents."
+        },
+        {
+          "id": "C",
+          "text": "Move the citations setting to the top-level request and remove it from every document block."
+        },
+        {
+          "id": "D",
+          "text": "Leave the request unchanged; documents without the setting inherit citation support from the first document."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0122",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A PDF evidence system wants a citation covering the second and third pages of a report. Which index convention should its renderer apply to the PDF citation range? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "PDF page numbers are zero-indexed, and the end page is inclusive."
+        },
+        {
+          "id": "B",
+          "text": "PDF page numbers are one-indexed, and the end page number is exclusive."
+        },
+        {
+          "id": "C",
+          "text": "PDF page numbers are character offsets measured from the start of the file."
+        },
+        {
+          "id": "D",
+          "text": "PDF page numbers are zero-indexed, and the end page number is exclusive."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0123",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A renderer receives a citation for a plain-text source with `start_char_index` and `end_char_index`. Which convention should it use to highlight the cited text accurately? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Treat both indices as one-based and include the character at the end index."
+        },
+        {
+          "id": "B",
+          "text": "Interpret the values as PDF page numbers and convert them to page labels."
+        },
+        {
+          "id": "C",
+          "text": "Treat character indices as zero-based offsets with an exclusive end index."
+        },
+        {
+          "id": "D",
+          "text": "Treat the end index as a token count and add it to the start index."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0124",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A multi-turn request contains document content blocks in more than one message. A returned citation has `document_index: 2`. How should the application interpret that index? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is the third page in the second PDF, using one-based document numbering."
+        },
+        {
+          "id": "B",
+          "text": "It is the third text block within the cited document."
+        },
+        {
+          "id": "C",
+          "text": "It is the second message in the request, independent of document order."
+        },
+        {
+          "id": "D",
+          "text": "It identifies the third document content block in the request, using zero-based indexing across document blocks in all messages."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0125",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "A document-grounded assistant includes a source passage and also supplies a document title and descriptive context. Which TWO statements correctly describe what Claude can cite? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Text inside the document `source` content can be cited."
+        },
+        {
+          "id": "B",
+          "text": "The `title` and `context` fields are passed to the model but are not themselves citable source content."
+        },
+        {
+          "id": "C",
+          "text": "The title is always treated as the first source sentence and can be cited as evidence."
+        },
+        {
+          "id": "D",
+          "text": "The context field is inserted into the source text and receives character offsets automatically."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0126",
+      "domain": "prompt-context-engineering",
+      "objective": "grounding-source-citation",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A compliance report is a scanned PDF whose pages contain only images and no extractable text. The application requires Claude to return a citation for each factual claim. What limitation must the designer address? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Claude can analyze visual content, but it cannot cite images; provide extractable text or another textual evidence source for claims requiring citations."
+        },
+        {
+          "id": "B",
+          "text": "Set the PDF page range to zero-based values so that image pages become citable."
+        },
+        {
+          "id": "C",
+          "text": "Enable citations on the PDF and the service will automatically OCR and cite every image region."
+        },
+        {
+          "id": "D",
+          "text": "Put the PDF filename in `title`; the title becomes the cited evidence when the source contains only images."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0127",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "An application needs Claude to return a JSON object to its caller and also needs a strict schema for the arguments of a function tool. Which parameter responsibility is correct? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use `strict: true` on the tool to force the final assistant response into JSON, and use `output_config.format` to validate tool arguments."
+        },
+        {
+          "id": "B",
+          "text": "Use `output_config.format` to constrain the final response format, and `strict: true` on the tool to enforce the tool-input schema."
+        },
+        {
+          "id": "C",
+          "text": "Use `tool_choice` for JSON response validation and `max_tokens` to enforce required tool properties."
+        },
+        {
+          "id": "D",
+          "text": "Use `citations.enabled` for final-response JSON and `strict: true` only to select which tool runs."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0128",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A structured-output schema uses `oneOf` to describe three possible result shapes. The API rejects the schema with HTTP 400. Which change uses the documented supported schema subset? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep `oneOf` and set `strict: true` on the output format so the API accepts the exclusive union."
+        },
+        {
+          "id": "B",
+          "text": "Wrap `oneOf` inside another object property; nested placement makes the keyword supported."
+        },
+        {
+          "id": "C",
+          "text": "Use `anyOf` instead of `oneOf`, while ensuring the alternatives and the rest of the schema meet the documented limitations."
+        },
+        {
+          "id": "D",
+          "text": "Remove `output_config.format` and rely on `tool_choice` to validate the final assistant response."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0129",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A single Messages request must return a strict JSON object through `output_config.format` and also enable document citations. The API rejects the request with HTTP 400. What incompatibility explains the failure? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Strict tool use cannot be enabled in a request that contains a user message."
+        },
+        {
+          "id": "B",
+          "text": "JSON outputs cannot be used with the Token Counting API, so the Messages request is rejected."
+        },
+        {
+          "id": "C",
+          "text": "PDF citations require `max_tokens` to be higher than the JSON schema size."
+        },
+        {
+          "id": "D",
+          "text": "Citations and JSON outputs are incompatible in the same request because citation blocks conflict with strict JSON-schema output formatting."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0130",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "A request uses strict tool schemas and a structured JSON output schema. The team wants to stay within the documented explicit grammar limits. Which TWO statements are correct? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A request can contain at most 20 tools with `strict: true`; non-strict tools do not count toward this limit."
+        },
+        {
+          "id": "B",
+          "text": "Each strict tool may contain up to 24 optional parameters independently, with no request-wide total."
+        },
+        {
+          "id": "C",
+          "text": "The total number of optional parameters across all strict tool schemas and JSON output schemas is limited to 24."
+        },
+        {
+          "id": "D",
+          "text": "Increasing `max_tokens` raises the compiled-grammar limit when the schema exceeds these counts."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0131",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A reporting API must return a dictionary whose keys are not known until runtime. Its JSON output schema currently uses an object with arbitrary additional properties, which the structured-output API does not support. What schema design should the team use? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Represent the dictionary as an array of objects, each with explicit `key` and `value` fields."
+        },
+        {
+          "id": "B",
+          "text": "Set `additionalProperties` to `true` and assume strict structured outputs will preserve arbitrary keys."
+        },
+        {
+          "id": "C",
+          "text": "Use a recursive schema so every unknown key can introduce another object level."
+        },
+        {
+          "id": "D",
+          "text": "Remove the schema and parse the output as plain text without validation."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0132",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A Python application uses the SDK’s Pydantic parsing helper with a schema containing a numeric `minimum` constraint. The team wants to know whether the server enforces that constraint directly. Which explanation is accurate? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The API enforces every JSON Schema keyword exactly as written, including all numeric constraints."
+        },
+        {
+          "id": "B",
+          "text": "The helper may simplify unsupported constraints in the schema sent to Claude, then validate the response against the original schema in application code."
+        },
+        {
+          "id": "C",
+          "text": "The SDK silently removes the constraint and never checks the returned value again."
+        },
+        {
+          "id": "D",
+          "text": "The `minimum` constraint is enforced by setting `tool_choice` to `auto`."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0133",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A service sees extra latency on the first request after deploying a new structured-output schema; later requests with the same schema are faster. Which platform behavior best explains this pattern? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first request is always retried twice before structured outputs become active."
+        },
+        {
+          "id": "B",
+          "text": "Claude downloads the full source application before validating each response."
+        },
+        {
+          "id": "C",
+          "text": "The schema grammar is compiled on first use and the compiled artifact is cached for up to 24 hours from last use."
+        },
+        {
+          "id": "D",
+          "text": "The first request disables prompt caching permanently for the organization."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0134",
+      "domain": "prompt-context-engineering",
+      "objective": "structured-output-defensive-parsing",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A team submits an `output_config.format` schema with `minimum`, `maximum`, and `maxLength` constraints and receives HTTP 400. The application must still enforce those business limits. What is the sound correction? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move the constraints into the tool description and assume the model will always obey them without validation."
+        },
+        {
+          "id": "B",
+          "text": "Replace the schema with an unrestricted object and accept any response as valid."
+        },
+        {
+          "id": "C",
+          "text": "Keep the unsupported keywords and increase `max_tokens` until the server accepts the schema."
+        },
+        {
+          "id": "D",
+          "text": "Use supported schema features for generation and enforce unsupported numeric/string limits with application-side validation."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0135",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "A document service needs to revise an uploaded source file and later clean up obsolete files. Which TWO Files API lifecycle statements should its implementation follow? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "An uploaded file cannot be modified or renamed; upload a replacement file to change its content."
+        },
+        {
+          "id": "B",
+          "text": "A deleted Files API object can be restored by reusing its previous `file_id`."
+        },
+        {
+          "id": "C",
+          "text": "Uploading a replacement automatically rewrites every existing reference to the old `file_id`."
+        },
+        {
+          "id": "D",
+          "text": "A deleted file cannot be recovered, so preserve any required source copy before deleting it."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0136",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A user asks the application to download the original PDF that the user previously uploaded to the Files API. The application receives a not-downloadable response. Which behavior matches the documented API boundary? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Uploaded files cannot be downloaded through the Files API; only files generated by Skills or the code-execution tool are downloadable."
+        },
+        {
+          "id": "B",
+          "text": "The application must add `citations.enabled=true` to make the original uploaded PDF downloadable."
+        },
+        {
+          "id": "C",
+          "text": "The application should use the file ID as a download URL because all uploaded file IDs are public links."
+        },
+        {
+          "id": "D",
+          "text": "The application should request the file through an `image` content block and then download the original bytes from the response."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0137",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A retention policy requires an uploaded reference file to expire automatically after 30 days. Which `expires_in_seconds` value is within the documented Files API range and represents that period? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "`1800`, because the minimum supported lifetime is 30 minutes."
+        },
+        {
+          "id": "B",
+          "text": "`2592000`, because 30 days is 30 × 24 × 60 × 60 seconds."
+        },
+        {
+          "id": "C",
+          "text": "`8640000`, because the maximum supported lifetime is 100 days."
+        },
+        {
+          "id": "D",
+          "text": "`0`, because zero selects the default 30-day expiration."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        },
+        {
+          "title": "Files API reference — Claude Platform Docs",
+          "url": "https://platform.claude.com/docs/en/api/files",
+          "relevantSections": "Relevant official documentation subsection."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0138",
+      "domain": "applications-integration",
+      "objective": "integration-resilience",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "A user uploads a JPEG photograph of a damaged component. The Messages request references the `file_id` in a `document` block and receives HTTP 400 for an invalid file type. What should the application change? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Convert the JPEG to plain text and use a `document` block because all user uploads are documents."
+        },
+        {
+          "id": "B",
+          "text": "Keep the `document` block but change the filename to end in `.pdf`."
+        },
+        {
+          "id": "C",
+          "text": "Reference the uploaded JPEG in an `image` content block rather than a `document` block."
+        },
+        {
+          "id": "D",
+          "text": "Use a `container_upload` block because all binary files must be sent to code execution."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0139",
+      "domain": "applications-integration",
+      "objective": "configuration-sdlc",
+      "type": "single-choice",
+      "selectCount": 1,
+      "prompt": "An administrator publishes a managed-settings change through the claude.ai organization console. A running Claude Code session does not reflect the change immediately. Which expectation matches the documented behavior? Select 1 response.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Console-delivered managed settings are applied synchronously at the exact moment the administrator saves the file."
+        },
+        {
+          "id": "B",
+          "text": "Managed settings delivered by MDM or the claude.ai console reach running sessions on their documented delivery schedule, not necessarily at the moment of publication."
+        },
+        {
+          "id": "C",
+          "text": "Managed settings are ignored while a Claude Code session is running and can only be loaded from `.claude/settings.json` in the next repository clone."
+        },
+        {
+          "id": "D",
+          "text": "Every managed-settings change requires a full application reinstall before Claude Code can read it."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Settings files and precedence",
+          "url": "https://code.claude.com/docs/en/settings",
+          "relevantSections": "Claude Code settings: local/shared/managed scopes; settings in cloud sessions; managed settings delivery schedule."
+        }
+      ]
+    },
+    {
+      "questionId": "exam-0140",
+      "domain": "applications-integration",
+      "objective": "configuration-sdlc",
+      "type": "multiple-response",
+      "selectCount": 2,
+      "prompt": "An organization must enforce a policy on its managed developer machines and in Claude Code cloud sessions. Which TWO deployment channels correspond to those environments? Select 2 responses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use each developer’s `~/.claude/settings.json` as the organization-wide source for every cloud session."
+        },
+        {
+          "id": "B",
+          "text": "Deploy managed settings or MDM policy to the organization-managed developer machines."
+        },
+        {
+          "id": "C",
+          "text": "Use server-managed settings from the claude.ai organization console for Claude Code cloud sessions."
+        },
+        {
+          "id": "D",
+          "text": "Put the organization policy only in `.claude/settings.local.json`, which is automatically copied to every cloud clone."
+        }
+      ],
+      "officialSources": [
+        {
+          "title": "Claude Certified Developer – Foundations Exam Guide, version 1.1",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+        },
+        {
+          "title": "Settings files and precedence",
+          "url": "https://code.claude.com/docs/en/settings",
+          "relevantSections": "Claude Code settings: local/shared/managed scopes; settings in cloud sessions; managed settings delivery schedule."
+        }
+      ]
+    }
+  ]
+}

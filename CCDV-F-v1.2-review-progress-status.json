@@ -8,37 +8,45 @@
     "sourceQuestionCollectionModified": true
   },
   "firstPass": {
-    "completed": 100,
+    "completed": 140,
     "total": 1219,
     "completedBatches": {
       "E01": {
         "range": "exam-0001..exam-0025",
-        "reviewed": 25
+        "reviewed": 25,
+        "repaired": 25
       },
       "E02": {
         "range": "exam-0026..exam-0050",
-        "reviewed": 25
+        "reviewed": 25,
+        "repaired": 25
       },
       "E03": {
         "range": "exam-0051..exam-0075",
-        "reviewed": 25
+        "reviewed": 25,
+        "repaired": 25
       },
       "E04": {
         "range": "exam-0076..exam-0100",
-        "reviewed": 25
+        "reviewed": 25,
+        "repaired": 25
+      },
+      "E05": {
+        "range": "exam-0101..exam-0140",
+        "reviewed": 40,
+        "repaired": 40
       }
     },
     "knowledgeChecksCompleted": 0,
-    "remaining": 1119
+    "remaining": 1079
   },
   "independentBlindVerification": {
     "originalVersionsReviewed": 50,
     "total": 1219,
     "completedRange": "exam-0001..exam-0050",
-    "status": "50 historical checks were on original E01/E02 versions only; 0 revised versions independently re-verified. The 100 revised E01-E04 items await a new independent blind verification.",
-    "E03E04": "Post-revision independent blind verification pending for all 50 revised items.",
+    "status": "50 historical checks were on original E01/E02 versions only; 0 revised versions independently re-verified. All 140 revised E01-E05 items await post-revision blind verification.",
     "postRevisionRevisedItemsVerified": 0,
-    "postRevisionRevisedItemsTotal": 100,
+    "postRevisionRevisedItemsTotal": 140,
     "postRevisionQueue": {
       "E01": {
         "range": "exam-0001..exam-0025",
@@ -59,6 +67,11 @@
         "range": "exam-0076..exam-0100",
         "revisedItems": 25,
         "verified": 0
+      },
+      "E05": {
+        "range": "exam-0101..exam-0140",
+        "revisedItems": 40,
+        "verified": 0
       }
     }
   },
@@ -70,38 +83,6 @@
     "batch": "P00",
     "itemsTriaged": 11,
     "countsAsFullFirstPass": false
-  },
-  "E04": {
-    "range": "exam-0076..exam-0100",
-    "reviewed": 25,
-    "clearedForMockExam": 0,
-    "qualityDimensions": {
-      "technicalCorrectness": {
-        "pass": 20,
-        "partial": 5,
-        "fail": 0
-      },
-      "objectiveAlignment": {
-        "pass": 12,
-        "partial": 6,
-        "fail": 7
-      },
-      "exactAnswerKey": {
-        "pass": 18,
-        "partial": 4,
-        "fail": 3
-      },
-      "distractorQuality": {
-        "pass": 0,
-        "partial": 0,
-        "fail": 25
-      },
-      "explanationQuality": {
-        "pass": 1,
-        "partial": 21,
-        "fail": 3
-      }
-    }
   },
   "batchPolicy": {
     "previousStandardSize": 25,
@@ -119,17 +100,17 @@
       "E04"
     ],
     "nextBatch": {
-      "id": "E05",
-      "range": "exam-0101..exam-0140",
+      "id": "E06",
+      "range": "exam-0141..exam-0180",
       "count": 40
     }
   },
   "queueSeparation": {
-    "E01E02RepairsAndPostRevisionBlindVerification": "Repair backfill complete (50/50); revised versions await a new independent blind verification (0/50).",
-    "E03E04RepairsAndFirstPostRevisionBlindVerification": "Repair backfill complete (50/50); first post-revision independent blind verification pending (0/50).",
-    "E05Onward": "Integrated first-pass review and collection repair; next batch E05 exam-0101..exam-0140."
+    "E01E04": "Repair backfill complete (100/100); revised versions await independent blind verification (0/100).",
+    "E05": "Integrated first-pass and repair complete (40/40); revised versions await independent blind verification (0/40).",
+    "E06Onward": "Integrated first-pass review and collection repair; next batch E06 exam-0141..exam-0180."
   },
-  "rule": "Every question must pass technical truth, exact answer key, distractor quality, explanation quality and official objective mapping. Apply supported collection repairs during the first-pass review. Independently blind-verify each revised item after repair and adjudicate before mock promotion.",
+  "rule": "Every question must pass technical truth, exact answer key, distractor quality, explanation quality and official objective mapping. Apply supported collection repairs during first-pass review. Independently blind-verify each revised item after repair and adjudicate before mock promotion.",
   "collectionRepair": {
     "workflow": "integrated-review-and-repair",
     "effectiveDate": "2026-11-27",
@@ -137,31 +118,32 @@
     "workingCollection": "src/content/claude-certified-developer-foundations.json",
     "immutableBaseline": "docs/review/baseline/CCDV-F-v1.2-provisional-baseline.json",
     "provisionalQuestions": 1219,
-    "repairedQuestions": 100,
+    "repairedQuestions": 140,
     "collectionModifiedInThisUpdate": true,
     "reviewedItemsAwaitingRepairBackfill": 0,
-    "unreviewedItemsToBeRepairedDuringFirstPass": 1119,
+    "unreviewedItemsToBeRepairedDuringFirstPass": 1079,
     "postRevisionIndependentVerificationRequired": true,
     "mockEligibilityRemainsFalseUntilIndependentVerificationAndAdjudication": true,
-    "nextRepairWork": "Independently blind-verify all 100 revised E01-E04 items using the answer-key-free packet; adjudicate before mock promotion. Then continue E05 as integrated review-and-repair.",
+    "nextRepairWork": "E06 integrated review-and-repair (exam-0141..exam-0180); independently blind-verify revised E01-E05 in a separate queue.",
     "repairedRanges": [
       "exam-0001..exam-0025",
       "exam-0026..exam-0050",
       "exam-0051..exam-0075",
-      "exam-0076..exam-0100"
+      "exam-0076..exam-0100",
+      "exam-0101..exam-0140"
     ]
   },
-  "nextAction": "Independent blind verification of the 100 revised E01-E04 questions; then E05 integrated review-and-repair.",
+  "nextAction": "E06 integrated first-pass review and collection repair (exam-0141..exam-0180); E01-E05 revised-item independent blind verification remains a separate queue.",
   "validation": {
     "collectionValidator": "PASS",
     "sqliteSchema": "PASS - schema v6",
     "sqliteMigrationSmokeTest": "PASS - v3 to v4 to v5 to v6",
     "repairAuditValidator": "PASS",
-    "repairedRecordsReconciled": 100,
+    "repairedRecordsReconciled": 140,
     "reconciliationIssues": 0,
-    "baselineBeforeImagesMatch": 100,
-    "liveAfterImagesMatch": 100,
-    "trackerWorkingFieldsMatch": 100,
-    "repairLedgerHashesMatch": 100
+    "baselineBeforeImagesMatch": 140,
+    "liveAfterImagesMatch": 140,
+    "trackerWorkingFieldsMatch": 140,
+    "repairLedgerHashesMatch": 140
   }
 }

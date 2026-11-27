@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0118",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "b23fb409bb082c22d21821cffb5ca2ee939cc27b50eac70383cdf1968566bd98",
+  "revisedRecordSha256": "261c2deef81690fd09fe05546cb680acfb838798843a6d4bf3d1f2b153348a02",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+    }
+  ],
+  "before": {
+    "id": "exam-0118",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns desktop interface. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Desktop is one Claude interface distinct from direct API integration."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Desktop is one Claude interface distinct from direct API integration.”. Application-specific configuration and execution behavior can differ by interface. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0118",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0118",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A direct SSE integration encounters a newly introduced event type after a platform update. The event is not one of the types recognized by the current client release. What is the recommended compatibility behavior? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Terminate every stream because the documented event sequence can never change."
+      },
+      {
+        "id": "B",
+        "text": "Convert the unknown event into a visible text delta so the user can inspect its raw payload."
+      },
+      {
+        "id": "C",
+        "text": "Handle unknown event types gracefully while continuing to process recognized events and preserving failure handling."
+      },
+      {
+        "id": "D",
+        "text": "Treat every unknown event as a completed `message_stop` event."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Anthropic’s streaming documentation states that new event types may be added and clients should handle unknown types gracefully. Unknown events should not be misrepresented as user text or as terminal completion.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0118",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. The versioning policy permits new event types; hard failure on every unknown event is brittle.",
+      "B": "Incorrect. Not every event contains user-visible text; raw event data should not be appended to the transcript.",
+      "C": "Correct. Preserve forward compatibility by tolerating unknown types while still processing recognized events safely.",
+      "D": "Incorrect. An unknown event is not evidence that the response has reached `message_stop`."
+    }
+  },
+  "verifiedClaim": "New event types can be added; unknown event types should be handled gracefully."
+}

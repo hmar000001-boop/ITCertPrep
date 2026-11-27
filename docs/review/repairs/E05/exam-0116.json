@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0116",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "5ed995f7744f863373abac1e0788f4134643335204dc21a15c4035483b52c2f0",
+  "revisedRecordSha256": "deaa25fdd69c74e2d0c6d60572bed3996639e2bdaaa4775a73f9393a2d2d7661",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+    }
+  ],
+  "before": {
+    "id": "exam-0116",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns plugin lifecycle. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plugins should be reviewed, updated, and removed deliberately rather than accumulating indefinitely."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Plugins should be reviewed, updated, and removed deliberately rather than accumulating indefinitely.”. Unused dependencies increase maintenance and risk. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0116",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0116",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A streaming client receives several `message_delta` events. Each event reports a newer `usage` value that already includes tokens counted earlier in the same response. How should the client update its usage display? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat each reported usage value as cumulative and replace the stored snapshot rather than summing every event."
+      },
+      {
+        "id": "B",
+        "text": "Add each event’s usage values together because each delta contains only the tokens created since the previous event."
+      },
+      {
+        "id": "C",
+        "text": "Ignore `message_delta` usage and count the characters received in `text_delta` events instead."
+      },
+      {
+        "id": "D",
+        "text": "Wait for a `ping` event because it contains the authoritative token count for the full response."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Anthropic specifies that token counts in the `usage` field of `message_delta` are cumulative. Summing successive cumulative snapshots would double-count earlier tokens; retain the latest snapshot.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0116",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. Replace the previous usage snapshot with the latest cumulative value.",
+      "B": "Incorrect. The values are cumulative, not per-event increments.",
+      "C": "Incorrect. Character counts are not a substitute for the API’s usage fields.",
+      "D": "Incorrect. A `ping` is a keepalive event, not the source of usage totals."
+    }
+  },
+  "verifiedClaim": "Usage values in message_delta are cumulative; replace the snapshot rather than summing each event."
+}

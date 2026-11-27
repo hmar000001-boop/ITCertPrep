@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0111",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "ffc0b1aa2c22e682eb97888442596d918df34154c2eca46edd5deb94b5caa3f6",
+  "revisedRecordSha256": "7d8b9ffdb78f887cc49b581c6a4267c9c4d960b2444a827f22569971c93ffd3a",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0111",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving async programming. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Asynchronous programming allows application work to proceed without blocking on every operation."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Asynchronous programming allows application work to proceed without blocking on every operation.”. It is especially relevant when tool calls and network operations are latency-bound. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0111",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0111",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A handler receives HTTP 429 with `error.type: rate_limit_error`, but a newly introduced `error.details.error_code` value is not in the handler’s local lookup table. What is the safest documented fallback? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Handle the error using its known `type` or HTTP status when the specific code is missing or unrecognized."
+      },
+      {
+        "id": "B",
+        "text": "Treat every unrecognized code as a successful response because the API has changed its schema."
+      },
+      {
+        "id": "C",
+        "text": "Retry without limits until a recognized error code appears."
+      },
+      {
+        "id": "D",
+        "text": "Parse the human-readable message text and make it the only stable programmatic discriminator."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Anthropic notes that the set of error codes can grow. When a code is absent or unknown, integrations should fall back to the error `type` or HTTP status rather than failing closed on an incomplete list or parsing message prose.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0111",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. The docs explicitly recommend handling an absent or unknown code by its error type or HTTP status.",
+      "B": "Incorrect. An unknown code does not convert a failure into a success.",
+      "C": "Incorrect. Unbounded retries are unsafe and do not provide a classification fallback.",
+      "D": "Incorrect. Human-readable error messages are not the recommended stable fallback; use type or status."
+    }
+  },
+  "verifiedClaim": "If a code is absent or unrecognized, handle by error.type or HTTP status."
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0104",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "92652a8536da16c20fadb3231257c5bb4d62455dcfce75705b017a9424b7ece0",
+  "revisedRecordSha256": "6a645e14ad1ad89952b59e8d68f518c64b0f66c5c3da5dbd495d1b6567aafa24",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+    }
+  ],
+  "before": {
+    "id": "exam-0104",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving HTTP API boundary. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "A Claude API integration is an HTTP application boundary."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “A Claude API integration is an HTTP application boundary.”. REST-style software engineering concepts apply to request construction, responses, status codes, and error handling. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0104",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0104",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A user-facing application waits for a long Messages API response and receives HTTP 504. Product requirements call for progressive output, and the client must still detect failures that occur after streaming begins. Which design is most appropriate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase `max_tokens` and treat the request as complete as soon as the HTTP headers arrive."
+      },
+      {
+        "id": "B",
+        "text": "Switch to the Message Batches API because batches return progressive text deltas to the same interactive request."
+      },
+      {
+        "id": "C",
+        "text": "Retry the same non-streaming request indefinitely; a 504 guarantees the next request will finish."
+      },
+      {
+        "id": "D",
+        "text": "Use Messages API streaming for incremental delivery, while implementing explicit stream-error handling because streaming does not guarantee the request cannot fail."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Anthropic recommends the streaming Messages API for long-running requests when incremental delivery is needed. A stream can still terminate with an error, so the client must handle stream failures rather than treating streaming as a guarantee against timeouts.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0104",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. `max_tokens` is an output limit, not a streaming or timeout-recovery mechanism; HTTP headers do not prove completion.",
+      "B": "Incorrect. Message Batches are asynchronous bulk processing, not progressive output for the same interactive response.",
+      "C": "Incorrect. A 504 is a timeout; unlimited identical retries are not a reliable recovery strategy.",
+      "D": "Correct. Streaming provides progressive delivery, and the integration must still handle failures after the stream is opened."
+    }
+  },
+  "verifiedClaim": "504 is timeout_error; streaming supports incremental delivery but stream errors still require handling."
+}

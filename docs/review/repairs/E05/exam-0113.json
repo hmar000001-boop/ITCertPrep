@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0113",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "e26cea6293dc821ad2f1cc0dde1736974f33f50e5aba457336eedb4028d3ae0e",
+  "revisedRecordSha256": "ab2ab788433142f68a115d1e899f428f76a6c7222fab3a18ce34d845072bb9c7",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "token-counting"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "token-counting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "relevantSections": "Token counting: POST /v1/messages/count_tokens; input_tokens and request inputs."
+    }
+  ],
+  "before": {
+    "id": "exam-0113",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema validation boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Schema validation checks structural conformance; application logic must still validate business semantics."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Schema validation checks structural conformance; application logic must still validate business semantics.”. Both layers are needed for reliable output handling. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0113",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0113",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "Before sending a large request, a service needs an input-token estimate without generating a Claude response. Which API operation is designed for this preflight check? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a normal Message with `max_tokens` set to zero and discard the generated response."
+      },
+      {
+        "id": "B",
+        "text": "Submit a Message Batch and use the batch status as a token-count estimate."
+      },
+      {
+        "id": "C",
+        "text": "Call `POST /v1/messages/count_tokens` with the intended input and model; the endpoint counts tokens without creating the Message."
+      },
+      {
+        "id": "D",
+        "text": "Estimate tokens from character count and treat the estimate as the API’s returned `input_tokens` value."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Token Counting API provides `POST /v1/messages/count_tokens` to count the input for a Messages request without creating a message. Its result is an input-token count, not a generated response.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0113",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "token-counting"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. The dedicated count endpoint performs preflight counting; a normal Messages call is not the documented substitute.",
+      "B": "Incorrect. Batch processing schedules asynchronous message work; it is not the token-count endpoint.",
+      "C": "Correct. The count endpoint returns an input token count without creating the message.",
+      "D": "Incorrect. A character heuristic is not the Token Counting API result and can be inaccurate."
+    }
+  },
+  "verifiedClaim": "POST /v1/messages/count_tokens counts input without creating a Message."
+}

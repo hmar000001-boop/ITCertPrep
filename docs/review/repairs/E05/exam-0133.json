@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0133",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "037c684dca5e05f7beaf99e7f710496d63d381ebb145f21bd3578b54c1bf449d",
+  "revisedRecordSha256": "7fa5bc5ff1a2288e865920642748c3936efbfa15e03e409f7b04d029e5fa6b82",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/structured-output-defensive-parsing",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "prompt-best-practices"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+    }
+  ],
+  "before": {
+    "id": "exam-0133",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns content source labeling. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Long-document prompts benefit from clearly separating documents, metadata, instructions, and the query."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Long-document prompts benefit from clearly separating documents, metadata, instructions, and the query.”. This reduces ambiguity between data and instructions. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0133",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "prompt-best-practices"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0133",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "structured-output-defensive-parsing",
+    "type": "single-choice",
+    "prompt": "A service sees extra latency on the first request after deploying a new structured-output schema; later requests with the same schema are faster. Which platform behavior best explains this pattern? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The first request is always retried twice before structured outputs become active."
+      },
+      {
+        "id": "B",
+        "text": "Claude downloads the full source application before validating each response."
+      },
+      {
+        "id": "C",
+        "text": "The schema grammar is compiled on first use and the compiled artifact is cached for up to 24 hours from last use."
+      },
+      {
+        "id": "D",
+        "text": "The first request disables prompt caching permanently for the organization."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Structured outputs use compiled grammar artifacts. The first request for a schema can have additional compilation latency; compiled grammars are cached for 24 hours from last use, improving subsequent requests.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0133",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. The documented latency comes from grammar compilation, not a required retry sequence.",
+      "B": "Incorrect. Application source download is not part of the structured-output request path.",
+      "C": "Correct. The first-use grammar compilation and 24-hour cache explain the warm/cold latency difference.",
+      "D": "Incorrect. This is not an organization-wide permanent prompt-cache setting."
+    }
+  },
+  "verifiedClaim": "The schema grammar compiles on first use and is cached for 24 hours from last use."
+}

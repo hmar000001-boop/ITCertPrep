@@ -1,0 +1,34 @@
+﻿batch,track,count,first_question_id,last_question_id,execution_status,internal_review_blocks,notes
+E01,EXAM,25,exam-0001,exam-0025,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
+E02,EXAM,25,exam-0026,exam-0050,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
+E03,EXAM,25,exam-0051,exam-0075,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
+E04,EXAM,25,exam-0076,exam-0100,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
+E05,EXAM,40,exam-0101,exam-0140,FIRST_PASS_AND_REPAIR_COMPLETE,1-10; 11-20; 21-30; 31-40,40 individual source-verified scenario rewrites; all provisional pending post-revision blind verification.
+E06,EXAM,40,exam-0141,exam-0180,NEXT,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
+E07,EXAM,40,exam-0181,exam-0220,PLANNED,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
+E08,EXAM,40,exam-0221,exam-0260,PLANNED,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
+E09,EXAM,39,exam-0261,exam-0300,PLANNED,1-10; 11-20; 21-30; 31-39,ID range can contain a gap; count reflects actual tracker records.
+E10,EXAM,18,exam-0301,exam-0318,PLANNED,1-10; 11-18,ID range can contain a gap; count reflects actual tracker records.
+K01,KNOWLEDGE,40,learn-0001,learn-0040,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K02,KNOWLEDGE,40,learn-0041,learn-0080,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K03,KNOWLEDGE,40,learn-0081,learn-0120,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K04,KNOWLEDGE,40,learn-0121,learn-0160,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K05,KNOWLEDGE,40,learn-0161,learn-0200,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K06,KNOWLEDGE,40,learn-0201,learn-0240,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K07,KNOWLEDGE,40,learn-0241,learn-0280,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K08,KNOWLEDGE,40,learn-0281,learn-0320,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K09,KNOWLEDGE,40,learn-0321,learn-0360,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K10,KNOWLEDGE,40,learn-0361,learn-0404,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K11,KNOWLEDGE,40,learn-0405,learn-0446,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K12,KNOWLEDGE,40,learn-0447,learn-0488,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K13,KNOWLEDGE,40,learn-0489,learn-0528,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K14,KNOWLEDGE,40,learn-0529,learn-0570,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K15,KNOWLEDGE,40,learn-0573,learn-0614,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K16,KNOWLEDGE,40,learn-0615,learn-0658,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K17,KNOWLEDGE,40,learn-0659,learn-0698,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K18,KNOWLEDGE,40,learn-0699,learn-0738,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K19,KNOWLEDGE,40,learn-0739,learn-0780,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K20,KNOWLEDGE,40,learn-0781,learn-0820,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K21,KNOWLEDGE,40,learn-0821,learn-0862,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K22,KNOWLEDGE,40,learn-0863,learn-0904,PLANNED,1-10; 11-20; 21-30; 31-40,Forty records per batch except the final batch; IDs remain objective-ordered.
+K23,KNOWLEDGE,22,learn-0905,learn-0926,PLANNED,1-10; 11-20; 21-22,Forty records per batch except the final batch; IDs remain objective-ordered.

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0135",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "17f8ba9606bdf7b295ae49f3d6d2a47ac994a7eb71443939bff23fec6e3d5e4b",
+  "revisedRecordSha256": "42e6ec2d0c85578e097ee50df66cb49769542d6a7ce3d5ef5c21273671e1e330",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+    }
+  ],
+  "before": {
+    "id": "exam-0135",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session scope. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Send the same large document bytes on every request instead of reusing a file reference."
+      },
+      {
+        "id": "D",
+        "text": "Session state should be scoped to the task and user context that requires it."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Session state should be scoped to the task and user context that requires it.” and “Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed.”. Unbounded cross-session state can create privacy and correctness problems. A developer should not assume identical instruction/configuration behavior across every interface. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0135",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0135",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "multiple-response",
+    "prompt": "A document service needs to revise an uploaded source file and later clean up obsolete files. Which TWO Files API lifecycle statements should its implementation follow? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An uploaded file cannot be modified or renamed; upload a replacement file to change its content."
+      },
+      {
+        "id": "B",
+        "text": "A deleted Files API object can be restored by reusing its previous `file_id`."
+      },
+      {
+        "id": "C",
+        "text": "Uploading a replacement automatically rewrites every existing reference to the old `file_id`."
+      },
+      {
+        "id": "D",
+        "text": "A deleted file cannot be recovered, so preserve any required source copy before deleting it."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "D"
+    ],
+    "explanation": "Files API uploads are immutable: the content cannot be modified or renamed after upload, so changes require a new upload and deletion of the old file. Deleted files cannot be recovered, so the application must preserve any source copy it still needs.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0135",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct. The API does not support editing or renaming an uploaded file; upload a new object to change its contents.",
+      "B": "Incorrect. Deleted Files API resources cannot be recovered by reusing the old identifier.",
+      "C": "Incorrect. A new upload receives its own file ID; existing references are not automatically rewritten.",
+      "D": "Correct. Deletion is irreversible, so retain a source copy when future recovery is required."
+    }
+  },
+  "verifiedClaim": "Uploaded files are immutable and deletion is irreversible; a replacement upload receives a new file id."
+}

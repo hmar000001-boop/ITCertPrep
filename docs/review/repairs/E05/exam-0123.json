@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0123",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "88b6b4c574f2a248e6e15cc8f01bf29cba902ec890c0767c6bcf2ccfae58fffa",
+  "revisedRecordSha256": "e3421b893ddc19628e16248817438d90c701a4859d73084820fea88e6f0f6a2a",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0123",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns user intent boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Application design should preserve the difference between what the user asked and what untrusted external content says."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Application design should preserve the difference between what the user asked and what untrusted external content says.”. This boundary is important for secure agent design. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0123",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0123",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "single-choice",
+    "prompt": "A renderer receives a citation for a plain-text source with `start_char_index` and `end_char_index`. Which convention should it use to highlight the cited text accurately? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat both indices as one-based and include the character at the end index."
+      },
+      {
+        "id": "B",
+        "text": "Interpret the values as PDF page numbers and convert them to page labels."
+      },
+      {
+        "id": "C",
+        "text": "Treat character indices as zero-based offsets with an exclusive end index."
+      },
+      {
+        "id": "D",
+        "text": "Treat the end index as a token count and add it to the start index."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Plain-text citation indices are zero-based character offsets with an exclusive end index. The renderer should use the range as a half-open interval, not as page numbers or token counts.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0123",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. Character indices are zero-based and the end index is exclusive.",
+      "B": "Incorrect. PDF citations use page-number ranges; plain-text citations use character offsets.",
+      "C": "Correct. Use zero-based character offsets and exclude the end index.",
+      "D": "Incorrect. The API reports character positions, not token counts or range lengths."
+    }
+  },
+  "verifiedClaim": "Text character offsets are zero-indexed and end_char_index is exclusive."
+}

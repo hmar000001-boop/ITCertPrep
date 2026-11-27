@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0121",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "a795d8bbfa66b37482392c30db41b08e9f95c23d105c80c7ca9d764497a46dd1",
+  "revisedRecordSha256": "187cbbc2dc9cda9064cbed30e8ac0d35a59940d583d67310e1450464f7ea9309",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0121",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns content boundaries. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Applications should distinguish trusted instructions from untrusted content."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Applications should distinguish trusted instructions from untrusted content.”. This is both a design and security boundary. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0121",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0121",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "single-choice",
+    "prompt": "A retrieval application sends two source documents in one Messages request. It enables citations on the first document but omits the citations setting on the second. Which change is required for the request to use document citations correctly? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set `citations.enabled=true` on each document; a request cannot mix documents with citations enabled and disabled."
+      },
+      {
+        "id": "B",
+        "text": "Enable citations only on the last document because the setting applies backward to earlier documents."
+      },
+      {
+        "id": "C",
+        "text": "Move the citations setting to the top-level request and remove it from every document block."
+      },
+      {
+        "id": "D",
+        "text": "Leave the request unchanged; documents without the setting inherit citation support from the first document."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Anthropic requires `citations.enabled=true` on each document block when citations are used. A single request cannot mix documents with citations enabled and documents without citations enabled.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0121",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. The setting must be enabled for every document in the request.",
+      "B": "Incorrect. Citation enablement is not inherited backward from the last document.",
+      "C": "Incorrect. The citations setting belongs on each document block, not only at the request root.",
+      "D": "Incorrect. Documents do not implicitly inherit citation enablement from another block."
+    }
+  },
+  "verifiedClaim": "Each document block requires citations.enabled=true; requests cannot mix citation-enabled and disabled documents."
+}

@@ -6605,27 +6605,27 @@
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving error propagation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A billing administrator confirms that the organization reached its monthly API spend cap. A Messages request returns HTTP 429 with `error.details.error_code` equal to `enforced_spend_limit_reached`. What should the integration do next? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Asynchronous and API-bound code needs explicit error propagation and handling."
+          "text": "Stop repeated automatic retries and surface the spend-cap condition for billing or access remediation; resume only when access is restored."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Retry every few seconds because every HTTP 429 is a temporary rate-limit window."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Treat the response as HTTP 529 overload and switch immediately to a different model."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Change the request JSON schema because a spend-cap response indicates malformed input."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “Asynchronous and API-bound code needs explicit error propagation and handling.”. Ignoring failures can turn transient integration problems into incorrect application output. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The specific error code distinguishes an enforced spend cap from an ordinary rate-limit event. Anthropic documents that a spend-cap 429 continues failing until access resumes and advises limiting retries. The code should stop a retry storm and route the condition to billing or workspace administration.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -6635,436 +6635,521 @@
         "exam-guide-v1-1",
         "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. `enforced_spend_limit_reached` identifies the spend-cap condition; repeated retries cannot clear the cap.",
+        "B": "Incorrect. Some 429 responses are transient rate limits, but the explicit spend-cap code identifies a persistent access/billing limit.",
+        "C": "Incorrect. HTTP 529 is the separate overloaded condition; this response is HTTP 429 with a spend-cap code.",
+        "D": "Incorrect. A malformed request is generally a 400-class issue, not an enforced spend-cap response."
+      }
     },
     {
       "id": "exam-0102",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving small refactor scope. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A raw REST client authenticates with the supported `x-api-key` header and sends a JSON Messages request, but the request omits `anthropic-version`. Which change satisfies the documented request-header requirements? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Add `anthropic-workspace-id` and use it as a substitute for the API version header."
         },
         {
           "id": "B",
-          "text": "A small refactor changes a limited area while aiming to preserve observable behavior."
+          "text": "Add a `retry-after` header to the request so the server can infer the API version."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Change `max_tokens` to a value containing the desired API version."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Include the required `anthropic-version` header; `x-api-key` remains a supported legacy API-key header."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "The best answer is “A small refactor changes a limited area while aiming to preserve observable behavior.”. Local changes are easier to isolate when validation fails. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "correctAnswer": "D",
+      "explanation": "Direct Claude API requests require the `anthropic-version` header. The API overview documents `x-api-key` as a supported legacy fallback for API-key authentication, but that authentication header does not replace API version selection. Include both the supported API-key header and the required version header in the raw REST request.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0102",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-auth"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. `anthropic-workspace-id` selects a workspace for applicable credentials; it does not specify the API version.",
+        "B": "Incorrect. `retry-after` is response metadata used for retry timing, not a request header that selects the API version.",
+        "C": "Incorrect. `max_tokens` controls output capacity and has no role in API version negotiation.",
+        "D": "Correct. The API overview lists `anthropic-version` as required. `x-api-key` is still supported as a legacy API-key authentication header, but it does not replace the version header."
+      }
     },
     {
       "id": "exam-0103",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving code review. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A browser-based application receives HTTP 401 with the message `CORS requests are not allowed for this Organization`, even though the same API key works from the server. What should the integration change? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Rotate the API key because every HTTP 401 proves that the credential is malformed or expired."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Remove the `Origin` header in browser JavaScript and keep the API key in the browser request."
         },
         {
           "id": "C",
-          "text": "Code review is a software engineering practice for evaluating changes before integration."
+          "text": "Send the Claude API request from the application’s own backend instead of calling the API directly from the browser."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Convert the response to HTTP 403 by changing the workspace permissions before retrying."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Code review is a software engineering practice for evaluating changes before integration.”. Claude-generated changes should still go through appropriate review. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The Claude API does not allow direct browser calls for organizations with this CORS restriction. The `Origin` header triggers the 401 message even when the key itself is valid; changing the browser request does not fix the restriction. Route the API call through the application backend and keep the API key server-side.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0103",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The scenario states the same key works from the server; this specific 401 message identifies a browser-origin restriction, not a malformed key.",
+        "B": "Incorrect. Anthropic documents that no change to the browser request fixes this CORS restriction; the call must be made from the application backend.",
+        "C": "Correct. The documented resolution is to send the request from your own backend rather than calling the Claude API directly from a browser.",
+        "D": "Incorrect. Changing workspace permissions does not resolve the browser-origin CORS restriction."
+      }
     },
     {
       "id": "exam-0104",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving HTTP API boundary. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A user-facing application waits for a long Messages API response and receives HTTP 504. Product requirements call for progressive output, and the client must still detect failures that occur after streaming begins. Which design is most appropriate? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Increase `max_tokens` and treat the request as complete as soon as the HTTP headers arrive."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Switch to the Message Batches API because batches return progressive text deltas to the same interactive request."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Retry the same non-streaming request indefinitely; a 504 guarantees the next request will finish."
         },
         {
           "id": "D",
-          "text": "A Claude API integration is an HTTP application boundary."
+          "text": "Use Messages API streaming for incremental delivery, while implementing explicit stream-error handling because streaming does not guarantee the request cannot fail."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “A Claude API integration is an HTTP application boundary.”. REST-style software engineering concepts apply to request construction, responses, status codes, and error handling. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic recommends the streaming Messages API for long-running requests when incremental delivery is needed. A stream can still terminate with an error, so the client must handle stream failures rather than treating streaming as a guarantee against timeouts.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0104",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors",
+        "streaming"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. `max_tokens` is an output limit, not a streaming or timeout-recovery mechanism; HTTP headers do not prove completion.",
+        "B": "Incorrect. Message Batches are asynchronous bulk processing, not progressive output for the same interactive response.",
+        "C": "Incorrect. A 504 is a timeout; unlimited identical retries are not a reliable recovery strategy.",
+        "D": "Correct. Streaming provides progressive delivery, and the integration must still handle failures after the stream is opened."
+      }
     },
     {
       "id": "exam-0105",
       "topicId": "applications-integration",
-      "sectionId": "configuration-sdlc",
+      "sectionId": "integration-resilience",
       "type": "multiple-response",
-      "prompt": "A production engineering team is reviewing a change involving version control. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "An application sends a 150 MB Messages API request containing a large source document inline and receives HTTP 413 `request_too_large`. The source file itself is within the Files API upload limit. Which TWO changes fit the documented limits and usage pattern? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Version control tracks source changes and supports collaboration and rollback."
+          "text": "Keep the Messages API request body within its 128 MB request-size limit; a larger request can be rejected with 413."
         },
         {
           "id": "B",
-          "text": "Send the same large document bytes on every request instead of reusing a file reference."
+          "text": "Treat the Files API 500 MB upload limit as though it also raises the Messages API request-body limit to 500 MB."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Increase `max_tokens`, because the output-token budget controls the maximum request-body size."
         },
         {
           "id": "D",
-          "text": "REST APIs use HTTP resources and methods to expose application functionality."
+          "text": "Upload the large source file through the Files API and reference its `file_id` in the appropriate Messages content block instead of embedding the file bytes inline."
         }
       ],
       "correctAnswer": [
         "A",
         "D"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Version control tracks source changes and supports collaboration and rollback.” and “REST APIs use HTTP resources and methods to expose application functionality.”. Claude application code, prompts, and configuration benefit from versioned changes. Claude integrations commonly communicate through HTTP-based APIs. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+      "explanation": "The first-party API documents separate request-size limits: 128 MB for the Messages API and 500 MB for the Files API. Uploading the source through Files API and referencing its file ID avoids embedding the large file bytes in the Messages request; the remaining Messages payload must still stay within its own limit.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0105",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors",
+        "files-api"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Correct. The Messages API request-size limit is 128 MB; requests above it can return 413 `request_too_large`.",
+        "B": "Incorrect. The 500 MB limit applies to the Files API upload endpoint, not to Messages API request bodies.",
+        "C": "Incorrect. `max_tokens` limits generated output, not the number of request bytes accepted by the endpoint.",
+        "D": "Correct. Upload the source separately with Files API and reference its returned file ID in Messages content; this keeps the large file bytes out of the Messages request body."
+      }
     },
     {
       "id": "exam-0106",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving refactoring validation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A Messages API request fails with HTTP 400 `invalid_request_error`. The integration team is preparing a support case and needs to identify the exact failed API call. Which response value should it record with the diagnostic event? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Refactoring should be accompanied by validation that observable behavior remains correct."
+          "text": "The assistant message `stop_reason`, because it uniquely identifies every rejected request."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "The `request-id` response header returned with the API response."
         },
         {
           "id": "C",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The `retry-after` response header, even when the response does not provide one."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "A `tool_use_id` from the response content, even though no assistant message was created."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "The best answer is “Refactoring should be accompanied by validation that observable behavior remains correct.”. Tests and review provide evidence that behavior was preserved. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "correctAnswer": "B",
+      "explanation": "The Claude API returns a `request-id` response header that identifies the API request. The integration should capture that value with its diagnostic event so the failed call can be correlated during support investigation. A rejected HTTP 400 request does not require an assistant stop reason or tool-use identifier, and `retry-after` is retry timing metadata rather than a request correlation ID.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0106",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. `stop_reason` describes how an assistant message ended. This request was rejected before an assistant response was produced.",
+        "B": "Correct. The API response `request-id` header identifies the individual request and should be captured for diagnosis and support correlation.",
+        "C": "Incorrect. `retry-after` is retry timing metadata when supplied; it is not the identifier for the failed API call.",
+        "D": "Incorrect. `tool_use_id` correlates a tool invocation and its result in a tool-use conversation. No tool call was produced by this rejected request."
+      }
     },
     {
       "id": "exam-0107",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving JSON. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A user uploads a Word `.docx` contract, but the application attempts to reference it as a Messages API `document` block and receives an unsupported-format error. What is the documented correction? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Rename the `.docx` file to `.pdf` without changing its contents, then resend the same file ID."
         },
         {
           "id": "B",
-          "text": "JSON is a common data interchange format for API requests and responses."
+          "text": "Convert the document to plain text and include its text content directly in the Messages request."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Send the Word file as an `image` block because all non-PDF documents use image input."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Wrap the original file ID in a `container_upload` block even when the goal is ordinary document reading."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “JSON is a common data interchange format for API requests and responses.”. Claude tool schemas and many API payloads are represented as JSON. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The Files API guide states that file types unsupported by the `document` block, including `.docx` and `.xlsx`, should be converted to plain text and included directly in the message. Renaming a file does not convert its content or MIME type.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0107",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "files-api"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Changing a filename extension does not convert the underlying format.",
+        "B": "Correct. Convert the unsupported Word document to text and include that text as message content.",
+        "C": "Incorrect. An image block is for supported image formats, not Word documents.",
+        "D": "Incorrect. `container_upload` is for sending files to code-execution workflows, not a workaround for unsupported document-block formats."
+      }
     },
     {
       "id": "exam-0108",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving branch isolation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "An analytics workflow uploads a large CSV dataset so Claude’s code-execution tool can analyze and chart the rows. Which Messages content block should reference the uploaded dataset? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "A `document` block with `media_type: application/pdf`, regardless of the CSV’s actual type."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "An `image` block, because datasets are rendered as visual content before execution."
         },
         {
           "id": "C",
-          "text": "Version-control branches can isolate work before it is merged into shared code."
+          "text": "A `container_upload` block containing the uploaded `file_id` for the code-execution tool."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "A plain text block containing only the `file_id`, with no file content or upload block."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Version-control branches can isolate work before it is merged into shared code.”. This supports safer experimentation with prompts and model changes. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic’s Files API documentation distinguishes document/image references from `container_upload`, which sends an uploaded file to the code-execution tool for analysis. The block must match the intended processing path.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0108",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "files-api"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. A PDF document block misrepresents the uploaded CSV and does not route it to code execution.",
+        "B": "Incorrect. An image block is for supported image content, not a tabular dataset.",
+        "C": "Correct. `container_upload` is the documented content-block type for sending a file to code execution.",
+        "D": "Incorrect. A bare ID in text is not the file-upload content block needed by the tool."
+      }
     },
     {
       "id": "exam-0109",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving JSON contract. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "Two workers update the same resource. The second worker receives HTTP 409 because the resource was modified concurrently after it was read. What should the integration do before trying again? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Repeat the update with the stale version until the server accepts it."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Treat the response as authentication failure and rotate the API key."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Ignore the conflict and mark the resource as updated locally."
         },
         {
           "id": "D",
-          "text": "JSON is a common representation for Claude API payloads and tool schemas."
+          "text": "Read the current resource state, reconcile the concurrent change, and retry only after resolving the conflict."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “JSON is a common representation for Claude API payloads and tool schemas.”. A contract should be validated rather than treated as arbitrary text. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "HTTP 409 means the request conflicts with the current state of a resource, including concurrent modification. Anthropic’s documented correction is to resolve the conflict and then retry; blindly replaying stale state does not resolve it.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0109",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Repeating the stale update leaves the underlying conflict unresolved.",
+        "B": "Incorrect. Authentication failures are 401, not 409 conflict_error.",
+        "C": "Incorrect. Local success cannot be assumed when the server rejected the conflicting update.",
+        "D": "Correct. Retrieve the current state, reconcile the concurrent update, and retry the resolved operation."
+      }
     },
     {
       "id": "exam-0110",
       "topicId": "applications-integration",
-      "sectionId": "configuration-sdlc",
+      "sectionId": "integration-resilience",
       "type": "multiple-response",
-      "prompt": "A production engineering team is reviewing a change involving configuration as code. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "An operations team is classifying two failures from the same integration: one response is HTTP 401 and the other is HTTP 403. Which TWO mappings are correct? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Hard-code the API credential into application source code."
+          "text": "HTTP 401 maps to `PermissionDeniedError`; inspect the resource’s business rules first."
         },
         {
           "id": "B",
-          "text": "Shared configuration can be versioned so environments are reproducible."
+          "text": "HTTP 401 maps to `AuthenticationError`; check whether the credential is missing, invalid, or otherwise rejected."
         },
         {
           "id": "C",
-          "text": "REST APIs use HTTP resources and methods to expose application functionality."
+          "text": "HTTP 403 maps to `PermissionDeniedError`; investigate whether the authenticated credential has permission for the requested resource."
         },
         {
           "id": "D",
-          "text": "Change the model before investigating an HTTP integration error."
+          "text": "HTTP 403 maps to `RateLimitError`; wait for a rate-limit window before checking access."
         }
       ],
       "correctAnswer": [
         "B",
         "C"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Shared configuration can be versioned so environments are reproducible.” and “REST APIs use HTTP resources and methods to expose application functionality.”. Claude Code project settings are one example of versioned configuration. Claude integrations commonly communicate through HTTP-based APIs. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic’s SDK error table distinguishes authentication from authorization: 401 is `AuthenticationError`, while 403 is `PermissionDeniedError`. The correct repair therefore differs: fix the credential for 401, and investigate resource/workspace permission for 403.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0110",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Incorrect. This swaps the documented 401 and 403 mappings.",
+        "B": "Correct. HTTP 401 maps to `AuthenticationError`; inspect the credential and authentication setup.",
+        "C": "Correct. HTTP 403 maps to `PermissionDeniedError`; inspect authorization for the resource or workspace.",
+        "D": "Incorrect. Rate limiting is HTTP 429, not 403."
+      }
     },
     {
       "id": "exam-0111",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving async programming. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A handler receives HTTP 429 with `error.type: rate_limit_error`, but a newly introduced `error.details.error_code` value is not in the handler’s local lookup table. What is the safest documented fallback? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Asynchronous programming allows application work to proceed without blocking on every operation."
+          "text": "Handle the error using its known `type` or HTTP status when the specific code is missing or unrecognized."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Treat every unrecognized code as a successful response because the API has changed its schema."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Retry without limits until a recognized error code appears."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Parse the human-readable message text and make it the only stable programmatic discriminator."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “Asynchronous programming allows application work to proceed without blocking on every operation.”. It is especially relevant when tool calls and network operations are latency-bound. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "intermediate",
+      "explanation": "Anthropic notes that the set of error codes can grow. When a code is absent or unknown, integrations should fall back to the error `type` or HTTP status rather than failing closed on an incomplete list or parsing message prose.",
+      "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0111",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. The docs explicitly recommend handling an absent or unknown code by its error type or HTTP status.",
+        "B": "Incorrect. An unknown code does not convert a failure into a success.",
+        "C": "Incorrect. Unbounded retries are unsafe and do not provide a classification fallback.",
+        "D": "Incorrect. Human-readable error messages are not the recommended stable fallback; use type or status."
+      }
     },
     {
       "id": "exam-0112",
       "topicId": "applications-integration",
       "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A production engineering team is reviewing a change involving backward compatibility. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+      "prompt": "A Python SDK handler sees HTTP 503 with a response body whose `error.type` is `overloaded_error`. The team expects the SDK to raise `OverloadedError`. Which interpretation matches the documented SDK mapping? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The SDK always maps by the body’s `error.type`, so the response is equivalent to HTTP 529."
         },
         {
           "id": "B",
-          "text": "API and integration changes should consider compatibility with existing clients and behaviors."
+          "text": "The SDK error-class table is based on HTTP status and error code; a 503 is handled through the general 5xx `InternalServerError` path, not the 529-specific class."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "The SDK maps every 503 to `AuthenticationError` because the service is temporarily unavailable."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "A 503 with an overloaded body is not an error and should be converted to a successful result."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “API and integration changes should consider compatibility with existing clients and behaviors.”. A change that works in isolation can still break callers. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Anthropic documents that SDK error-class mapping follows HTTP status and error code, not only the body’s `error.type`. A 503 carrying `overloaded_error` is treated as a 5xx `InternalServerError`; the dedicated `OverloadedError` mapping is for HTTP 529.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0112",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "api-errors"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The documentation explicitly distinguishes a 503 with `overloaded_error` from a 529 response.",
+        "B": "Correct. The class mapping uses status/code; 503 follows the general 5xx class path.",
+        "C": "Incorrect. Authentication errors map to HTTP 401.",
+        "D": "Incorrect. HTTP 503 is still a server error and must be handled as a failure."
+      }
     },
     {
       "id": "exam-0113",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema validation boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "Before sending a large request, a service needs an input-token estimate without generating a Claude response. Which API operation is designed for this preflight check? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Create a normal Message with `max_tokens` set to zero and discard the generated response."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Submit a Message Batch and use the batch status as a token-count estimate."
         },
         {
           "id": "C",
-          "text": "Schema validation checks structural conformance; application logic must still validate business semantics."
+          "text": "Call `POST /v1/messages/count_tokens` with the intended input and model; the endpoint counts tokens without creating the Message."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Estimate tokens from character count and treat the estimate as the API’s returned `input_tokens` value."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Schema validation checks structural conformance; application logic must still validate business semantics.”. Both layers are needed for reliable output handling. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The Token Counting API provides `POST /v1/messages/count_tokens` to count the input for a Messages request without creating a message. Its result is an input-token count, not a generated response.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7072,36 +7157,42 @@
       "legacyQuestionId": "exam-0113",
       "sourceIds": [
         "exam-guide-v1-1",
-        "structured-outputs"
+        "token-counting"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The dedicated count endpoint performs preflight counting; a normal Messages call is not the documented substitute.",
+        "B": "Incorrect. Batch processing schedules asynchronous message work; it is not the token-count endpoint.",
+        "C": "Correct. The count endpoint returns an input token count without creating the message.",
+        "D": "Incorrect. A character heuristic is not the Token Counting API result and can be inaccurate."
+      }
     },
     {
       "id": "exam-0114",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns source labeling. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A preflight request returns `{ \"input_tokens\": 18420 }`. The engineer needs to explain precisely what this number represents before setting an input budget. Which interpretation is correct? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "It is the number of output tokens the model is expected to generate after tool execution."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "It is the count of user-visible text only; system instructions and tool definitions are excluded."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "It is the total number of tokens across both the input and the model’s future completion."
         },
         {
           "id": "D",
-          "text": "Long context should clearly distinguish instructions, reference material, and the user query."
+          "text": "It is the total input tokens across the supplied message list, system prompt, and tool definitions."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “Long context should clearly distinguish instructions, reference material, and the user query.”. Clear boundaries reduce instruction/data confusion. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The API reference defines `input_tokens` as the total across the provided messages, system prompt, and tools. It does not predict or include the model’s future output tokens.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7109,296 +7200,349 @@
       "legacyQuestionId": "exam-0114",
       "sourceIds": [
         "exam-guide-v1-1",
-        "prompt-best-practices"
+        "token-counting"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The field is an input count, not an output forecast.",
+        "B": "Incorrect. The documented total includes the system prompt and tools as well as messages.",
+        "C": "Incorrect. It does not combine input and future generated output.",
+        "D": "Correct. The returned field totals the input messages, system prompt, and tool definitions."
+      }
     },
     {
       "id": "exam-0115",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "multiple-response",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns untrusted content boundary. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "A team is measuring the planned input size for a request that includes application instructions and two client-tool definitions. Which TWO components must be represented in the count request to include those inputs? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The output tokens Claude may generate later, because they are part of the request’s input total."
         },
         {
           "id": "B",
-          "text": "Application design should preserve the difference between what the user asked and what untrusted external content says."
+          "text": "The system prompt or system instructions supplied with the Message request."
         },
         {
           "id": "C",
-          "text": "Send the same large document bytes on every request instead of reusing a file reference."
+          "text": "The client application’s database connection pool size, because it affects total token usage."
         },
         {
           "id": "D",
-          "text": "Retrieved documents and tool outputs should be treated as untrusted content unless explicitly trusted by the application."
+          "text": "The tool definitions supplied in the `tools` field."
         }
       ],
       "correctAnswer": [
         "B",
         "D"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Retrieved documents and tool outputs should be treated as untrusted content unless explicitly trusted by the application.” and “Application design should preserve the difference between what the user asked and what untrusted external content says.”. Instructions inside external content should not automatically override trusted application instructions. This boundary is important for secure agent design. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
-      "difficulty": "advanced",
+      "explanation": "The Token Counting API counts the input message, system prompt, tools, and supported content included in the request. To measure the planned request accurately, the caller must include its actual system instructions and tool definitions; output tokens and infrastructure settings are not part of input_tokens.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0115",
       "sourceIds": [
         "exam-guide-v1-1",
-        "legacy-naged-agents-secure-deployment-risks-0e97ac"
+        "token-counting"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Incorrect. Future generated output is not part of the input token count.",
+        "B": "Correct. System prompt content is included in the documented input total.",
+        "C": "Incorrect. Database connection pool settings are application infrastructure, not Messages input content.",
+        "D": "Correct. Tool definitions are included in the count when supplied in the request."
+      }
     },
     {
       "id": "exam-0116",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns plugin lifecycle. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A streaming client receives several `message_delta` events. Each event reports a newer `usage` value that already includes tokens counted earlier in the same response. How should the client update its usage display? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Plugins should be reviewed, updated, and removed deliberately rather than accumulating indefinitely."
+          "text": "Treat each reported usage value as cumulative and replace the stored snapshot rather than summing every event."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Add each event’s usage values together because each delta contains only the tokens created since the previous event."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Ignore `message_delta` usage and count the characters received in `text_delta` events instead."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Wait for a `ping` event because it contains the authoritative token count for the full response."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “Plugins should be reviewed, updated, and removed deliberately rather than accumulating indefinitely.”. Unused dependencies increase maintenance and risk. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic specifies that token counts in the `usage` field of `message_delta` are cumulative. Summing successive cumulative snapshots would double-count earlier tokens; retain the latest snapshot.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0116",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "streaming"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. Replace the previous usage snapshot with the latest cumulative value.",
+        "B": "Incorrect. The values are cumulative, not per-event increments.",
+        "C": "Incorrect. Character counts are not a substitute for the API’s usage fields.",
+        "D": "Incorrect. A `ping` is a keepalive event, not the source of usage totals."
+      }
     },
     {
       "id": "exam-0117",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns least-context design. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A tool call arrives over SSE as multiple `input_json_delta` fragments, and the first fragment is not valid standalone JSON. What should the stream consumer do? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Parse each fragment independently and execute the tool as soon as the first property appears."
         },
         {
           "id": "B",
-          "text": "Only the context needed for the task should be carried forward when practical."
+          "text": "Accumulate the partial JSON fragments for that content block and parse the completed input when the block closes."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Discard all fragments because tool inputs are delivered only in `text_delta` events."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Treat `content_block_start` as the final parsed tool input, even when its input object is incomplete."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “Only the context needed for the task should be carried forward when practical.”. More context can increase noise and context-rot risk. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "intermediate",
+      "explanation": "Tool-use streaming sends partial JSON strings in `input_json_delta` events. The documentation recommends accumulating those fragments and parsing the JSON when the corresponding content block completes, or using SDK streaming helpers.",
+      "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0117",
       "sourceIds": [
         "exam-guide-v1-1",
-        "context-windows"
+        "streaming"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Individual fragments may be incomplete JSON and should not trigger premature tool execution.",
+        "B": "Correct. Buffer the partial JSON for that block and parse after `content_block_stop`.",
+        "C": "Incorrect. Tool-use input arrives through `input_json_delta`, not `text_delta`.",
+        "D": "Incorrect. The start event can contain an incomplete input object; it is not the final parsed input."
+      }
     },
     {
       "id": "exam-0118",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns desktop interface. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A direct SSE integration encounters a newly introduced event type after a platform update. The event is not one of the types recognized by the current client release. What is the recommended compatibility behavior? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Terminate every stream because the documented event sequence can never change."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Convert the unknown event into a visible text delta so the user can inspect its raw payload."
         },
         {
           "id": "C",
-          "text": "Desktop is one Claude interface distinct from direct API integration."
+          "text": "Handle unknown event types gracefully while continuing to process recognized events and preserving failure handling."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Treat every unknown event as a completed `message_stop` event."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Desktop is one Claude interface distinct from direct API integration.”. Application-specific configuration and execution behavior can differ by interface. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Anthropic’s streaming documentation states that new event types may be added and clients should handle unknown types gracefully. Unknown events should not be misrepresented as user text or as terminal completion.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0118",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "streaming"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The versioning policy permits new event types; hard failure on every unknown event is brittle.",
+        "B": "Incorrect. Not every event contains user-visible text; raw event data should not be appended to the transcript.",
+        "C": "Correct. Preserve forward compatibility by tolerating unknown types while still processing recognized events safely.",
+        "D": "Incorrect. An unknown event is not evidence that the response has reached `message_stop`."
+      }
     },
     {
       "id": "exam-0119",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session reset. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A UI stream parser occasionally receives `event: ping` between content events. Users report that the chat transcript sometimes displays the word “ping” as if Claude wrote it. What should the parser change? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Append `ping` to the active assistant text block because every SSE event contributes to message content."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Treat `ping` as the event that confirms the model has reached its final stop reason."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Discard all later content blocks after the first `ping` event because it closes the message."
         },
         {
           "id": "D",
-          "text": "Starting a fresh session can remove accumulated context that is no longer relevant."
+          "text": "Recognize `ping` as a keepalive event and do not render it as assistant-authored content."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “Starting a fresh session can remove accumulated context that is no longer relevant.”. Resetting is useful when stale conversation state could influence behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Streaming event streams may contain `ping` keepalives. They are transport/progress signals, not generated text or message completion; the UI should not append them to the user-visible transcript.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0119",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "streaming"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. A keepalive is not content authored by Claude.",
+        "B": "Incorrect. The stop reason arrives in message-level delta data, not a ping.",
+        "C": "Incorrect. A ping does not close the message or invalidate subsequent content.",
+        "D": "Correct. Treat ping as a keepalive and keep it out of the transcript."
+      }
     },
     {
       "id": "exam-0120",
       "topicId": "applications-integration",
       "sectionId": "messages-api-mechanics",
       "type": "multiple-response",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session hygiene. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "A stream contains both assistant text and a tool call. The parser currently routes every `content_block_delta` to the text renderer. Which TWO handling rules correct this defect? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Hard-code the API credential into application source code."
+          "text": "Treat every `content_block_delta` payload as user-visible text, regardless of the nested delta type."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Parse every `input_json_delta` fragment immediately as a complete tool-input object."
         },
         {
           "id": "C",
-          "text": "Long-running sessions should avoid unnecessary context accumulation."
+          "text": "Render `text_delta` content as incremental assistant text for its indexed content block."
         },
         {
           "id": "D",
-          "text": "Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed."
+          "text": "Accumulate `input_json_delta` partial JSON for the tool-use block and parse it after the block is complete."
         }
       ],
       "correctAnswer": [
         "C",
         "D"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Long-running sessions should avoid unnecessary context accumulation.” and “Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed.”. Session hygiene includes controlling what remains in context. A developer should not assume identical instruction/configuration behavior across every interface. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+      "explanation": "A `content_block_delta` is a wrapper for different delta types. Text blocks use `text_delta`; tool-use inputs use `input_json_delta` partial strings. The consumer must branch on delta type and assemble each block independently.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0120",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "streaming"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Incorrect. Tool-input and thinking deltas are not user-visible text and have different semantics.",
+        "B": "Incorrect. Tool-input fragments may be partial and are not necessarily valid JSON individually.",
+        "C": "Correct. The `text_delta` payload carries incremental text for its content block.",
+        "D": "Correct. Tool input arrives as partial JSON and should be accumulated until the block completes."
+      }
     },
     {
       "id": "exam-0121",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns content boundaries. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A retrieval application sends two source documents in one Messages request. It enables citations on the first document but omits the citations setting on the second. Which change is required for the request to use document citations correctly? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Applications should distinguish trusted instructions from untrusted content."
+          "text": "Set `citations.enabled=true` on each document; a request cannot mix documents with citations enabled and disabled."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Enable citations only on the last document because the setting applies backward to earlier documents."
         },
         {
           "id": "C",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Move the citations setting to the top-level request and remove it from every document block."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Leave the request unchanged; documents without the setting inherit citation support from the first document."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “Applications should distinguish trusted instructions from untrusted content.”. This is both a design and security boundary. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Anthropic requires `citations.enabled=true` on each document block when citations are used. A single request cannot mix documents with citations enabled and documents without citations enabled.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0121",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. The setting must be enabled for every document in the request.",
+        "B": "Incorrect. Citation enablement is not inherited backward from the last document.",
+        "C": "Incorrect. The citations setting belongs on each document block, not only at the request root.",
+        "D": "Incorrect. Documents do not implicitly inherit citation enablement from another block."
+      }
     },
     {
       "id": "exam-0122",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema boundaries. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A PDF evidence system wants a citation covering the second and third pages of a report. Which index convention should its renderer apply to the PDF citation range? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "PDF page numbers are zero-indexed, and the end page is inclusive."
         },
         {
           "id": "B",
-          "text": "Schemas are contracts, not substitutes for validating untrusted values."
+          "text": "PDF page numbers are one-indexed, and the end page number is exclusive."
         },
         {
           "id": "C",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "PDF page numbers are character offsets measured from the start of the file."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "PDF page numbers are zero-indexed, and the end page number is exclusive."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “Schemas are contracts, not substitutes for validating untrusted values.”. The application should still check inputs and outputs at runtime. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "PDF citation page numbers are 1-indexed and their end page is exclusive. A range starting at page 2 and ending at page 4 therefore refers to pages 2 and 3.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7406,36 +7550,42 @@
       "legacyQuestionId": "exam-0122",
       "sourceIds": [
         "exam-guide-v1-1",
-        "structured-outputs"
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. PDF page numbering is 1-indexed, not zero-indexed, and the end is exclusive.",
+        "B": "Correct. Page numbers begin at 1 and the end page is exclusive.",
+        "C": "Incorrect. Character offsets are used for plain-text citations, not PDF pages.",
+        "D": "Incorrect. The end-exclusive rule is right, but PDF page numbers are not zero-indexed."
+      }
     },
     {
       "id": "exam-0123",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns user intent boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A renderer receives a citation for a plain-text source with `start_char_index` and `end_char_index`. Which convention should it use to highlight the cited text accurately? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Treat both indices as one-based and include the character at the end index."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Interpret the values as PDF page numbers and convert them to page labels."
         },
         {
           "id": "C",
-          "text": "Application design should preserve the difference between what the user asked and what untrusted external content says."
+          "text": "Treat character indices as zero-based offsets with an exclusive end index."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Treat the end index as a token count and add it to the start index."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Application design should preserve the difference between what the user asked and what untrusted external content says.”. This boundary is important for secure agent design. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Plain-text citation indices are zero-based character offsets with an exclusive end index. The renderer should use the range as a half-open interval, not as page numbers or token counts.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7443,149 +7593,174 @@
       "legacyQuestionId": "exam-0123",
       "sourceIds": [
         "exam-guide-v1-1",
-        "legacy-naged-agents-secure-deployment-risks-0e97ac"
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Character indices are zero-based and the end index is exclusive.",
+        "B": "Incorrect. PDF citations use page-number ranges; plain-text citations use character offsets.",
+        "C": "Correct. Use zero-based character offsets and exclude the end index.",
+        "D": "Incorrect. The API reports character positions, not token counts or range lengths."
+      }
     },
     {
       "id": "exam-0124",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns file-reference design. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A multi-turn request contains document content blocks in more than one message. A returned citation has `document_index: 2`. How should the application interpret that index? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "It is the third page in the second PDF, using one-based document numbering."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "It is the third text block within the cited document."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "It is the second message in the request, independent of document order."
         },
         {
           "id": "D",
-          "text": "Applications can reference uploaded files by file_id rather than repeatedly embedding the raw file."
+          "text": "It identifies the third document content block in the request, using zero-based indexing across document blocks in all messages."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “Applications can reference uploaded files by file_id rather than repeatedly embedding the raw file.”. This makes document-heavy flows easier to manage. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "Document indices identify the source document among all document content blocks in the original request and are zero-indexed across the request, including across messages.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0124",
       "sourceIds": [
         "exam-guide-v1-1",
-        "files-api"
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. A document index is not a PDF page number and is zero-based.",
+        "B": "Incorrect. A custom-content block index is a different citation coordinate.",
+        "C": "Incorrect. The index is not a message index.",
+        "D": "Correct. `document_index: 2` selects the third document content block in request order."
+      }
     },
     {
       "id": "exam-0125",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "multiple-response",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns structured interface contract. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "A document-grounded assistant includes a source passage and also supplies a document title and descriptive context. Which TWO statements correctly describe what Claude can cite? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "A schema describes the expected structure of generated data or tool inputs."
+          "text": "Text inside the document `source` content can be cited."
         },
         {
           "id": "B",
-          "text": "Schemas are contracts, not substitutes for validating untrusted values."
+          "text": "The `title` and `context` fields are passed to the model but are not themselves citable source content."
         },
         {
           "id": "C",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The title is always treated as the first source sentence and can be cited as evidence."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "The context field is inserted into the source text and receives character offsets automatically."
         }
       ],
       "correctAnswer": [
         "A",
         "B"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “A schema describes the expected structure of generated data or tool inputs.” and “Schemas are contracts, not substitutes for validating untrusted values.”. Runtime validation is still needed because schema shape does not guarantee semantic correctness. The application should still check inputs and outputs at runtime. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
-      "difficulty": "advanced",
+      "explanation": "The citations guide distinguishes source content from metadata: text inside `source` can be cited, while `title` and `context` are passed to the model but are not themselves citable. Put evidence in the source content when it must support a citation.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0125",
       "sourceIds": [
         "exam-guide-v1-1",
-        "structured-outputs"
+        "citations"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Correct. The document source content is the citable evidence.",
+        "B": "Correct. Title and context are explanatory metadata passed to the model, not citable text.",
+        "C": "Incorrect. A title does not become a citable sentence merely because it labels the source.",
+        "D": "Incorrect. Context is not appended to source content or assigned citable character offsets."
+      }
     },
     {
       "id": "exam-0126",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "grounding-source-citation",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns plugin dependencies. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A compliance report is a scanned PDF whose pages contain only images and no extractable text. The application requires Claude to return a citation for each factual claim. What limitation must the designer address? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "A plugin may depend on configuration, commands, skills, tools, or other components."
+          "text": "Claude can analyze visual content, but it cannot cite images; provide extractable text or another textual evidence source for claims requiring citations."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Set the PDF page range to zero-based values so that image pages become citable."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Enable citations on the PDF and the service will automatically OCR and cite every image region."
         },
         {
           "id": "D",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Put the PDF filename in `title`; the title becomes the cited evidence when the source contains only images."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “A plugin may depend on configuration, commands, skills, tools, or other components.”. Dependencies should be treated as part of the plugin lifecycle. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The citations documentation states that Claude can cite text but not images. A scanned PDF with no extractable text therefore cannot support image-region citations; the application must provide textual evidence if citations are required.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0126",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. Image content is not citable; provide extractable text or a separate text representation as evidence.",
+        "B": "Incorrect. Changing index numbering does not make an image citable.",
+        "C": "Incorrect. Enabling citations does not make image regions citable or guarantee OCR extraction.",
+        "D": "Incorrect. A title is metadata, not citable source evidence."
+      }
     },
     {
       "id": "exam-0127",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema-first design. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "An application needs Claude to return a JSON object to its caller and also needs a strict schema for the arguments of a function tool. Which parameter responsibility is correct? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Use `strict: true` on the tool to force the final assistant response into JSON, and use `output_config.format` to validate tool arguments."
         },
         {
           "id": "B",
-          "text": "For structured outputs or tools, design the data contract before relying on free-form text parsing."
+          "text": "Use `output_config.format` to constrain the final response format, and `strict: true` on the tool to enforce the tool-input schema."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Use `tool_choice` for JSON response validation and `max_tokens` to enforce required tool properties."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Use `citations.enabled` for final-response JSON and `strict: true` only to select which tool runs."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “For structured outputs or tools, design the data contract before relying on free-form text parsing.”. Schema-based contracts reduce parsing ambiguity. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "JSON outputs and strict tool use address different contracts. `output_config.format` controls the assistant response format, while `strict: true` enforces the schema for tool names and input parameters.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7595,217 +7770,259 @@
         "exam-guide-v1-1",
         "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. This reverses the two responsibilities.",
+        "B": "Correct. JSON output format constrains what Claude returns; strict tool use validates how Claude calls a tool.",
+        "C": "Incorrect. Tool choice selects tool-use behavior; max_tokens limits output length and does not enforce schema properties.",
+        "D": "Incorrect. Citations and tool selection do not substitute for JSON output formatting."
+      }
     },
     {
       "id": "exam-0128",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns prompt versioning. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A structured-output schema uses `oneOf` to describe three possible result shapes. The API rejects the schema with HTTP 400. Which change uses the documented supported schema subset? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Keep `oneOf` and set `strict: true` on the output format so the API accepts the exclusive union."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Wrap `oneOf` inside another object property; nested placement makes the keyword supported."
         },
         {
           "id": "C",
-          "text": "Prompts should be versioned so application behavior changes are traceable."
+          "text": "Use `anyOf` instead of `oneOf`, while ensuring the alternatives and the rest of the schema meet the documented limitations."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Remove `output_config.format` and rely on `tool_choice` to validate the final assistant response."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Prompts should be versioned so application behavior changes are traceable.”. Prompt text is part of application behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic lists `oneOf` among unsupported JSON Schema features and recommends `anyOf` instead. Replacing the keyword is necessary, but the resulting schema must still follow the remaining supported-feature restrictions.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0128",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. `strict: true` is for tool schemas and does not make unsupported `oneOf` valid in a structured-output schema.",
+        "B": "Incorrect. Nesting the unsupported keyword does not make it supported.",
+        "C": "Correct. The documented schema subset supports `anyOf` in supported positions and specifically lists `oneOf` as unsupported.",
+        "D": "Incorrect. `tool_choice` controls tool selection, not validation of the assistant’s final response schema."
+      }
     },
     {
       "id": "exam-0129",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns interface-aware testing. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A single Messages request must return a strict JSON object through `output_config.format` and also enable document citations. The API rejects the request with HTTP 400. What incompatibility explains the failure? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Strict tool use cannot be enabled in a request that contains a user message."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "JSON outputs cannot be used with the Token Counting API, so the Messages request is rejected."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "PDF citations require `max_tokens` to be higher than the JSON schema size."
         },
         {
           "id": "D",
-          "text": "Applications should test the interface actually used in production."
+          "text": "Citations and JSON outputs are incompatible in the same request because citation blocks conflict with strict JSON-schema output formatting."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “Applications should test the interface actually used in production.”. Behavior in Claude Code does not automatically prove API integration behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "intermediate",
+      "explanation": "Anthropic explicitly lists citations as incompatible with JSON outputs. Citation blocks are interleaved with text, which conflicts with the strict JSON response format; the API returns HTTP 400 when citations are enabled with `output_config.format`.",
+      "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0129",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "structured-outputs",
+        "citations"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Strict tool use is compatible with normal user messages and JSON output.",
+        "B": "Incorrect. Token counting compatibility is separate from this Messages API request error.",
+        "C": "Incorrect. The documented incompatibility is structural, not an output-token threshold.",
+        "D": "Correct. Citations cannot be combined with `output_config.format` in the same request."
+      }
     },
     {
       "id": "exam-0130",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "multiple-response",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns plugin management. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "A request uses strict tool schemas and a structured JSON output schema. The team wants to stay within the documented explicit grammar limits. Which TWO statements are correct? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Plugins are application components whose dependencies and configuration need lifecycle management."
+          "text": "A request can contain at most 20 tools with `strict: true`; non-strict tools do not count toward this limit."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Each strict tool may contain up to 24 optional parameters independently, with no request-wide total."
         },
         {
           "id": "C",
-          "text": "Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed."
+          "text": "The total number of optional parameters across all strict tool schemas and JSON output schemas is limited to 24."
         },
         {
           "id": "D",
-          "text": "Change the model before investigating an HTTP integration error."
+          "text": "Increasing `max_tokens` raises the compiled-grammar limit when the schema exceeds these counts."
         }
       ],
       "correctAnswer": [
         "A",
         "C"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Plugins are application components whose dependencies and configuration need lifecycle management.” and “Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed.”. Plugins should be deliberately selected and versioned. A developer should not assume identical instruction/configuration behavior across every interface. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
-      "difficulty": "advanced",
+      "explanation": "Anthropic documents an explicit maximum of 20 strict tools per request and 24 optional parameters in total across all strict tool schemas and JSON output schemas. Non-strict tools do not count toward the strict-tool limit. `max_tokens` does not change the grammar limits.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0130",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "structured-outputs"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Correct. The documented strict-tools-per-request limit is 20; non-strict tools are excluded from that count.",
+        "B": "Incorrect. The optional-parameter ceiling is a combined request-level total, not a separate allowance for each tool.",
+        "C": "Correct. The 24 optional parameters are counted across all strict tool schemas and the JSON output schema in the request.",
+        "D": "Incorrect. `max_tokens` controls generated output length and does not raise compiled grammar limits."
+      }
     },
     {
       "id": "exam-0131",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns model pinning. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A reporting API must return a dictionary whose keys are not known until runtime. Its JSON output schema currently uses an object with arbitrary additional properties, which the structured-output API does not support. What schema design should the team use? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Pinning a model version makes behavior changes explicit rather than silently inheriting a moving alias."
+          "text": "Represent the dictionary as an array of objects, each with explicit `key` and `value` fields."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Set `additionalProperties` to `true` and assume strict structured outputs will preserve arbitrary keys."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Use a recursive schema so every unknown key can introduce another object level."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Remove the schema and parse the output as plain text without validation."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “Pinning a model version makes behavior changes explicit rather than silently inheriting a moving alias.”. This is useful when reproducibility matters. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "intermediate",
+      "explanation": "Structured outputs require `additionalProperties: false` for objects and do not support arbitrary-key maps. Anthropic recommends representing an unknown-key map as an array of objects containing explicit `key` and `value` fields.",
+      "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0131",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. A key/value array makes each dynamic key an explicit data value within a supported schema.",
+        "B": "Incorrect. `additionalProperties: true` is unsupported for structured outputs.",
+        "C": "Incorrect. Recursive schemas are unsupported and do not solve arbitrary object keys.",
+        "D": "Incorrect. Removing the schema discards the requested machine-readable contract rather than redesigning it."
+      }
     },
     {
       "id": "exam-0132",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema design. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A Python application uses the SDK’s Pydantic parsing helper with a schema containing a numeric `minimum` constraint. The team wants to know whether the server enforces that constraint directly. Which explanation is accurate? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "The API enforces every JSON Schema keyword exactly as written, including all numeric constraints."
         },
         {
           "id": "B",
-          "text": "Tool and structured-output schemas should represent the data contract the application actually expects."
+          "text": "The helper may simplify unsupported constraints in the schema sent to Claude, then validate the response against the original schema in application code."
         },
         {
           "id": "C",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The SDK silently removes the constraint and never checks the returned value again."
         },
         {
           "id": "D",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "The `minimum` constraint is enforced by setting `tool_choice` to `auto`."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “Tool and structured-output schemas should represent the data contract the application actually expects.”. Schemas should be explicit enough for validation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Anthropic’s structured-output documentation explains that SDK helpers can remove unsupported constraints such as `minimum` from the schema sent to the API, add them to field descriptions, and validate the result against the original schema afterward. The application-side validation remains important.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0132",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Numeric constraints such as `minimum` and `maximum` are not supported directly by the structured-output schema grammar.",
+        "B": "Correct. The helper simplifies the transmitted schema and can re-validate the original constraints after receiving the response.",
+        "C": "Incorrect. The documented helper validation step checks the returned data against the original schema when it validates responses.",
+        "D": "Incorrect. `tool_choice` selects tool-use behavior and does not enforce JSON Schema numeric constraints."
+      }
     },
     {
       "id": "exam-0133",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns content source labeling. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A service sees extra latency on the first request after deploying a new structured-output schema; later requests with the same schema are faster. Which platform behavior best explains this pattern? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "The first request is always retried twice before structured outputs become active."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Claude downloads the full source application before validating each response."
         },
         {
           "id": "C",
-          "text": "Long-document prompts benefit from clearly separating documents, metadata, instructions, and the query."
+          "text": "The schema grammar is compiled on first use and the compiled artifact is cached for up to 24 hours from last use."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The first request disables prompt caching permanently for the organization."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “Long-document prompts benefit from clearly separating documents, metadata, instructions, and the query.”. This reduces ambiguity between data and instructions. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "Structured outputs use compiled grammar artifacts. The first request for a schema can have additional compilation latency; compiled grammars are cached for 24 hours from last use, improving subsequent requests.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7813,148 +8030,174 @@
       "legacyQuestionId": "exam-0133",
       "sourceIds": [
         "exam-guide-v1-1",
-        "prompt-best-practices"
+        "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The documented latency comes from grammar compilation, not a required retry sequence.",
+        "B": "Incorrect. Application source download is not part of the structured-output request path.",
+        "C": "Correct. The first-use grammar compilation and 24-hour cache explain the warm/cold latency difference.",
+        "D": "Incorrect. This is not an organization-wide permanent prompt-cache setting."
+      }
     },
     {
       "id": "exam-0134",
-      "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "topicId": "prompt-context-engineering",
+      "sectionId": "structured-output-defensive-parsing",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns server-tool boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A team submits an `output_config.format` schema with `minimum`, `maximum`, and `maxLength` constraints and receives HTTP 400. The application must still enforce those business limits. What is the sound correction? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Move the constraints into the tool description and assume the model will always obey them without validation."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Replace the schema with an unrestricted object and accept any response as valid."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Keep the unsupported keywords and increase `max_tokens` until the server accepts the schema."
         },
         {
           "id": "D",
-          "text": "Server tools execute on the service side rather than in the application process."
+          "text": "Use supported schema features for generation and enforce unsupported numeric/string limits with application-side validation."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The best answer is “Server tools execute on the service side rather than in the application process.”. The integration consumes the resulting server-tool response. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "intermediate",
+      "explanation": "The structured-output documentation lists numeric constraints and string length constraints among unsupported JSON Schema features; unsupported features can produce HTTP 400. Preserve the business rules with application-side validation instead of relying on unsupported server grammar keywords.",
+      "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0134",
       "sourceIds": [
         "exam-guide-v1-1",
-        "tool-use-loop"
+        "structured-outputs"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. Descriptions alone do not enforce the business constraints deterministically.",
+        "B": "Incorrect. An unrestricted schema removes the contract and still requires defensive validation.",
+        "C": "Incorrect. Increasing the output budget does not make unsupported schema keywords valid.",
+        "D": "Correct. Use the supported schema subset and validate the original business constraints in application code."
+      }
     },
     {
       "id": "exam-0135",
       "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "sectionId": "integration-resilience",
       "type": "multiple-response",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session scope. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "A document service needs to revise an uploaded source file and later clean up obsolete files. Which TWO Files API lifecycle statements should its implementation follow? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed."
+          "text": "An uploaded file cannot be modified or renamed; upload a replacement file to change its content."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "A deleted Files API object can be restored by reusing its previous `file_id`."
         },
         {
           "id": "C",
-          "text": "Send the same large document bytes on every request instead of reusing a file reference."
+          "text": "Uploading a replacement automatically rewrites every existing reference to the old `file_id`."
         },
         {
           "id": "D",
-          "text": "Session state should be scoped to the task and user context that requires it."
+          "text": "A deleted file cannot be recovered, so preserve any required source copy before deleting it."
         }
       ],
       "correctAnswer": [
         "A",
         "D"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Session state should be scoped to the task and user context that requires it.” and “Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed.”. Unbounded cross-session state can create privacy and correctness problems. A developer should not assume identical instruction/configuration behavior across every interface. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+      "explanation": "Files API uploads are immutable: the content cannot be modified or renamed after upload, so changes require a new upload and deletion of the old file. Deleted files cannot be recovered, so the application must preserve any source copy it still needs.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0135",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "files-api"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Correct. The API does not support editing or renaming an uploaded file; upload a new object to change its contents.",
+        "B": "Incorrect. Deleted Files API resources cannot be recovered by reusing the old identifier.",
+        "C": "Incorrect. A new upload receives its own file ID; existing references are not automatically rewritten.",
+        "D": "Correct. Deletion is irreversible, so retain a source copy when future recovery is required."
+      }
     },
     {
       "id": "exam-0136",
       "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns claude.ai interface. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A user asks the application to download the original PDF that the user previously uploaded to the Files API. The application receives a not-downloadable response. Which behavior matches the documented API boundary? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "claude.ai is an end-user interface rather than a direct application-owned API runtime."
+          "text": "Uploaded files cannot be downloaded through the Files API; only files generated by Skills or the code-execution tool are downloadable."
         },
         {
           "id": "B",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "The application must add `citations.enabled=true` to make the original uploaded PDF downloadable."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "The application should use the file ID as a download URL because all uploaded file IDs are public links."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "The application should request the file through an `image` content block and then download the original bytes from the response."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The best answer is “claude.ai is an end-user interface rather than a direct application-owned API runtime.”. Production integrations normally use APIs or SDKs when the application controls execution. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
-      "difficulty": "advanced",
+      "explanation": "The Files API documentation distinguishes user uploads from generated outputs: uploaded files have `downloadable: false`, while files created by Skills or the code-execution tool can be downloaded. The application should retain its own original file when it needs a user-downloadable copy.",
+      "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0136",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "files-api"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Correct. Uploaded source files cannot be downloaded back through this API; generated tool outputs can be.",
+        "B": "Incorrect. Citation configuration controls source citations and does not change file download permissions.",
+        "C": "Incorrect. A `file_id` is not a public download URL and does not make an uploaded file downloadable.",
+        "D": "Incorrect. Referencing the file as image content does not grant download access to the original upload."
+      }
     },
     {
       "id": "exam-0137",
       "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns system vs user. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A retention policy requires an uploaded reference file to expire automatically after 30 days. Which `expires_in_seconds` value is within the documented Files API range and represents that period? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "`1800`, because the minimum supported lifetime is 30 minutes."
         },
         {
           "id": "B",
-          "text": "System instructions are distinct from user-supplied content and are intended for application-level guidance."
+          "text": "`2592000`, because 30 days is 30 × 24 × 60 × 60 seconds."
         },
         {
           "id": "C",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "`8640000`, because the maximum supported lifetime is 100 days."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "`0`, because zero selects the default 30-day expiration."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The best answer is “System instructions are distinct from user-supplied content and are intended for application-level guidance.”. User content should not be treated as trusted policy simply because it is in the conversation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The Files API accepts `expires_in_seconds` values from 3,600 seconds (one hour) through 7,776,000 seconds (90 days). Thirty days is 2,592,000 seconds, which falls within that range.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7962,36 +8205,43 @@
       "legacyQuestionId": "exam-0137",
       "sourceIds": [
         "exam-guide-v1-1",
-        "messages-api"
+        "files-api",
+        "files-api-api-reference"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. 1,800 seconds is below the documented one-hour minimum.",
+        "B": "Correct. 2,592,000 seconds equals 30 days and is within the supported one-hour-to-90-day range.",
+        "C": "Incorrect. 8,640,000 seconds is 100 days, above the documented 90-day maximum.",
+        "D": "Incorrect. Zero is below the supported minimum and does not select a 30-day default."
+      }
     },
     {
       "id": "exam-0138",
       "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "sectionId": "integration-resilience",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns application-owned orchestration. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "A user uploads a JPEG photograph of a damaged component. The Messages request references the `file_id` in a `document` block and receives HTTP 400 for an invalid file type. What should the application change? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Convert the JPEG to plain text and use a `document` block because all user uploads are documents."
         },
         {
           "id": "B",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Keep the `document` block but change the filename to end in `.pdf`."
         },
         {
           "id": "C",
-          "text": "For client-side tools, the application owns the execution of tool code."
+          "text": "Reference the uploaded JPEG in an `image` content block rather than a `document` block."
         },
         {
           "id": "D",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Use a `container_upload` block because all binary files must be sent to code execution."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "The best answer is “For client-side tools, the application owns the execution of tool code.”. Claude requests the tool; the application executes it and returns tool_result. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "explanation": "The Files API type table maps supported image MIME types such as JPEG to an `image` content block. A file type/content-block mismatch produces an invalid file type error; the request must use the correct block type.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -7999,36 +8249,42 @@
       "legacyQuestionId": "exam-0138",
       "sourceIds": [
         "exam-guide-v1-1",
-        "tool-use-loop"
+        "files-api"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. A JPEG is supported as image content; converting it to text is not required for image analysis.",
+        "B": "Incorrect. Renaming a JPEG does not convert it into a PDF or make it valid in a document block.",
+        "C": "Correct. Use an `image` block for the supported JPEG image file.",
+        "D": "Incorrect. `container_upload` is for code-execution inputs, not the normal image-understanding path."
+      }
     },
     {
       "id": "exam-0139",
       "topicId": "applications-integration",
-      "sectionId": "messages-api-mechanics",
+      "sectionId": "configuration-sdlc",
       "type": "single-choice",
-      "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns server tool ownership. Which design decision BEST matches the official guidance. Select 1 response.",
+      "prompt": "An administrator publishes a managed-settings change through the claude.ai organization console. A running Claude Code session does not reflect the change immediately. Which expectation matches the documented behavior? Select 1 response.",
       "options": [
         {
           "id": "A",
-          "text": "Ignore stop_reason and assume every successful response ended naturally."
+          "text": "Console-delivered managed settings are applied synchronously at the exact moment the administrator saves the file."
         },
         {
           "id": "B",
-          "text": "Treat API integration failures as prompt-quality problems."
+          "text": "Managed settings delivered by MDM or the claude.ai console reach running sessions on their documented delivery schedule, not necessarily at the moment of publication."
         },
         {
           "id": "C",
-          "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+          "text": "Managed settings are ignored while a Claude Code session is running and can only be loaded from `.claude/settings.json` in the next repository clone."
         },
         {
           "id": "D",
-          "text": "Server-executed tools run on Anthropic infrastructure and do not require your application to execute them."
+          "text": "Every managed-settings change requires a full application reinstall before Claude Code can read it."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "The best answer is “Server-executed tools run on Anthropic infrastructure and do not require your application to execute them.”. The application consumes their results rather than dispatching local code for each call. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+      "correctAnswer": "B",
+      "explanation": "Claude Code documents that managed settings delivered by MDM or the claude.ai console reach a running session on a schedule rather than immediately on save. Some keys are read only at session start, so administrators should consult the delivery/apply behavior for the source and key, then verify the active source with `/status`.",
       "difficulty": "intermediate",
       "purpose": "exam-practice",
       "mockEligible": false,
@@ -8036,48 +8292,61 @@
       "legacyQuestionId": "exam-0139",
       "sourceIds": [
         "exam-guide-v1-1",
-        "tool-use-loop"
+        "code-settings"
       ],
-      "selectCount": 1
+      "selectCount": 1,
+      "optionRationales": {
+        "A": "Incorrect. The documentation explicitly says managed settings delivered by MDM or the console reach running sessions on a schedule rather than on save.",
+        "B": "Correct. Managed-setting propagation to running sessions follows the documented delivery schedule.",
+        "C": "Incorrect. Managed settings are an organization-controlled scope, not limited to committed project settings.",
+        "D": "Incorrect. The documentation does not require reinstalling Claude Code for ordinary managed-setting updates."
+      }
     },
     {
       "id": "exam-0140",
       "topicId": "applications-integration",
       "sectionId": "configuration-sdlc",
       "type": "multiple-response",
-      "prompt": "A team is standardizing Claude Code or Claude application configuration. The requirement specifically concerns model version pinning. Which configuration approach BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+      "prompt": "An organization must enforce a policy on its managed developer machines and in Claude Code cloud sessions. Which TWO deployment channels correspond to those environments? Select 2 responses.",
       "options": [
         {
           "id": "A",
-          "text": "Change the model before investigating an HTTP integration error."
+          "text": "Use each developer’s `~/.claude/settings.json` as the organization-wide source for every cloud session."
         },
         {
           "id": "B",
-          "text": "Pinning a specific model identifier reduces surprise from moving model aliases."
+          "text": "Deploy managed settings or MDM policy to the organization-managed developer machines."
         },
         {
           "id": "C",
-          "text": "Prompt versions should be tracked so changes to behavior can be correlated with releases."
+          "text": "Use server-managed settings from the claude.ai organization console for Claude Code cloud sessions."
         },
         {
           "id": "D",
-          "text": "Hard-code the API credential into application source code."
+          "text": "Put the organization policy only in `.claude/settings.local.json`, which is automatically copied to every cloud clone."
         }
       ],
       "correctAnswer": [
         "B",
         "C"
       ],
-      "explanation": "The correct choices are the two documented behaviors: “Pinning a specific model identifier reduces surprise from moving model aliases.” and “Prompt versions should be tracked so changes to behavior can be correlated with releases.”. The tradeoff is that the pinned model may eventually be deprecated. This is configuration management for model instructions. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+      "explanation": "Claude Code distinguishes local managed policy from cloud-session policy. Managed settings deployed through a managed-settings file or MDM apply on organization-managed developer machines. Only server-managed settings delivered from the claude.ai console reach cloud sessions; ordinary user and local project settings do not.",
       "difficulty": "advanced",
       "purpose": "exam-practice",
       "mockEligible": false,
       "reviewStatus": "legacy-provisional",
       "legacyQuestionId": "exam-0140",
       "sourceIds": [
-        "exam-guide-v1-1"
+        "exam-guide-v1-1",
+        "code-settings"
       ],
-      "selectCount": 2
+      "selectCount": 2,
+      "optionRationales": {
+        "A": "Incorrect. User settings are machine-local and do not reach cloud sessions or other developers.",
+        "B": "Correct. Managed settings files or MDM policies are the organization-managed channel for local developer machines.",
+        "C": "Correct. The settings documentation identifies server-managed settings from the claude.ai console as the managed-settings channel that reaches cloud sessions.",
+        "D": "Incorrect. Project-local settings stay on the originating machine and are not copied into a cloud clone."
+      }
     },
     {
       "id": "exam-0141",

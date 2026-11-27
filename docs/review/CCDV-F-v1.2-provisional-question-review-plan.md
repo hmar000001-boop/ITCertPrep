@@ -143,7 +143,7 @@ Completed exam batches E01–E04 retain their original boundaries of 25 items ea
 | E02 | exam-0026–exam-0050 | 25 — complete |
 | E03 | exam-0051–exam-0075 | 25 — complete |
 | E04 | exam-0076–exam-0100 | 25 — complete |
-| E05 | exam-0101–exam-0140 | 40 — next |
+| E05 | exam-0101–exam-0140 | 40 — complete |
 | E06 | exam-0141–exam-0180 | 40 |
 | E07 | exam-0181–exam-0220 | 40 |
 | E08 | exam-0221–exam-0260 | 40 |
@@ -167,7 +167,7 @@ The 1,219 provisional questions are not considered reviewed until all 1,219 have
 
 ## 8. First review batch — P00
 
-The P00 first-pass source and item analysis has been completed for the following current v1.2 records: `exam-0010`, `exam-0260`, `exam-0262`, `exam-0270`, `exam-0275`, `exam-0282`, `exam-0284`, `exam-0285`, `exam-0288`, `exam-0297`, `exam-0298`. Detailed findings are in `CCDV-F-v1.2-provisional-batch-P00-initial-findings.md`; first-pass verdicts are recorded in the tracker. The P00 status is a triage/source review only. All 11 remain `legacy-provisional`, `mockEligible=false`, and must still pass the full normal-batch gates and independent answer-key review. Next, continue full first-pass review at E05 (`exam-0101`–`exam-0140`) under the revised 40-question delivery policy; all 11 P00 items must still pass their normal-batch gates and any required independent verification.
+The P00 first-pass source and item analysis has been completed for the following current v1.2 records: `exam-0010`, `exam-0260`, `exam-0262`, `exam-0270`, `exam-0275`, `exam-0282`, `exam-0284`, `exam-0285`, `exam-0288`, `exam-0297`, `exam-0298`. Detailed findings are in `CCDV-F-v1.2-provisional-batch-P00-initial-findings.md`; first-pass verdicts are recorded in the tracker. The P00 status is a triage/source review only. All 11 remain `legacy-provisional`, `mockEligible=false`, and must still pass the full normal-batch gates and independent answer-key review. E05 (`exam-0101`–`exam-0140`) has now completed its full first-pass review and collection repair. Next, continue at E06 (`exam-0141`–`exam-0180`) under the revised 40-question delivery policy; all 11 P00 items must still pass their normal-batch gates and any required independent verification.
 
 ## 9. Authoritative source policy
 
@@ -193,9 +193,9 @@ Operating rules:
 - If an item cannot be made defensible, mark it `needs-source`, `needs-rewrite` or `retired` in the review ledger and keep it excluded from mock exams; do not manufacture an answer merely to fill a slot.
 - The end-of-project cross-bank checks remain necessary, but they are regression/consistency checks, not a deferred pass to repair all 1,219 questions.
 
-**Transition for already-reviewed E01–E04 — backfill complete:** all 100 records (`exam-0001`–`exam-0100`) have now been repaired in the active working collection from their existing question-level first-pass findings. The original first-pass reports and immutable baseline are preserved. Per-question before/after audit records are stored under `docs/review/repairs/E01/` through `E04/`; the repair ledger and tracker contain the matching revised-record hashes. No full first-pass review was repeated. E01/E02's 50 earlier blind checks were conducted on the pre-revision versions and do not count as verification of the revised items. All 100 revised records therefore require post-revision independent blind verification.
+**Transition for already-reviewed E01–E04 — backfill complete:** all 100 E01–E04 records (`exam-0001`–`exam-0100`) have now been repaired in the active working collection from their existing question-level first-pass findings. The original first-pass reports and immutable baseline are preserved. Per-question before/after audit records are stored under `docs/review/repairs/E01/` through `E04/`; the repair ledger and tracker contain the matching revised-record hashes. No full first-pass review was repeated. E01/E02's 50 earlier blind checks were conducted on the pre-revision versions and do not count as verification of the revised items. All 100 revised records therefore require post-revision independent blind verification.
 
-**Current implementation state — 2026-11-27:** E01–E04 collection repair backfill is complete (100/100). The active application question JSON has changed; the immutable 1,219-record baseline has not. Post-revision independent verification is 0/100, and mock promotions remain 0. The next work is the independent blind verification and adjudication of the 100 revised E01–E04 questions. Once that gate is completed, continue with E05 review-and-repair (`exam-0101`–`exam-0140`) in four internal blocks of 10; do not repeat the completed first-pass analysis for E01–E04.
+**Current implementation state — 2026-11-27:** E01–E05 first-pass review and collection repair are complete (140/140). The active application question JSON has changed; the immutable 1,219-record baseline has not. Post-revision independent verification is 0/140, and mock promotions remain 0. The E01–E05 revised-item blind-verification queue is separate and may proceed in parallel. The next first-pass-and-repair batch is E06 (`exam-0141`–`exam-0180`) in four internal blocks of 10; do not repeat completed first-pass analysis for E01–E05.
 
 ## 11. Current execution status — 2026-11-27
 
@@ -208,20 +208,25 @@ The audit baseline and 1,219-record provisional queue remain frozen. The only ta
 | E02 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
 | E03 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
 | E04 | 25 | 25 / 25 | 25 / 25 | 0 / 25 (pending) | 0 |
-| **Unique full first-pass records** | **100** | **100 / 1,219** | **100 / 100 repaired** | **0 / 100 revised items verified** | **0** |
+| E05 | 40 | 40 / 40 | 40 / 40 | 0 / 40 (pending) | 0 |
+| **Unique full first-pass records** | **140** | **140 / 1,219** | **140 / 140 repaired** | **0 / 140 revised items verified** | **0** |
 
-The P00 triage overlaps the regular queue and is not included in the 100 full first-pass count. All 100 first-pass items are exam-practice questions; no knowledge check has completed its full first pass. The historical 50 E01/E02 blind checks were performed on the original versions; they do not count as verification of the revised versions. All 100 revised items remain provisional and `mockEligible=false`. No promotion has occurred.
+The P00 triage overlaps the regular queue and is not included in the full first-pass count. All 140 completed full first-pass items are exam-practice questions; no knowledge check has completed its full first pass. The historical 50 E01/E02 blind checks were performed on the original versions; they do not count as verification of revised versions. All 140 revised items remain provisional and `mockEligible=false`. No promotion has occurred.
 
-E04 completed 25/25 first-pass reviews and cleared 0/25 for mock exams. Its quality-dimension results were: technical correctness 20 pass/5 partial; objective alignment 12/6/7; exact answer key 18/4/3; distractor quality 0/0/25; explanation quality 1/21/3. The detailed report is `CCDV-F-v1.2-E04-first-pass-review.md`.
+E04's first-pass quality-dimension results were: technical correctness 20 pass/5 partial; objective alignment 12/6/7; exact answer key 18/4/3; distractor quality 0/0/25; explanation quality 1/21/3. See the E04 report. E05's 40 replacement scenarios test API error/retry behavior, streaming semantics, token counting, citations, structured output, Files API and Claude Code setting scopes; all 40 have their own source-evidenced before/after audit.
 
-### Next sequence — verification, then integrated first pass
+### Next sequence — parallel verification and E06 review-and-repair
 
-1. Send the answer-key-free E01–E04 revised-question packet to an independent reviewer. They must solve all 100 revised items against the supplied official sources before receiving any answer key, explanations or first-pass findings.
-2. After the reviewer submits independent answers and evidence, provide the staged explanation/rationale material for assessment of explanation quality. Adjudicate every answer-key or technical disagreement; update the tracker and verification record. Do not count self-review as independent verification.
-3. Keep all 100 revised questions `mockEligible=false` until verification and adjudication pass. Promote only individually cleared items; do not batch-promote.
-4. Continue E05 (`exam-0101`–`exam-0140`) as review-and-repair in four internal blocks of 10. Write each completed item into the working collection and repair ledger during that block; do not create a later collection-wide fix queue for E05.
-5. Apply the same review-and-repair method to E06–E10 and K01–K23. For every revised item, independent blind verification follows the repair before release eligibility.
-6. Run cross-bank consistency, duplicate/conflict analysis, source freshness, objective coverage, blueprint distribution and mock-pool eligibility checks as regression/release gates; any issue found is repaired and re-verified before release, not silently deferred.
+1. Send the answer-key-free E01–E04 packet and the E05 packet to independent reviewers. They must solve the revised items against official sources before receiving answer keys, explanations or first-pass findings.
+2. After independent answers and evidence are locked, release the owner-only explanation/rationale supplement for Stage 2 explanation-quality assessment. Adjudicate every disagreement and update the verification records. Do not count self-review as independent verification.
+3. Keep all 140 revised questions `mockEligible=false` until verification and adjudication pass. Promote only individually cleared items; do not batch-promote.
+4. Continue E06 (`exam-0141`–`exam-0180`) as integrated review-and-repair in four internal blocks of 10. Write each completed item into the working collection and repair ledger during that block.
+5. Apply the same review-and-repair method to E07–E10 and K01–K23. For every revised exam item, independent blind verification follows repair before release eligibility.
+6. Run cross-bank consistency, duplicate/conflict analysis, source freshness, objective coverage, blueprint distribution and mock-pool eligibility checks as regression/release gates. Repair and re-verify any issue found; do not silently defer it.
 
-Every question remains provisional until its technical claim, exact answer key, distractors, explanation and December objective mapping pass. The integrated workflow removes a separate manual repair pass; it does not remove the independent blind verification or the final regression/release gates.
+Every question remains provisional until its technical claim, exact answer key, distractors, explanation and December objective mapping pass. The integrated workflow removes a separate manual repair pass; it does not remove independent blind verification or final regression/release gates.
 
+
+## 12. E05 execution result — 2026-11-27
+
+E05 (`exam-0101`–`exam-0140`) has completed integrated first-pass review and collection repair. All 40 revised items were written to the active application JSON with per-question before/after audit records, option rationales, objective mappings and current official source references. The final full-bank duplicate/source-quality pass refined `exam-0102` (required `anthropic-version` header after removing a repeated HTTP 400 retry item), `exam-0103` (browser-origin CORS), `exam-0105` (Messages request-size versus Files API upload/reference), `exam-0106` (request-id diagnostics after removing a duplicate retry-after item), `exam-0128` (`oneOf` versus supported `anyOf`), `exam-0130` (explicit grammar limits), `exam-0139` (managed-settings propagation timing) and `exam-0140` (local managed policy versus server-managed cloud settings). The question-by-question report reproduces the final live JSON records and their keys. The canonical `validate_repair_audit.py` covers E01–E05 (140 items) and reports zero discrepancies. E05 has zero mock promotions. E06 (`exam-0141`–`exam-0180`) is next. The E01–E05 independent-verification queue remains separate and can run in parallel.

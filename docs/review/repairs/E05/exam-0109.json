@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0109",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "eeb6af2c9bae1410ea3b8eb523fa9a416a6ee3978a264454c1831a35131b771a",
+  "revisedRecordSha256": "36a5095b76b5e8627214af05a7a48c5fd8607c7baba7c67c5acb1a7fc9bd2eff",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0109",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving JSON contract. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "JSON is a common representation for Claude API payloads and tool schemas."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “JSON is a common representation for Claude API payloads and tool schemas.”. A contract should be validated rather than treated as arbitrary text. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0109",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0109",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "Two workers update the same resource. The second worker receives HTTP 409 because the resource was modified concurrently after it was read. What should the integration do before trying again? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the update with the stale version until the server accepts it."
+      },
+      {
+        "id": "B",
+        "text": "Treat the response as authentication failure and rotate the API key."
+      },
+      {
+        "id": "C",
+        "text": "Ignore the conflict and mark the resource as updated locally."
+      },
+      {
+        "id": "D",
+        "text": "Read the current resource state, reconcile the concurrent change, and retry only after resolving the conflict."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "HTTP 409 means the request conflicts with the current state of a resource, including concurrent modification. Anthropic’s documented correction is to resolve the conflict and then retry; blindly replaying stale state does not resolve it.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0109",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. Repeating the stale update leaves the underlying conflict unresolved.",
+      "B": "Incorrect. Authentication failures are 401, not 409 conflict_error.",
+      "C": "Incorrect. Local success cannot be assumed when the server rejected the conflicting update.",
+      "D": "Correct. Retrieve the current state, reconcile the concurrent update, and retry the resolved operation."
+    }
+  },
+  "verifiedClaim": "409 conflict_error can arise from concurrent modification; resolve the conflict before retry."
+}

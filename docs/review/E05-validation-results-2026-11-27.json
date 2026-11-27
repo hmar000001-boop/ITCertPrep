@@ -1,0 +1,17 @@
+{
+  "collection": {
+    "returncode": 0,
+    "stdout": "{\n  \"category\": \"Claude Certified Developer: Foundations\",\n  \"guideVersion\": \"1.1\",\n  \"effectiveFrom\": \"2026-12-07\",\n  \"domains\": 8,\n  \"objectives\": 24,\n  \"questions\": 1383,\n  \"examPractice\": 457,\n  \"knowledgeCheck\": 926,\n  \"questionPoolSupportsTwoMockForms\": true,\n  \"mockEligibleItems\": 140,\n  \"legacyProvisionalItems\": 1219,\n  \"legacyQuestionPoolRetained\": true,\n  \"knowledgeChecks\": 926,\n  \"examTypes\": {\n    \"single-choice\": 366,\n    \"multiple-response\": 91\n  },\n  \"answerPositionDistribution\": {\n    \"examSingleChoice\": {\n      \"A\": 88,\n      \"B\": 93,\n      \"C\": 95,\n      \"D\": 90\n    },\n    \"knowledgeChecks\": {\n      \"A\": 232,\n      \"B\": 232,\n      \"C\": 231,\n      \"D\": 231\n    },\n    \"multipleResponseSelections\": {\n      \"A\": 47,\n      \"B\": 44,\n      \"C\": 48,\n      \"D\": 43\n    }\n  },\n  \"sources\": 68,\n  \"mockExamItems\": 70,\n  \"mockQuotas\": {\n    \"agents-workflows\": 12,\n    \"applications-integration\": 14,\n    \"claude-code\": 6,\n    \"eval-testing-debugging\": 7,\n    \"model-selection-optimization\": 8,\n    \"prompt-context-engineering\": 10,\n    \"security-safety\": 6,\n    \"tools-mcp\": 7\n  }\n}",
+    "stderr": ""
+  },
+  "repair_audit": {
+    "returncode": 0,
+    "stdout": "{\n  \"repairedQuestionsAudited\": 140,\n  \"baselineQuestions\": 1219,\n  \"trackerRows\": 1219,\n  \"ledgerRows\": 1219,\n  \"postRevisionIndependentVerification\": \"0/140 pending\",\n  \"mockPromotions\": 0,\n  \"issues\": 0,\n  \"issueDetails\": []\n}",
+    "stderr": ""
+  },
+  "sqlite": {
+    "returncode": 0,
+    "stdout": "SQLite schema v6 and v3\u2192v4\u2192v5\u2192v6 migration smoke tests passed.",
+    "stderr": ""
+  }
+}

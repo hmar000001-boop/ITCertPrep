@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0102",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "6b2551dd955eb671751a51b8b92ee2ad41e3262edf32412265970fca9f342715",
+  "revisedRecordSha256": "848c7c6d6f3694beb0b030306d1ac506dbc4756f30465ef318970630c97007b0",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-auth"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r3",
+    "finalClarityRefinement": "The earlier HTTP 400 unchanged-request retry concept overlapped two retained legacy mock items. Replaced it with a raw REST request-header requirement: `anthropic-version` is mandatory and `x-api-key` is a supported legacy auth fallback."
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared across the full exam bank, including legacy mock items. The earlier HTTP 400 unchanged-request retry item overlapped existing mock questions and was replaced with a distinct API version-header requirement."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-auth",
+      "url": "https://platform.claude.com/docs/en/api/overview#authentication",
+      "relevantSections": "API overview, Authentication: required `anthropic-version` header; supported `x-api-key` legacy fallback; automatic SDK header management."
+    }
+  ],
+  "before": {
+    "id": "exam-0102",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving small refactor scope. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "A small refactor changes a limited area while aiming to preserve observable behavior."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “A small refactor changes a limited area while aiming to preserve observable behavior.”. Local changes are easier to isolate when validation fails. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0102",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0102",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A raw REST client authenticates with the supported `x-api-key` header and sends a JSON Messages request, but the request omits `anthropic-version`. Which change satisfies the documented request-header requirements? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add `anthropic-workspace-id` and use it as a substitute for the API version header."
+      },
+      {
+        "id": "B",
+        "text": "Add a `retry-after` header to the request so the server can infer the API version."
+      },
+      {
+        "id": "C",
+        "text": "Change `max_tokens` to a value containing the desired API version."
+      },
+      {
+        "id": "D",
+        "text": "Include the required `anthropic-version` header; `x-api-key` remains a supported legacy API-key header."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Direct Claude API requests require the `anthropic-version` header. The API overview documents `x-api-key` as a supported legacy fallback for API-key authentication, but that authentication header does not replace API version selection. Include both the supported API-key header and the required version header in the raw REST request.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0102",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-auth"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. `anthropic-workspace-id` selects a workspace for applicable credentials; it does not specify the API version.",
+      "B": "Incorrect. `retry-after` is response metadata used for retry timing, not a request header that selects the API version.",
+      "C": "Incorrect. `max_tokens` controls output capacity and has no role in API version negotiation.",
+      "D": "Correct. The API overview lists `anthropic-version` as required. `x-api-key` is still supported as a legacy API-key authentication header, but it does not replace the version header."
+    }
+  },
+  "verifiedClaim": "Direct Claude API requests require `anthropic-version`. `x-api-key` remains a supported legacy API-key authentication fallback but does not replace the API-version header."
+}

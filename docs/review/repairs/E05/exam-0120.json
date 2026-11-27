@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0120",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "39de75c54cdb9263309fe95183623ea9b79bcebf3f76205778333f237e234dfa",
+  "revisedRecordSha256": "7feb4fe60862fab44d8247d2b637fd16c9450ee15e778baaee45837e06f5ba72",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "C",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "C",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+    }
+  ],
+  "before": {
+    "id": "exam-0120",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session hygiene. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hard-code the API credential into application source code."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Long-running sessions should avoid unnecessary context accumulation."
+      },
+      {
+        "id": "D",
+        "text": "Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Long-running sessions should avoid unnecessary context accumulation.” and “Claude Code, Desktop, claude.ai, the API, and SDKs are different interfaces through which Claude capabilities are exposed.”. Session hygiene includes controlling what remains in context. A developer should not assume identical instruction/configuration behavior across every interface. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0120",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0120",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A stream contains both assistant text and a tool call. The parser currently routes every `content_block_delta` to the text renderer. Which TWO handling rules correct this defect? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat every `content_block_delta` payload as user-visible text, regardless of the nested delta type."
+      },
+      {
+        "id": "B",
+        "text": "Parse every `input_json_delta` fragment immediately as a complete tool-input object."
+      },
+      {
+        "id": "C",
+        "text": "Render `text_delta` content as incremental assistant text for its indexed content block."
+      },
+      {
+        "id": "D",
+        "text": "Accumulate `input_json_delta` partial JSON for the tool-use block and parse it after the block is complete."
+      }
+    ],
+    "correctAnswer": [
+      "C",
+      "D"
+    ],
+    "explanation": "A `content_block_delta` is a wrapper for different delta types. Text blocks use `text_delta`; tool-use inputs use `input_json_delta` partial strings. The consumer must branch on delta type and assemble each block independently.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0120",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect. Tool-input and thinking deltas are not user-visible text and have different semantics.",
+      "B": "Incorrect. Tool-input fragments may be partial and are not necessarily valid JSON individually.",
+      "C": "Correct. The `text_delta` payload carries incremental text for its content block.",
+      "D": "Correct. Tool input arrives as partial JSON and should be accumulated until the block completes."
+    }
+  },
+  "verifiedClaim": "text_delta and input_json_delta are distinct delta types; route and assemble by type/index."
+}

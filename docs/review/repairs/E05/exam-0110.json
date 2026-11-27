@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0110",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "91777745c4f5878bafeb907ddb37efbebb6872f559b53eeef2c041b97a95ffc9",
+  "revisedRecordSha256": "ab08335bcf28667aabe2a42a84348f1f377fe7d1c33e4a43bb932eb0b1f69bd2",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/configuration-sdlc",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "C"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "C"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0110",
+    "topicId": "applications-integration",
+    "sectionId": "configuration-sdlc",
+    "type": "multiple-response",
+    "prompt": "A production engineering team is reviewing a change involving configuration as code. Which approach BEST matches the software-engineering guidance in the official blueprint? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hard-code the API credential into application source code."
+      },
+      {
+        "id": "B",
+        "text": "Shared configuration can be versioned so environments are reproducible."
+      },
+      {
+        "id": "C",
+        "text": "REST APIs use HTTP resources and methods to expose application functionality."
+      },
+      {
+        "id": "D",
+        "text": "Change the model before investigating an HTTP integration error."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Shared configuration can be versioned so environments are reproducible.” and “REST APIs use HTTP resources and methods to expose application functionality.”. Claude Code project settings are one example of versioned configuration. Claude integrations commonly communicate through HTTP-based APIs. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0110",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0110",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "multiple-response",
+    "prompt": "An operations team is classifying two failures from the same integration: one response is HTTP 401 and the other is HTTP 403. Which TWO mappings are correct? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTP 401 maps to `PermissionDeniedError`; inspect the resource’s business rules first."
+      },
+      {
+        "id": "B",
+        "text": "HTTP 401 maps to `AuthenticationError`; check whether the credential is missing, invalid, or otherwise rejected."
+      },
+      {
+        "id": "C",
+        "text": "HTTP 403 maps to `PermissionDeniedError`; investigate whether the authenticated credential has permission for the requested resource."
+      },
+      {
+        "id": "D",
+        "text": "HTTP 403 maps to `RateLimitError`; wait for a rate-limit window before checking access."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "C"
+    ],
+    "explanation": "Anthropic’s SDK error table distinguishes authentication from authorization: 401 is `AuthenticationError`, while 403 is `PermissionDeniedError`. The correct repair therefore differs: fix the credential for 401, and investigate resource/workspace permission for 403.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0110",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect. This swaps the documented 401 and 403 mappings.",
+      "B": "Correct. HTTP 401 maps to `AuthenticationError`; inspect the credential and authentication setup.",
+      "C": "Correct. HTTP 403 maps to `PermissionDeniedError`; inspect authorization for the resource or workspace.",
+      "D": "Incorrect. Rate limiting is HTTP 429, not 403."
+    }
+  },
+  "verifiedClaim": "SDK mapping: 401 AuthenticationError; 403 PermissionDeniedError."
+}

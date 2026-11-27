@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0138",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "9b8aaa41ecb3bed4e8497651db66ef740fbddaa06cd952e852b491680c9f3c1e",
+  "revisedRecordSha256": "d91cab4f363325249847e7be339f09637898e16963185042a35f5038a0fdd6ed",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+    }
+  ],
+  "before": {
+    "id": "exam-0138",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns application-owned orchestration. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "For client-side tools, the application owns the execution of tool code."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “For client-side tools, the application owns the execution of tool code.”. Claude requests the tool; the application executes it and returns tool_result. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0138",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0138",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A user uploads a JPEG photograph of a damaged component. The Messages request references the `file_id` in a `document` block and receives HTTP 400 for an invalid file type. What should the application change? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the JPEG to plain text and use a `document` block because all user uploads are documents."
+      },
+      {
+        "id": "B",
+        "text": "Keep the `document` block but change the filename to end in `.pdf`."
+      },
+      {
+        "id": "C",
+        "text": "Reference the uploaded JPEG in an `image` content block rather than a `document` block."
+      },
+      {
+        "id": "D",
+        "text": "Use a `container_upload` block because all binary files must be sent to code execution."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Files API type table maps supported image MIME types such as JPEG to an `image` content block. A file type/content-block mismatch produces an invalid file type error; the request must use the correct block type.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0138",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. A JPEG is supported as image content; converting it to text is not required for image analysis.",
+      "B": "Incorrect. Renaming a JPEG does not convert it into a PDF or make it valid in a document block.",
+      "C": "Correct. Use an `image` block for the supported JPEG image file.",
+      "D": "Incorrect. `container_upload` is for code-execution inputs, not the normal image-understanding path."
+    }
+  },
+  "verifiedClaim": "JPEG files are referenced through image content blocks, not document blocks."
+}

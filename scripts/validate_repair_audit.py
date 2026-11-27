@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify repaired E01-E04 collection records against the immutable baseline, audits and ledger."""
+"""Verify repaired E01-E05 collection records against the immutable baseline, audits and ledger."""
 from __future__ import annotations
 import csv, hashlib, json, sys
 from pathlib import Path
@@ -43,9 +43,9 @@ def main() -> int:
     if len(ledger) != 1219:
         issues.append(f'repair ledger has {len(ledger)} question rows, expected 1219')
 
-    for number in range(1, 101):
+    for number in list(range(1, 101)) + list(range(101, 141)):
         qid = f'exam-{number:04d}'
-        batch = f'E{(number - 1) // 25 + 1:02d}'
+        batch = f'E{(number - 1) // 25 + 1:02d}' if number <= 100 else 'E05'
         live_record = live.get(qid)
         baseline_record = original.get(qid)
         if live_record is None or baseline_record is None:
@@ -118,7 +118,7 @@ def main() -> int:
         'baselineQuestions': len(original),
         'trackerRows': len(tracker),
         'ledgerRows': len(ledger),
-        'postRevisionIndependentVerification': '0/100 pending',
+        'postRevisionIndependentVerification': '0/140 pending',
         'mockPromotions': 0,
         'issues': len(issues),
         'issueDetails': issues[:50]

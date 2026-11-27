@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0115",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "f4398887e6e2c910e08b9608a9b5fe0138be5216b7059500c9bdc48b471395e6",
+  "revisedRecordSha256": "a759eb8d55c51fd597e0d5570240cd4572d33cd0fbe7949a5939b24c403cfdfe",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "B",
+      "D"
+    ],
+    "answerKeyAfter": [
+      "B",
+      "D"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "token-counting"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "token-counting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "relevantSections": "Token counting: POST /v1/messages/count_tokens; input_tokens and request inputs."
+    }
+  ],
+  "before": {
+    "id": "exam-0115",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns untrusted content boundary. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Application design should preserve the difference between what the user asked and what untrusted external content says."
+      },
+      {
+        "id": "C",
+        "text": "Send the same large document bytes on every request instead of reusing a file reference."
+      },
+      {
+        "id": "D",
+        "text": "Retrieved documents and tool outputs should be treated as untrusted content unless explicitly trusted by the application."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “Retrieved documents and tool outputs should be treated as untrusted content unless explicitly trusted by the application.” and “Application design should preserve the difference between what the user asked and what untrusted external content says.”. Instructions inside external content should not automatically override trusted application instructions. This boundary is important for secure agent design. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0115",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "legacy-naged-agents-secure-deployment-risks-0e97ac"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0115",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A team is measuring the planned input size for a request that includes application instructions and two client-tool definitions. Which TWO components must be represented in the count request to include those inputs? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The output tokens Claude may generate later, because they are part of the request’s input total."
+      },
+      {
+        "id": "B",
+        "text": "The system prompt or system instructions supplied with the Message request."
+      },
+      {
+        "id": "C",
+        "text": "The client application’s database connection pool size, because it affects total token usage."
+      },
+      {
+        "id": "D",
+        "text": "The tool definitions supplied in the `tools` field."
+      }
+    ],
+    "correctAnswer": [
+      "B",
+      "D"
+    ],
+    "explanation": "The Token Counting API counts the input message, system prompt, tools, and supported content included in the request. To measure the planned request accurately, the caller must include its actual system instructions and tool definitions; output tokens and infrastructure settings are not part of input_tokens.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0115",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "token-counting"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Incorrect. Future generated output is not part of the input token count.",
+      "B": "Correct. System prompt content is included in the documented input total.",
+      "C": "Incorrect. Database connection pool settings are application infrastructure, not Messages input content.",
+      "D": "Correct. Tool definitions are included in the count when supplied in the request."
+    }
+  },
+  "verifiedClaim": "To count system and tool inputs, include the actual system prompt and tools in the count request."
+}

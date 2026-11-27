@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0108",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7398b42f2de9d1dd03e308dd06c0244741064443f732d4feed63d3371a7d70b5",
+  "revisedRecordSha256": "59bb06bbab411a8d3914f078bce8e1bfcb83d8c209a016545a7a758108b27c00",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+    }
+  ],
+  "before": {
+    "id": "exam-0108",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving branch isolation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Version-control branches can isolate work before it is merged into shared code."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Version-control branches can isolate work before it is merged into shared code.”. This supports safer experimentation with prompts and model changes. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0108",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0108",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "An analytics workflow uploads a large CSV dataset so Claude’s code-execution tool can analyze and chart the rows. Which Messages content block should reference the uploaded dataset? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A `document` block with `media_type: application/pdf`, regardless of the CSV’s actual type."
+      },
+      {
+        "id": "B",
+        "text": "An `image` block, because datasets are rendered as visual content before execution."
+      },
+      {
+        "id": "C",
+        "text": "A `container_upload` block containing the uploaded `file_id` for the code-execution tool."
+      },
+      {
+        "id": "D",
+        "text": "A plain text block containing only the `file_id`, with no file content or upload block."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Anthropic’s Files API documentation distinguishes document/image references from `container_upload`, which sends an uploaded file to the code-execution tool for analysis. The block must match the intended processing path.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0108",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. A PDF document block misrepresents the uploaded CSV and does not route it to code execution.",
+      "B": "Incorrect. An image block is for supported image content, not a tabular dataset.",
+      "C": "Correct. `container_upload` is the documented content-block type for sending a file to code execution.",
+      "D": "Incorrect. A bare ID in text is not the file-upload content block needed by the tool."
+    }
+  },
+  "verifiedClaim": "container_upload is the content block for files sent to code execution."
+}

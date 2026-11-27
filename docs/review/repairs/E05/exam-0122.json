@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0122",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "57773438186182e15530ce74a1bc74b5bf77441895e681f985719d99492b7fa1",
+  "revisedRecordSha256": "3b85434d7f0617185918d421db24dac1b86763816b8040c56bf8243484dcb836",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0122",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema boundaries. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Schemas are contracts, not substitutes for validating untrusted values."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Schemas are contracts, not substitutes for validating untrusted values.”. The application should still check inputs and outputs at runtime. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0122",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0122",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "single-choice",
+    "prompt": "A PDF evidence system wants a citation covering the second and third pages of a report. Which index convention should its renderer apply to the PDF citation range? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "PDF page numbers are zero-indexed, and the end page is inclusive."
+      },
+      {
+        "id": "B",
+        "text": "PDF page numbers are one-indexed, and the end page number is exclusive."
+      },
+      {
+        "id": "C",
+        "text": "PDF page numbers are character offsets measured from the start of the file."
+      },
+      {
+        "id": "D",
+        "text": "PDF page numbers are zero-indexed, and the end page number is exclusive."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "PDF citation page numbers are 1-indexed and their end page is exclusive. A range starting at page 2 and ending at page 4 therefore refers to pages 2 and 3.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0122",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. PDF page numbering is 1-indexed, not zero-indexed, and the end is exclusive.",
+      "B": "Correct. Page numbers begin at 1 and the end page is exclusive.",
+      "C": "Incorrect. Character offsets are used for plain-text citations, not PDF pages.",
+      "D": "Incorrect. The end-exclusive rule is right, but PDF page numbers are not zero-indexed."
+    }
+  },
+  "verifiedClaim": "PDF page numbers are 1-indexed and end_page_number is exclusive."
+}

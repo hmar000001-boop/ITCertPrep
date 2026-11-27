@@ -1,10 +1,10 @@
-batch,track,count,first_question_id,last_question_id,execution_status,internal_review_blocks,notes
+﻿batch,track,count,first_question_id,last_question_id,execution_status,internal_review_blocks,notes
 E01,EXAM,25,exam-0001,exam-0025,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
 E02,EXAM,25,exam-0026,exam-0050,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
 E03,EXAM,25,exam-0051,exam-0075,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
 E04,EXAM,25,exam-0076,exam-0100,FIRST_PASS_COMPLETE,1-10; 11-20; 21-25,ID range can contain a gap; count reflects actual tracker records.
-E05,EXAM,40,exam-0101,exam-0140,NEXT,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
-E06,EXAM,40,exam-0141,exam-0180,PLANNED,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
+E05,EXAM,40,exam-0101,exam-0140,FIRST_PASS_AND_REPAIR_COMPLETE,1-10; 11-20; 21-30; 31-40,40 individual source-verified scenario rewrites; all provisional pending post-revision blind verification.
+E06,EXAM,40,exam-0141,exam-0180,NEXT,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
 E07,EXAM,40,exam-0181,exam-0220,PLANNED,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
 E08,EXAM,40,exam-0221,exam-0260,PLANNED,1-10; 11-20; 21-30; 31-40,ID range can contain a gap; count reflects actual tracker records.
 E09,EXAM,39,exam-0261,exam-0300,PLANNED,1-10; 11-20; 21-30; 31-39,ID range can contain a gap; count reflects actual tracker records.

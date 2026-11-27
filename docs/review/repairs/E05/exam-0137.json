@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0137",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "be1aaee256531f1b320cc86cfe91b80a15b0b315a4313d9290e40e0bcf9b1c25",
+  "revisedRecordSha256": "2d6508a1a53d7e2b9d540fb24ec787ac4dc44ac10702b6a6c0645644623fe4d7",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "messages-api"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "files-api",
+      "files-api-api-reference"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "files-api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "relevantSections": "Files API: supported formats; file references; document/image/container_upload content blocks; upload lifecycle."
+    },
+    {
+      "sourceId": "files-api-api-reference",
+      "url": "https://platform.claude.com/docs/en/api/files",
+      "relevantSections": "Relevant official documentation subsection."
+    }
+  ],
+  "before": {
+    "id": "exam-0137",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns system vs user. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "System instructions are distinct from user-supplied content and are intended for application-level guidance."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “System instructions are distinct from user-supplied content and are intended for application-level guidance.”. User content should not be treated as trusted policy simply because it is in the conversation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0137",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "messages-api"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0137",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A retention policy requires an uploaded reference file to expire automatically after 30 days. Which `expires_in_seconds` value is within the documented Files API range and represents that period? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "`1800`, because the minimum supported lifetime is 30 minutes."
+      },
+      {
+        "id": "B",
+        "text": "`2592000`, because 30 days is 30 × 24 × 60 × 60 seconds."
+      },
+      {
+        "id": "C",
+        "text": "`8640000`, because the maximum supported lifetime is 100 days."
+      },
+      {
+        "id": "D",
+        "text": "`0`, because zero selects the default 30-day expiration."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The Files API accepts `expires_in_seconds` values from 3,600 seconds (one hour) through 7,776,000 seconds (90 days). Thirty days is 2,592,000 seconds, which falls within that range.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0137",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api",
+      "files-api-api-reference"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. 1,800 seconds is below the documented one-hour minimum.",
+      "B": "Correct. 2,592,000 seconds equals 30 days and is within the supported one-hour-to-90-day range.",
+      "C": "Incorrect. 8,640,000 seconds is 100 days, above the documented 90-day maximum.",
+      "D": "Incorrect. Zero is below the supported minimum and does not select a 30-day default."
+    }
+  },
+  "verifiedClaim": "expires_in_seconds supports 3600 through 7776000 seconds; 30 days is 2592000."
+}

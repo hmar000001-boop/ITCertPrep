@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0125",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "707cac43558af58fc9fc28823fdf43e4437c1c756637f97390da67b77eca62d9",
+  "revisedRecordSha256": "f1c2520e9abc91c78cd9f61299cfb07bd359b6210677c3aa792b8d17d3e0f2de",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": [
+      "A",
+      "B"
+    ],
+    "answerKeyAfter": [
+      "A",
+      "B"
+    ],
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0125",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "multiple-response",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns structured interface contract. Which design decision BEST matches the official guidance? The team is evaluating the design using multiple documented considerations. Which TWO statements are the best-supported answers for this scenario. Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A schema describes the expected structure of generated data or tool inputs."
+      },
+      {
+        "id": "B",
+        "text": "Schemas are contracts, not substitutes for validating untrusted values."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The correct choices are the two documented behaviors: “A schema describes the expected structure of generated data or tool inputs.” and “Schemas are contracts, not substitutes for validating untrusted values.”. Runtime validation is still needed because schema shape does not guarantee semantic correctness. The application should still check inputs and outputs at runtime. The other choices are deliberately incorrect alternatives for this scenario. The linked source is the official material used for validation.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0125",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 2
+  },
+  "after": {
+    "id": "exam-0125",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "multiple-response",
+    "prompt": "A document-grounded assistant includes a source passage and also supplies a document title and descriptive context. Which TWO statements correctly describe what Claude can cite? Select 2 responses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Text inside the document `source` content can be cited."
+      },
+      {
+        "id": "B",
+        "text": "The `title` and `context` fields are passed to the model but are not themselves citable source content."
+      },
+      {
+        "id": "C",
+        "text": "The title is always treated as the first source sentence and can be cited as evidence."
+      },
+      {
+        "id": "D",
+        "text": "The context field is inserted into the source text and receives character offsets automatically."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "explanation": "The citations guide distinguishes source content from metadata: text inside `source` can be cited, while `title` and `context` are passed to the model but are not themselves citable. Put evidence in the source content when it must support a citation.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0125",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 2,
+    "optionRationales": {
+      "A": "Correct. The document source content is the citable evidence.",
+      "B": "Correct. Title and context are explanatory metadata passed to the model, not citable text.",
+      "C": "Incorrect. A title does not become a citable sentence merely because it labels the source.",
+      "D": "Incorrect. Context is not appended to source content or assigned citable character offsets."
+    }
+  },
+  "verifiedClaim": "Only source content can be cited; title and context are model-visible metadata, not citable source content."
+}

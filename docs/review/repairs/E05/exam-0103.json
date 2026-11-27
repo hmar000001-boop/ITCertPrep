@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0103",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "7431decb08165ad2b0a41ca7e75257416a5c21fddb77fe4c5c49c66b5fbc6009",
+  "revisedRecordSha256": "d945604edcbe9de3317177983d420434b62370f857340ff1cd169818d4af0b4b",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "C",
+    "answerKeyAfter": "C",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r2",
+    "finalClarityRefinement": "Final cross-bank distinction refinement; current question and key reconciled to source-supported competency."
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0103",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving code review. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Code review is a software engineering practice for evaluating changes before integration."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The best answer is “Code review is a software engineering practice for evaluating changes before integration.”. Claude-generated changes should still go through appropriate review. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0103",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0103",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A browser-based application receives HTTP 401 with the message `CORS requests are not allowed for this Organization`, even though the same API key works from the server. What should the integration change? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rotate the API key because every HTTP 401 proves that the credential is malformed or expired."
+      },
+      {
+        "id": "B",
+        "text": "Remove the `Origin` header in browser JavaScript and keep the API key in the browser request."
+      },
+      {
+        "id": "C",
+        "text": "Send the Claude API request from the application’s own backend instead of calling the API directly from the browser."
+      },
+      {
+        "id": "D",
+        "text": "Convert the response to HTTP 403 by changing the workspace permissions before retrying."
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The Claude API does not allow direct browser calls for organizations with this CORS restriction. The `Origin` header triggers the 401 message even when the key itself is valid; changing the browser request does not fix the restriction. Route the API call through the application backend and keep the API key server-side.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0103",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. The scenario states the same key works from the server; this specific 401 message identifies a browser-origin restriction, not a malformed key.",
+      "B": "Incorrect. Anthropic documents that no change to the browser request fixes this CORS restriction; the call must be made from the application backend.",
+      "C": "Correct. The documented resolution is to send the request from your own backend rather than calling the Claude API directly from a browser.",
+      "D": "Incorrect. Changing workspace permissions does not resolve the browser-origin CORS restriction."
+    }
+  },
+  "verifiedClaim": "The exact 401 CORS message identifies a browser-origin restriction; Anthropic says to route the request through the application backend."
+}

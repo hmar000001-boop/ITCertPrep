@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0126",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "c3240ac3a6e152235675d38294ef2840bdda7fe12048a312b806ff05173178ba",
+  "revisedRecordSha256": "e3e5c4dc6de3b30320469e5dee5b0eb258304161b2d7e7ae24323db491c41203",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0126",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns plugin dependencies. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A plugin may depend on configuration, commands, skills, tools, or other components."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “A plugin may depend on configuration, commands, skills, tools, or other components.”. Dependencies should be treated as part of the plugin lifecycle. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0126",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0126",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "single-choice",
+    "prompt": "A compliance report is a scanned PDF whose pages contain only images and no extractable text. The application requires Claude to return a citation for each factual claim. What limitation must the designer address? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude can analyze visual content, but it cannot cite images; provide extractable text or another textual evidence source for claims requiring citations."
+      },
+      {
+        "id": "B",
+        "text": "Set the PDF page range to zero-based values so that image pages become citable."
+      },
+      {
+        "id": "C",
+        "text": "Enable citations on the PDF and the service will automatically OCR and cite every image region."
+      },
+      {
+        "id": "D",
+        "text": "Put the PDF filename in `title`; the title becomes the cited evidence when the source contains only images."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The citations documentation states that Claude can cite text but not images. A scanned PDF with no extractable text therefore cannot support image-region citations; the application must provide textual evidence if citations are required.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0126",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. Image content is not citable; provide extractable text or a separate text representation as evidence.",
+      "B": "Incorrect. Changing index numbering does not make an image citable.",
+      "C": "Incorrect. Enabling citations does not make image regions citable or guarantee OCR extraction.",
+      "D": "Incorrect. A title is metadata, not citable source evidence."
+    }
+  },
+  "verifiedClaim": "Claude can cite text, not images; a scanned PDF without extractable text does not support image citations."
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0106",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "930a772671df85785785e4591446f2bbd2de2c326bf93a1d9dccadbdae94aaa5",
+  "revisedRecordSha256": "fe4f91d5d853f6bb11c48bb78da86f36773ef42117658deac6a4219c382f13bd",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r3",
+    "finalClarityRefinement": "The earlier retry-after scenario overlapped a legacy mock question. Replaced it with a distinct request-id diagnostic-correlation competency; current prompt, key, rationales and source evidence match the live collection."
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared across the full exam bank, including the retained legacy mock pool. The earlier retry-after question duplicated a legacy mock retry competency and was replaced with request-id diagnostic correlation."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0106",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving refactoring validation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Refactoring should be accompanied by validation that observable behavior remains correct."
+      },
+      {
+        "id": "B",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Refactoring should be accompanied by validation that observable behavior remains correct.”. Tests and review provide evidence that behavior was preserved. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0106",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0106",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A Messages API request fails with HTTP 400 `invalid_request_error`. The integration team is preparing a support case and needs to identify the exact failed API call. Which response value should it record with the diagnostic event? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The assistant message `stop_reason`, because it uniquely identifies every rejected request."
+      },
+      {
+        "id": "B",
+        "text": "The `request-id` response header returned with the API response."
+      },
+      {
+        "id": "C",
+        "text": "The `retry-after` response header, even when the response does not provide one."
+      },
+      {
+        "id": "D",
+        "text": "A `tool_use_id` from the response content, even though no assistant message was created."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The Claude API returns a `request-id` response header that identifies the API request. The integration should capture that value with its diagnostic event so the failed call can be correlated during support investigation. A rejected HTTP 400 request does not require an assistant stop reason or tool-use identifier, and `retry-after` is retry timing metadata rather than a request correlation ID.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0106",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. `stop_reason` describes how an assistant message ended. This request was rejected before an assistant response was produced.",
+      "B": "Correct. The API response `request-id` header identifies the individual request and should be captured for diagnosis and support correlation.",
+      "C": "Incorrect. `retry-after` is retry timing metadata when supplied; it is not the identifier for the failed API call.",
+      "D": "Incorrect. `tool_use_id` correlates a tool invocation and its result in a tool-use conversation. No tool call was produced by this rejected request."
+    }
+  },
+  "verifiedClaim": "The response `request-id` header identifies the API request and should be captured with diagnostics for support correlation; it is distinct from retry timing or message/tool identifiers."
+}

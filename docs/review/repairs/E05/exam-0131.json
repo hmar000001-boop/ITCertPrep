@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0131",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "2e7f40ffeedc9a3d7b69abaaa338232256ca6058b3440f2d0a7820ea51923e52",
+  "revisedRecordSha256": "ab406e4d71a6736af807ed898bf0ce0a805378aba6d84b22d252a4f2f028b0f4",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/structured-output-defensive-parsing",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+    }
+  ],
+  "before": {
+    "id": "exam-0131",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns model pinning. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pinning a model version makes behavior changes explicit rather than silently inheriting a moving alias."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Pinning a model version makes behavior changes explicit rather than silently inheriting a moving alias.”. This is useful when reproducibility matters. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0131",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0131",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "structured-output-defensive-parsing",
+    "type": "single-choice",
+    "prompt": "A reporting API must return a dictionary whose keys are not known until runtime. Its JSON output schema currently uses an object with arbitrary additional properties, which the structured-output API does not support. What schema design should the team use? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Represent the dictionary as an array of objects, each with explicit `key` and `value` fields."
+      },
+      {
+        "id": "B",
+        "text": "Set `additionalProperties` to `true` and assume strict structured outputs will preserve arbitrary keys."
+      },
+      {
+        "id": "C",
+        "text": "Use a recursive schema so every unknown key can introduce another object level."
+      },
+      {
+        "id": "D",
+        "text": "Remove the schema and parse the output as plain text without validation."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Structured outputs require `additionalProperties: false` for objects and do not support arbitrary-key maps. Anthropic recommends representing an unknown-key map as an array of objects containing explicit `key` and `value` fields.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0131",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. A key/value array makes each dynamic key an explicit data value within a supported schema.",
+      "B": "Incorrect. `additionalProperties: true` is unsupported for structured outputs.",
+      "C": "Incorrect. Recursive schemas are unsupported and do not solve arbitrary object keys.",
+      "D": "Incorrect. Removing the schema discards the requested machine-readable contract rather than redesigning it."
+    }
+  },
+  "verifiedClaim": "For unknown dictionary keys, use an array of objects with key/value fields; arbitrary additionalProperties is unsupported."
+}

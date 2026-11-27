@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0119",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "3602944d8ce2512597c3c7c9a98475f926bd38ef5a5868cdd5c6e3ca4ba415d1",
+  "revisedRecordSha256": "94f667e6c7c121b90a381d14cbfb9d3d4b814e835cdcd6c736b560f640d3fffc",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "applications-integration/messages-api-mechanics",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "streaming",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "relevantSections": "Streaming messages: event types; error events; content block delta types; ping events; cumulative usage."
+    }
+  ],
+  "before": {
+    "id": "exam-0119",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns session reset. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Starting a fresh session can remove accumulated context that is no longer relevant."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Starting a fresh session can remove accumulated context that is no longer relevant.”. Resetting is useful when stale conversation state could influence behavior. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0119",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0119",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A UI stream parser occasionally receives `event: ping` between content events. Users report that the chat transcript sometimes displays the word “ping” as if Claude wrote it. What should the parser change? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Append `ping` to the active assistant text block because every SSE event contributes to message content."
+      },
+      {
+        "id": "B",
+        "text": "Treat `ping` as the event that confirms the model has reached its final stop reason."
+      },
+      {
+        "id": "C",
+        "text": "Discard all later content blocks after the first `ping` event because it closes the message."
+      },
+      {
+        "id": "D",
+        "text": "Recognize `ping` as a keepalive event and do not render it as assistant-authored content."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Streaming event streams may contain `ping` keepalives. They are transport/progress signals, not generated text or message completion; the UI should not append them to the user-visible transcript.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0119",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "streaming"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. A keepalive is not content authored by Claude.",
+      "B": "Incorrect. The stop reason arrives in message-level delta data, not a ping.",
+      "C": "Incorrect. A ping does not close the message or invalidate subsequent content.",
+      "D": "Correct. Treat ping as a keepalive and keep it out of the transcript."
+    }
+  },
+  "verifiedClaim": "SSE streams may include ping keepalive events; do not render as assistant text."
+}

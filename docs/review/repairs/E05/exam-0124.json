@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0124",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "48efda3cc62ba77df2ada66cabf0f1fd331a3913479e329db2b615d43581a3d1",
+  "revisedRecordSha256": "30d5ed92f32a6cc6392462d8f0e2a835ae653908d0fe691c3a6b751d9f02d1f7",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/grounding-source-citation",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "relevantSections": "Citations: citation enablement; document indexing; citable source content and image limitations."
+    }
+  ],
+  "before": {
+    "id": "exam-0124",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns file-reference design. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Applications can reference uploaded files by file_id rather than repeatedly embedding the raw file."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Applications can reference uploaded files by file_id rather than repeatedly embedding the raw file.”. This makes document-heavy flows easier to manage. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0124",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "files-api"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0124",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "grounding-source-citation",
+    "type": "single-choice",
+    "prompt": "A multi-turn request contains document content blocks in more than one message. A returned citation has `document_index: 2`. How should the application interpret that index? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is the third page in the second PDF, using one-based document numbering."
+      },
+      {
+        "id": "B",
+        "text": "It is the third text block within the cited document."
+      },
+      {
+        "id": "C",
+        "text": "It is the second message in the request, independent of document order."
+      },
+      {
+        "id": "D",
+        "text": "It identifies the third document content block in the request, using zero-based indexing across document blocks in all messages."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Document indices identify the source document among all document content blocks in the original request and are zero-indexed across the request, including across messages.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0124",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "citations"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. A document index is not a PDF page number and is zero-based.",
+      "B": "Incorrect. A custom-content block index is a different citation coordinate.",
+      "C": "Incorrect. The index is not a message index.",
+      "D": "Correct. `document_index: 2` selects the third document content block in request order."
+    }
+  },
+  "verifiedClaim": "document_index is zero-indexed across document content blocks in the request."
+}

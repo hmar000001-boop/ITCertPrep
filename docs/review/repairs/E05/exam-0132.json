@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0132",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "6348d1e424b3109a252acbc3f892f508130057e0cba6adf1d51d2244c24c0762",
+  "revisedRecordSha256": "6fa1066011e7d7c915c21b88089167099df78fcc5281b8102ffac7ab862a2284",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/structured-output-defensive-parsing",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+    }
+  ],
+  "before": {
+    "id": "exam-0132",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema design. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "B",
+        "text": "Tool and structured-output schemas should represent the data contract the application actually expects."
+      },
+      {
+        "id": "C",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "D",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “Tool and structured-output schemas should represent the data contract the application actually expects.”. Schemas should be explicit enough for validation. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0132",
+    "sourceIds": [
+      "exam-guide-v1-1"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0132",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "structured-output-defensive-parsing",
+    "type": "single-choice",
+    "prompt": "A Python application uses the SDK’s Pydantic parsing helper with a schema containing a numeric `minimum` constraint. The team wants to know whether the server enforces that constraint directly. Which explanation is accurate? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API enforces every JSON Schema keyword exactly as written, including all numeric constraints."
+      },
+      {
+        "id": "B",
+        "text": "The helper may simplify unsupported constraints in the schema sent to Claude, then validate the response against the original schema in application code."
+      },
+      {
+        "id": "C",
+        "text": "The SDK silently removes the constraint and never checks the returned value again."
+      },
+      {
+        "id": "D",
+        "text": "The `minimum` constraint is enforced by setting `tool_choice` to `auto`."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Anthropic’s structured-output documentation explains that SDK helpers can remove unsupported constraints such as `minimum` from the schema sent to the API, add them to field descriptions, and validate the result against the original schema afterward. The application-side validation remains important.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0132",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. Numeric constraints such as `minimum` and `maximum` are not supported directly by the structured-output schema grammar.",
+      "B": "Correct. The helper simplifies the transmitted schema and can re-validate the original constraints after receiving the response.",
+      "C": "Incorrect. The documented helper validation step checks the returned data against the original schema when it validates responses.",
+      "D": "Incorrect. `tool_choice` selects tool-use behavior and does not enforce JSON Schema numeric constraints."
+    }
+  },
+  "verifiedClaim": "SDK Pydantic helpers can simplify unsupported constraints and validate against the original schema in application code."
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0101",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "4ab4692a3ccf68d54d549003b10a0c93ffafee31c94843b357eb4b6398067392",
+  "revisedRecordSha256": "7fc437b64bcad47e2be90a4bea1c1b2edd3a40937b4eb6b6bb70414d42255e4c",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/integration-resilience",
+    "objectiveAfter": "applications-integration/integration-resilience",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "A",
+    "answerKeyAfter": "A",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "api-errors",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "relevantSections": "Claude API errors: HTTP errors; retries; request-size limits; request IDs; browser CORS restriction; error codes."
+    }
+  ],
+  "before": {
+    "id": "exam-0101",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A production engineering team is reviewing a change involving error propagation. Which approach BEST matches the software-engineering guidance in the official blueprint. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Asynchronous and API-bound code needs explicit error propagation and handling."
+      },
+      {
+        "id": "B",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "C",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "D",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The best answer is “Asynchronous and API-bound code needs explicit error propagation and handling.”. Ignoring failures can turn transient integration problems into incorrect application output. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0101",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0101",
+    "topicId": "applications-integration",
+    "sectionId": "integration-resilience",
+    "type": "single-choice",
+    "prompt": "A billing administrator confirms that the organization reached its monthly API spend cap. A Messages request returns HTTP 429 with `error.details.error_code` equal to `enforced_spend_limit_reached`. What should the integration do next? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stop repeated automatic retries and surface the spend-cap condition for billing or access remediation; resume only when access is restored."
+      },
+      {
+        "id": "B",
+        "text": "Retry every few seconds because every HTTP 429 is a temporary rate-limit window."
+      },
+      {
+        "id": "C",
+        "text": "Treat the response as HTTP 529 overload and switch immediately to a different model."
+      },
+      {
+        "id": "D",
+        "text": "Change the request JSON schema because a spend-cap response indicates malformed input."
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The specific error code distinguishes an enforced spend cap from an ordinary rate-limit event. Anthropic documents that a spend-cap 429 continues failing until access resumes and advises limiting retries. The code should stop a retry storm and route the condition to billing or workspace administration.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0101",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "api-errors"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Correct. `enforced_spend_limit_reached` identifies the spend-cap condition; repeated retries cannot clear the cap.",
+      "B": "Incorrect. Some 429 responses are transient rate limits, but the explicit spend-cap code identifies a persistent access/billing limit.",
+      "C": "Incorrect. HTTP 529 is the separate overloaded condition; this response is HTTP 429 with a spend-cap code.",
+      "D": "Incorrect. A malformed request is generally a 400-class issue, not an enforced spend-cap response."
+    }
+  },
+  "verifiedClaim": "The explicit enforced_spend_limit_reached code identifies a spend-cap condition; that 429 persists until access is restored."
+}

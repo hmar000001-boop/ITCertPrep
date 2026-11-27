@@ -1,0 +1,635 @@
+{
+  "classification": "OWNER-ONLY — release only after independent answers are locked",
+  "batch": "E05",
+  "questionRange": "exam-0101..exam-0140",
+  "questions": [
+    {
+      "questionId": "exam-0101",
+      "correctAnswer": "A",
+      "explanation": "The specific error code distinguishes an enforced spend cap from an ordinary rate-limit event. Anthropic documents that a spend-cap 429 continues failing until access resumes and advises limiting retries. The code should stop a retry storm and route the condition to billing or workspace administration.",
+      "optionRationales": {
+        "A": "Correct. `enforced_spend_limit_reached` identifies the spend-cap condition; repeated retries cannot clear the cap.",
+        "B": "Incorrect. Some 429 responses are transient rate limits, but the explicit spend-cap code identifies a persistent access/billing limit.",
+        "C": "Incorrect. HTTP 529 is the separate overloaded condition; this response is HTTP 429 with a spend-cap code.",
+        "D": "Incorrect. A malformed request is generally a 400-class issue, not an enforced spend-cap response."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0102",
+      "correctAnswer": "D",
+      "explanation": "Direct Claude API requests require the `anthropic-version` header. The API overview documents `x-api-key` as a supported legacy fallback for API-key authentication, but that authentication header does not replace API version selection. Include both the supported API-key header and the required version header in the raw REST request.",
+      "optionRationales": {
+        "A": "Incorrect. `anthropic-workspace-id` selects a workspace for applicable credentials; it does not specify the API version.",
+        "B": "Incorrect. `retry-after` is response metadata used for retry timing, not a request header that selects the API version.",
+        "C": "Incorrect. `max_tokens` controls output capacity and has no role in API version negotiation.",
+        "D": "Correct. The API overview lists `anthropic-version` as required. `x-api-key` is still supported as a legacy API-key authentication header, but it does not replace the version header."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-auth"
+      ]
+    },
+    {
+      "questionId": "exam-0103",
+      "correctAnswer": "C",
+      "explanation": "The Claude API does not allow direct browser calls for organizations with this CORS restriction. The `Origin` header triggers the 401 message even when the key itself is valid; changing the browser request does not fix the restriction. Route the API call through the application backend and keep the API key server-side.",
+      "optionRationales": {
+        "A": "Incorrect. The scenario states the same key works from the server; this specific 401 message identifies a browser-origin restriction, not a malformed key.",
+        "B": "Incorrect. Anthropic documents that no change to the browser request fixes this CORS restriction; the call must be made from the application backend.",
+        "C": "Correct. The documented resolution is to send the request from your own backend rather than calling the Claude API directly from a browser.",
+        "D": "Incorrect. Changing workspace permissions does not resolve the browser-origin CORS restriction."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0104",
+      "correctAnswer": "D",
+      "explanation": "Anthropic recommends the streaming Messages API for long-running requests when incremental delivery is needed. A stream can still terminate with an error, so the client must handle stream failures rather than treating streaming as a guarantee against timeouts.",
+      "optionRationales": {
+        "A": "Incorrect. `max_tokens` is an output limit, not a streaming or timeout-recovery mechanism; HTTP headers do not prove completion.",
+        "B": "Incorrect. Message Batches are asynchronous bulk processing, not progressive output for the same interactive response.",
+        "C": "Incorrect. A 504 is a timeout; unlimited identical retries are not a reliable recovery strategy.",
+        "D": "Correct. Streaming provides progressive delivery, and the integration must still handle failures after the stream is opened."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0105",
+      "correctAnswer": [
+        "A",
+        "D"
+      ],
+      "explanation": "The first-party API documents separate request-size limits: 128 MB for the Messages API and 500 MB for the Files API. Uploading the source through Files API and referencing its file ID avoids embedding the large file bytes in the Messages request; the remaining Messages payload must still stay within its own limit.",
+      "optionRationales": {
+        "A": "Correct. The Messages API request-size limit is 128 MB; requests above it can return 413 `request_too_large`.",
+        "B": "Incorrect. The 500 MB limit applies to the Files API upload endpoint, not to Messages API request bodies.",
+        "C": "Incorrect. `max_tokens` limits generated output, not the number of request bytes accepted by the endpoint.",
+        "D": "Correct. Upload the source separately with Files API and reference its returned file ID in Messages content; this keeps the large file bytes out of the Messages request body."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0106",
+      "correctAnswer": "B",
+      "explanation": "The Claude API returns a `request-id` response header that identifies the API request. The integration should capture that value with its diagnostic event so the failed call can be correlated during support investigation. A rejected HTTP 400 request does not require an assistant stop reason or tool-use identifier, and `retry-after` is retry timing metadata rather than a request correlation ID.",
+      "optionRationales": {
+        "A": "Incorrect. `stop_reason` describes how an assistant message ended. This request was rejected before an assistant response was produced.",
+        "B": "Correct. The API response `request-id` header identifies the individual request and should be captured for diagnosis and support correlation.",
+        "C": "Incorrect. `retry-after` is retry timing metadata when supplied; it is not the identifier for the failed API call.",
+        "D": "Incorrect. `tool_use_id` correlates a tool invocation and its result in a tool-use conversation. No tool call was produced by this rejected request."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0107",
+      "correctAnswer": "B",
+      "explanation": "The Files API guide states that file types unsupported by the `document` block, including `.docx` and `.xlsx`, should be converted to plain text and included directly in the message. Renaming a file does not convert its content or MIME type.",
+      "optionRationales": {
+        "A": "Incorrect. Changing a filename extension does not convert the underlying format.",
+        "B": "Correct. Convert the unsupported Word document to text and include that text as message content.",
+        "C": "Incorrect. An image block is for supported image formats, not Word documents.",
+        "D": "Incorrect. `container_upload` is for sending files to code-execution workflows, not a workaround for unsupported document-block formats."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0108",
+      "correctAnswer": "C",
+      "explanation": "Anthropic’s Files API documentation distinguishes document/image references from `container_upload`, which sends an uploaded file to the code-execution tool for analysis. The block must match the intended processing path.",
+      "optionRationales": {
+        "A": "Incorrect. A PDF document block misrepresents the uploaded CSV and does not route it to code execution.",
+        "B": "Incorrect. An image block is for supported image content, not a tabular dataset.",
+        "C": "Correct. `container_upload` is the documented content-block type for sending a file to code execution.",
+        "D": "Incorrect. A bare ID in text is not the file-upload content block needed by the tool."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0109",
+      "correctAnswer": "D",
+      "explanation": "HTTP 409 means the request conflicts with the current state of a resource, including concurrent modification. Anthropic’s documented correction is to resolve the conflict and then retry; blindly replaying stale state does not resolve it.",
+      "optionRationales": {
+        "A": "Incorrect. Repeating the stale update leaves the underlying conflict unresolved.",
+        "B": "Incorrect. Authentication failures are 401, not 409 conflict_error.",
+        "C": "Incorrect. Local success cannot be assumed when the server rejected the conflicting update.",
+        "D": "Correct. Retrieve the current state, reconcile the concurrent update, and retry the resolved operation."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0110",
+      "correctAnswer": [
+        "B",
+        "C"
+      ],
+      "explanation": "Anthropic’s SDK error table distinguishes authentication from authorization: 401 is `AuthenticationError`, while 403 is `PermissionDeniedError`. The correct repair therefore differs: fix the credential for 401, and investigate resource/workspace permission for 403.",
+      "optionRationales": {
+        "A": "Incorrect. This swaps the documented 401 and 403 mappings.",
+        "B": "Correct. HTTP 401 maps to `AuthenticationError`; inspect the credential and authentication setup.",
+        "C": "Correct. HTTP 403 maps to `PermissionDeniedError`; inspect authorization for the resource or workspace.",
+        "D": "Incorrect. Rate limiting is HTTP 429, not 403."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0111",
+      "correctAnswer": "A",
+      "explanation": "Anthropic notes that the set of error codes can grow. When a code is absent or unknown, integrations should fall back to the error `type` or HTTP status rather than failing closed on an incomplete list or parsing message prose.",
+      "optionRationales": {
+        "A": "Correct. The docs explicitly recommend handling an absent or unknown code by its error type or HTTP status.",
+        "B": "Incorrect. An unknown code does not convert a failure into a success.",
+        "C": "Incorrect. Unbounded retries are unsafe and do not provide a classification fallback.",
+        "D": "Incorrect. Human-readable error messages are not the recommended stable fallback; use type or status."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0112",
+      "correctAnswer": "B",
+      "explanation": "Anthropic documents that SDK error-class mapping follows HTTP status and error code, not only the body’s `error.type`. A 503 carrying `overloaded_error` is treated as a 5xx `InternalServerError`; the dedicated `OverloadedError` mapping is for HTTP 529.",
+      "optionRationales": {
+        "A": "Incorrect. The documentation explicitly distinguishes a 503 with `overloaded_error` from a 529 response.",
+        "B": "Correct. The class mapping uses status/code; 503 follows the general 5xx class path.",
+        "C": "Incorrect. Authentication errors map to HTTP 401.",
+        "D": "Incorrect. HTTP 503 is still a server error and must be handled as a failure."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "api-errors"
+      ]
+    },
+    {
+      "questionId": "exam-0113",
+      "correctAnswer": "C",
+      "explanation": "The Token Counting API provides `POST /v1/messages/count_tokens` to count the input for a Messages request without creating a message. Its result is an input-token count, not a generated response.",
+      "optionRationales": {
+        "A": "Incorrect. The dedicated count endpoint performs preflight counting; a normal Messages call is not the documented substitute.",
+        "B": "Incorrect. Batch processing schedules asynchronous message work; it is not the token-count endpoint.",
+        "C": "Correct. The count endpoint returns an input token count without creating the message.",
+        "D": "Incorrect. A character heuristic is not the Token Counting API result and can be inaccurate."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "token-counting"
+      ]
+    },
+    {
+      "questionId": "exam-0114",
+      "correctAnswer": "D",
+      "explanation": "The API reference defines `input_tokens` as the total across the provided messages, system prompt, and tools. It does not predict or include the model’s future output tokens.",
+      "optionRationales": {
+        "A": "Incorrect. The field is an input count, not an output forecast.",
+        "B": "Incorrect. The documented total includes the system prompt and tools as well as messages.",
+        "C": "Incorrect. It does not combine input and future generated output.",
+        "D": "Correct. The returned field totals the input messages, system prompt, and tool definitions."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "token-counting"
+      ]
+    },
+    {
+      "questionId": "exam-0115",
+      "correctAnswer": [
+        "B",
+        "D"
+      ],
+      "explanation": "The Token Counting API counts the input message, system prompt, tools, and supported content included in the request. To measure the planned request accurately, the caller must include its actual system instructions and tool definitions; output tokens and infrastructure settings are not part of input_tokens.",
+      "optionRationales": {
+        "A": "Incorrect. Future generated output is not part of the input token count.",
+        "B": "Correct. System prompt content is included in the documented input total.",
+        "C": "Incorrect. Database connection pool settings are application infrastructure, not Messages input content.",
+        "D": "Correct. Tool definitions are included in the count when supplied in the request."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "token-counting"
+      ]
+    },
+    {
+      "questionId": "exam-0116",
+      "correctAnswer": "A",
+      "explanation": "Anthropic specifies that token counts in the `usage` field of `message_delta` are cumulative. Summing successive cumulative snapshots would double-count earlier tokens; retain the latest snapshot.",
+      "optionRationales": {
+        "A": "Correct. Replace the previous usage snapshot with the latest cumulative value.",
+        "B": "Incorrect. The values are cumulative, not per-event increments.",
+        "C": "Incorrect. Character counts are not a substitute for the API’s usage fields.",
+        "D": "Incorrect. A `ping` is a keepalive event, not the source of usage totals."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0117",
+      "correctAnswer": "B",
+      "explanation": "Tool-use streaming sends partial JSON strings in `input_json_delta` events. The documentation recommends accumulating those fragments and parsing the JSON when the corresponding content block completes, or using SDK streaming helpers.",
+      "optionRationales": {
+        "A": "Incorrect. Individual fragments may be incomplete JSON and should not trigger premature tool execution.",
+        "B": "Correct. Buffer the partial JSON for that block and parse after `content_block_stop`.",
+        "C": "Incorrect. Tool-use input arrives through `input_json_delta`, not `text_delta`.",
+        "D": "Incorrect. The start event can contain an incomplete input object; it is not the final parsed input."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0118",
+      "correctAnswer": "C",
+      "explanation": "Anthropic’s streaming documentation states that new event types may be added and clients should handle unknown types gracefully. Unknown events should not be misrepresented as user text or as terminal completion.",
+      "optionRationales": {
+        "A": "Incorrect. The versioning policy permits new event types; hard failure on every unknown event is brittle.",
+        "B": "Incorrect. Not every event contains user-visible text; raw event data should not be appended to the transcript.",
+        "C": "Correct. Preserve forward compatibility by tolerating unknown types while still processing recognized events safely.",
+        "D": "Incorrect. An unknown event is not evidence that the response has reached `message_stop`."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0119",
+      "correctAnswer": "D",
+      "explanation": "Streaming event streams may contain `ping` keepalives. They are transport/progress signals, not generated text or message completion; the UI should not append them to the user-visible transcript.",
+      "optionRationales": {
+        "A": "Incorrect. A keepalive is not content authored by Claude.",
+        "B": "Incorrect. The stop reason arrives in message-level delta data, not a ping.",
+        "C": "Incorrect. A ping does not close the message or invalidate subsequent content.",
+        "D": "Correct. Treat ping as a keepalive and keep it out of the transcript."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0120",
+      "correctAnswer": [
+        "C",
+        "D"
+      ],
+      "explanation": "A `content_block_delta` is a wrapper for different delta types. Text blocks use `text_delta`; tool-use inputs use `input_json_delta` partial strings. The consumer must branch on delta type and assemble each block independently.",
+      "optionRationales": {
+        "A": "Incorrect. Tool-input and thinking deltas are not user-visible text and have different semantics.",
+        "B": "Incorrect. Tool-input fragments may be partial and are not necessarily valid JSON individually.",
+        "C": "Correct. The `text_delta` payload carries incremental text for its content block.",
+        "D": "Correct. Tool input arrives as partial JSON and should be accumulated until the block completes."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "streaming"
+      ]
+    },
+    {
+      "questionId": "exam-0121",
+      "correctAnswer": "A",
+      "explanation": "Anthropic requires `citations.enabled=true` on each document block when citations are used. A single request cannot mix documents with citations enabled and documents without citations enabled.",
+      "optionRationales": {
+        "A": "Correct. The setting must be enabled for every document in the request.",
+        "B": "Incorrect. Citation enablement is not inherited backward from the last document.",
+        "C": "Incorrect. The citations setting belongs on each document block, not only at the request root.",
+        "D": "Incorrect. Documents do not implicitly inherit citation enablement from another block."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0122",
+      "correctAnswer": "B",
+      "explanation": "PDF citation page numbers are 1-indexed and their end page is exclusive. A range starting at page 2 and ending at page 4 therefore refers to pages 2 and 3.",
+      "optionRationales": {
+        "A": "Incorrect. PDF page numbering is 1-indexed, not zero-indexed, and the end is exclusive.",
+        "B": "Correct. Page numbers begin at 1 and the end page is exclusive.",
+        "C": "Incorrect. Character offsets are used for plain-text citations, not PDF pages.",
+        "D": "Incorrect. The end-exclusive rule is right, but PDF page numbers are not zero-indexed."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0123",
+      "correctAnswer": "C",
+      "explanation": "Plain-text citation indices are zero-based character offsets with an exclusive end index. The renderer should use the range as a half-open interval, not as page numbers or token counts.",
+      "optionRationales": {
+        "A": "Incorrect. Character indices are zero-based and the end index is exclusive.",
+        "B": "Incorrect. PDF citations use page-number ranges; plain-text citations use character offsets.",
+        "C": "Correct. Use zero-based character offsets and exclude the end index.",
+        "D": "Incorrect. The API reports character positions, not token counts or range lengths."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0124",
+      "correctAnswer": "D",
+      "explanation": "Document indices identify the source document among all document content blocks in the original request and are zero-indexed across the request, including across messages.",
+      "optionRationales": {
+        "A": "Incorrect. A document index is not a PDF page number and is zero-based.",
+        "B": "Incorrect. A custom-content block index is a different citation coordinate.",
+        "C": "Incorrect. The index is not a message index.",
+        "D": "Correct. `document_index: 2` selects the third document content block in request order."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0125",
+      "correctAnswer": [
+        "A",
+        "B"
+      ],
+      "explanation": "The citations guide distinguishes source content from metadata: text inside `source` can be cited, while `title` and `context` are passed to the model but are not themselves citable. Put evidence in the source content when it must support a citation.",
+      "optionRationales": {
+        "A": "Correct. The document source content is the citable evidence.",
+        "B": "Correct. Title and context are explanatory metadata passed to the model, not citable text.",
+        "C": "Incorrect. A title does not become a citable sentence merely because it labels the source.",
+        "D": "Incorrect. Context is not appended to source content or assigned citable character offsets."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0126",
+      "correctAnswer": "A",
+      "explanation": "The citations documentation states that Claude can cite text but not images. A scanned PDF with no extractable text therefore cannot support image-region citations; the application must provide textual evidence if citations are required.",
+      "optionRationales": {
+        "A": "Correct. Image content is not citable; provide extractable text or a separate text representation as evidence.",
+        "B": "Incorrect. Changing index numbering does not make an image citable.",
+        "C": "Incorrect. Enabling citations does not make image regions citable or guarantee OCR extraction.",
+        "D": "Incorrect. A title is metadata, not citable source evidence."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0127",
+      "correctAnswer": "B",
+      "explanation": "JSON outputs and strict tool use address different contracts. `output_config.format` controls the assistant response format, while `strict: true` enforces the schema for tool names and input parameters.",
+      "optionRationales": {
+        "A": "Incorrect. This reverses the two responsibilities.",
+        "B": "Correct. JSON output format constrains what Claude returns; strict tool use validates how Claude calls a tool.",
+        "C": "Incorrect. Tool choice selects tool-use behavior; max_tokens limits output length and does not enforce schema properties.",
+        "D": "Incorrect. Citations and tool selection do not substitute for JSON output formatting."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0128",
+      "correctAnswer": "C",
+      "explanation": "Anthropic lists `oneOf` among unsupported JSON Schema features and recommends `anyOf` instead. Replacing the keyword is necessary, but the resulting schema must still follow the remaining supported-feature restrictions.",
+      "optionRationales": {
+        "A": "Incorrect. `strict: true` is for tool schemas and does not make unsupported `oneOf` valid in a structured-output schema.",
+        "B": "Incorrect. Nesting the unsupported keyword does not make it supported.",
+        "C": "Correct. The documented schema subset supports `anyOf` in supported positions and specifically lists `oneOf` as unsupported.",
+        "D": "Incorrect. `tool_choice` controls tool selection, not validation of the assistant’s final response schema."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0129",
+      "correctAnswer": "D",
+      "explanation": "Anthropic explicitly lists citations as incompatible with JSON outputs. Citation blocks are interleaved with text, which conflicts with the strict JSON response format; the API returns HTTP 400 when citations are enabled with `output_config.format`.",
+      "optionRationales": {
+        "A": "Incorrect. Strict tool use is compatible with normal user messages and JSON output.",
+        "B": "Incorrect. Token counting compatibility is separate from this Messages API request error.",
+        "C": "Incorrect. The documented incompatibility is structural, not an output-token threshold.",
+        "D": "Correct. Citations cannot be combined with `output_config.format` in the same request."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs",
+        "citations"
+      ]
+    },
+    {
+      "questionId": "exam-0130",
+      "correctAnswer": [
+        "A",
+        "C"
+      ],
+      "explanation": "Anthropic documents an explicit maximum of 20 strict tools per request and 24 optional parameters in total across all strict tool schemas and JSON output schemas. Non-strict tools do not count toward the strict-tool limit. `max_tokens` does not change the grammar limits.",
+      "optionRationales": {
+        "A": "Correct. The documented strict-tools-per-request limit is 20; non-strict tools are excluded from that count.",
+        "B": "Incorrect. The optional-parameter ceiling is a combined request-level total, not a separate allowance for each tool.",
+        "C": "Correct. The 24 optional parameters are counted across all strict tool schemas and the JSON output schema in the request.",
+        "D": "Incorrect. `max_tokens` controls generated output length and does not raise compiled grammar limits."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0131",
+      "correctAnswer": "A",
+      "explanation": "Structured outputs require `additionalProperties: false` for objects and do not support arbitrary-key maps. Anthropic recommends representing an unknown-key map as an array of objects containing explicit `key` and `value` fields.",
+      "optionRationales": {
+        "A": "Correct. A key/value array makes each dynamic key an explicit data value within a supported schema.",
+        "B": "Incorrect. `additionalProperties: true` is unsupported for structured outputs.",
+        "C": "Incorrect. Recursive schemas are unsupported and do not solve arbitrary object keys.",
+        "D": "Incorrect. Removing the schema discards the requested machine-readable contract rather than redesigning it."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0132",
+      "correctAnswer": "B",
+      "explanation": "Anthropic’s structured-output documentation explains that SDK helpers can remove unsupported constraints such as `minimum` from the schema sent to the API, add them to field descriptions, and validate the result against the original schema afterward. The application-side validation remains important.",
+      "optionRationales": {
+        "A": "Incorrect. Numeric constraints such as `minimum` and `maximum` are not supported directly by the structured-output schema grammar.",
+        "B": "Correct. The helper simplifies the transmitted schema and can re-validate the original constraints after receiving the response.",
+        "C": "Incorrect. The documented helper validation step checks the returned data against the original schema when it validates responses.",
+        "D": "Incorrect. `tool_choice` selects tool-use behavior and does not enforce JSON Schema numeric constraints."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0133",
+      "correctAnswer": "C",
+      "explanation": "Structured outputs use compiled grammar artifacts. The first request for a schema can have additional compilation latency; compiled grammars are cached for 24 hours from last use, improving subsequent requests.",
+      "optionRationales": {
+        "A": "Incorrect. The documented latency comes from grammar compilation, not a required retry sequence.",
+        "B": "Incorrect. Application source download is not part of the structured-output request path.",
+        "C": "Correct. The first-use grammar compilation and 24-hour cache explain the warm/cold latency difference.",
+        "D": "Incorrect. This is not an organization-wide permanent prompt-cache setting."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0134",
+      "correctAnswer": "D",
+      "explanation": "The structured-output documentation lists numeric constraints and string length constraints among unsupported JSON Schema features; unsupported features can produce HTTP 400. Preserve the business rules with application-side validation instead of relying on unsupported server grammar keywords.",
+      "optionRationales": {
+        "A": "Incorrect. Descriptions alone do not enforce the business constraints deterministically.",
+        "B": "Incorrect. An unrestricted schema removes the contract and still requires defensive validation.",
+        "C": "Incorrect. Increasing the output budget does not make unsupported schema keywords valid.",
+        "D": "Correct. Use the supported schema subset and validate the original business constraints in application code."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "structured-outputs"
+      ]
+    },
+    {
+      "questionId": "exam-0135",
+      "correctAnswer": [
+        "A",
+        "D"
+      ],
+      "explanation": "Files API uploads are immutable: the content cannot be modified or renamed after upload, so changes require a new upload and deletion of the old file. Deleted files cannot be recovered, so the application must preserve any source copy it still needs.",
+      "optionRationales": {
+        "A": "Correct. The API does not support editing or renaming an uploaded file; upload a new object to change its contents.",
+        "B": "Incorrect. Deleted Files API resources cannot be recovered by reusing the old identifier.",
+        "C": "Incorrect. A new upload receives its own file ID; existing references are not automatically rewritten.",
+        "D": "Correct. Deletion is irreversible, so retain a source copy when future recovery is required."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0136",
+      "correctAnswer": "A",
+      "explanation": "The Files API documentation distinguishes user uploads from generated outputs: uploaded files have `downloadable: false`, while files created by Skills or the code-execution tool can be downloaded. The application should retain its own original file when it needs a user-downloadable copy.",
+      "optionRationales": {
+        "A": "Correct. Uploaded source files cannot be downloaded back through this API; generated tool outputs can be.",
+        "B": "Incorrect. Citation configuration controls source citations and does not change file download permissions.",
+        "C": "Incorrect. A `file_id` is not a public download URL and does not make an uploaded file downloadable.",
+        "D": "Incorrect. Referencing the file as image content does not grant download access to the original upload."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0137",
+      "correctAnswer": "B",
+      "explanation": "The Files API accepts `expires_in_seconds` values from 3,600 seconds (one hour) through 7,776,000 seconds (90 days). Thirty days is 2,592,000 seconds, which falls within that range.",
+      "optionRationales": {
+        "A": "Incorrect. 1,800 seconds is below the documented one-hour minimum.",
+        "B": "Correct. 2,592,000 seconds equals 30 days and is within the supported one-hour-to-90-day range.",
+        "C": "Incorrect. 8,640,000 seconds is 100 days, above the documented 90-day maximum.",
+        "D": "Incorrect. Zero is below the supported minimum and does not select a 30-day default."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api",
+        "files-api-api-reference"
+      ]
+    },
+    {
+      "questionId": "exam-0138",
+      "correctAnswer": "C",
+      "explanation": "The Files API type table maps supported image MIME types such as JPEG to an `image` content block. A file type/content-block mismatch produces an invalid file type error; the request must use the correct block type.",
+      "optionRationales": {
+        "A": "Incorrect. A JPEG is supported as image content; converting it to text is not required for image analysis.",
+        "B": "Incorrect. Renaming a JPEG does not convert it into a PDF or make it valid in a document block.",
+        "C": "Correct. Use an `image` block for the supported JPEG image file.",
+        "D": "Incorrect. `container_upload` is for code-execution inputs, not the normal image-understanding path."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "files-api"
+      ]
+    },
+    {
+      "questionId": "exam-0139",
+      "correctAnswer": "B",
+      "explanation": "Claude Code documents that managed settings delivered by MDM or the claude.ai console reach a running session on a schedule rather than immediately on save. Some keys are read only at session start, so administrators should consult the delivery/apply behavior for the source and key, then verify the active source with `/status`.",
+      "optionRationales": {
+        "A": "Incorrect. The documentation explicitly says managed settings delivered by MDM or the console reach running sessions on a schedule rather than on save.",
+        "B": "Correct. Managed-setting propagation to running sessions follows the documented delivery schedule.",
+        "C": "Incorrect. Managed settings are an organization-controlled scope, not limited to committed project settings.",
+        "D": "Incorrect. The documentation does not require reinstalling Claude Code for ordinary managed-setting updates."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "code-settings"
+      ]
+    },
+    {
+      "questionId": "exam-0140",
+      "correctAnswer": [
+        "B",
+        "C"
+      ],
+      "explanation": "Claude Code distinguishes local managed policy from cloud-session policy. Managed settings deployed through a managed-settings file or MDM apply on organization-managed developer machines. Only server-managed settings delivered from the claude.ai console reach cloud sessions; ordinary user and local project settings do not.",
+      "optionRationales": {
+        "A": "Incorrect. User settings are machine-local and do not reach cloud sessions or other developers.",
+        "B": "Correct. Managed settings files or MDM policies are the organization-managed channel for local developer machines.",
+        "C": "Correct. The settings documentation identifies server-managed settings from the claude.ai console as the managed-settings channel that reaches cloud sessions.",
+        "D": "Incorrect. Project-local settings stay on the originating machine and are not copied into a cloud clone."
+      },
+      "sourceIds": [
+        "exam-guide-v1-1",
+        "code-settings"
+      ]
+    }
+  ]
+}

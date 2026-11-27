@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0127",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "92658f21f2e3432406b5d85ceb75927a39cd432f67c01313bea5f205fb489257",
+  "revisedRecordSha256": "74187141142230fa9f510e4746e74c16bc9d1c81a39478f4695b0027a973b40c",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/structured-output-defensive-parsing",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "B",
+    "answerKeyAfter": "B",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+    }
+  ],
+  "before": {
+    "id": "exam-0127",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns schema-first design. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "B",
+        "text": "For structured outputs or tools, design the data contract before relying on free-form text parsing."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Treat API integration failures as prompt-quality problems."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The best answer is “For structured outputs or tools, design the data contract before relying on free-form text parsing.”. Schema-based contracts reduce parsing ambiguity. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0127",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0127",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "structured-output-defensive-parsing",
+    "type": "single-choice",
+    "prompt": "An application needs Claude to return a JSON object to its caller and also needs a strict schema for the arguments of a function tool. Which parameter responsibility is correct? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use `strict: true` on the tool to force the final assistant response into JSON, and use `output_config.format` to validate tool arguments."
+      },
+      {
+        "id": "B",
+        "text": "Use `output_config.format` to constrain the final response format, and `strict: true` on the tool to enforce the tool-input schema."
+      },
+      {
+        "id": "C",
+        "text": "Use `tool_choice` for JSON response validation and `max_tokens` to enforce required tool properties."
+      },
+      {
+        "id": "D",
+        "text": "Use `citations.enabled` for final-response JSON and `strict: true` only to select which tool runs."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "JSON outputs and strict tool use address different contracts. `output_config.format` controls the assistant response format, while `strict: true` enforces the schema for tool names and input parameters.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0127",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. This reverses the two responsibilities.",
+      "B": "Correct. JSON output format constrains what Claude returns; strict tool use validates how Claude calls a tool.",
+      "C": "Incorrect. Tool choice selects tool-use behavior; max_tokens limits output length and does not enforce schema properties.",
+      "D": "Incorrect. Citations and tool selection do not substitute for JSON output formatting."
+    }
+  },
+  "verifiedClaim": "output_config.format constrains final assistant response; strict true constrains tool name/input schema."
+}

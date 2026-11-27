@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "questionId": "exam-0134",
+  "batch": "E05",
+  "repairDate": "2026-11-27",
+  "baselineRecordSha256": "268126113b470f861dd5832595261be5ac93854449226ed5d2ed2a46ab98df3b",
+  "revisedRecordSha256": "f81df2184b90a60401ced5779c9a4f43a61b44bed9157dc12309dd2d6a7c4bc2",
+  "firstPassDisposition": "rewritten-during-E05-integrated-first-pass",
+  "postRevisionIndependentVerification": {
+    "status": "PENDING",
+    "reviewer": "not yet assigned",
+    "mockEligible": false
+  },
+  "changeSummary": {
+    "objectiveBefore": "applications-integration/messages-api-mechanics",
+    "objectiveAfter": "prompt-context-engineering/structured-output-defensive-parsing",
+    "promptChanged": true,
+    "allOptionsRewritten": true,
+    "answerKeyBefore": "D",
+    "answerKeyAfter": "D",
+    "explanationRewritten": true,
+    "sourceIdsBefore": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "sourceIdsAfter": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "optionRationalesAdded": true,
+    "workingRevision": "r1"
+  },
+  "initialAssessment": {
+    "technicalClaim": "Original item was a generic statement; replacement claim verified against the linked current official documentation.",
+    "objectiveAlignment": "Remapped to the precise December guide skill for the behavior under test.",
+    "answerKey": "Rebuilt from the revised scenario and source evidence; does not inherit the original key.",
+    "distractors": "All four options rewritten as related implementation choices or plausible misconceptions.",
+    "explanation": "Rewritten to explain the keyed decision and the discriminating technical distinction.",
+    "duplicateReview": "Compared against E01–E04 revised questions; distinct scenario/competency retained."
+  },
+  "sourceEvidence": [
+    {
+      "sourceId": "exam-guide-v1-1",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "relevantSections": "Exam Guide v1.1, Domain 2: Applications and Integration; Integration Resilience and Configuration/SDLC Integration."
+    },
+    {
+      "sourceId": "structured-outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "relevantSections": "Structured outputs: format and strict tool use; JSON Schema limitations; grammar explicit limits; cache behavior; feature compatibility."
+    }
+  ],
+  "before": {
+    "id": "exam-0134",
+    "topicId": "applications-integration",
+    "sectionId": "messages-api-mechanics",
+    "type": "single-choice",
+    "prompt": "A developer is choosing an application design for Claude. The requirement specifically concerns server-tool boundary. Which design decision BEST matches the official guidance. Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat API integration failures as prompt-quality problems."
+      },
+      {
+        "id": "B",
+        "text": "Use synchronous requests even when the workload is explicitly latency-tolerant and high-volume."
+      },
+      {
+        "id": "C",
+        "text": "Ignore stop_reason and assume every successful response ended naturally."
+      },
+      {
+        "id": "D",
+        "text": "Server tools execute on the service side rather than in the application process."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The best answer is “Server tools execute on the service side rather than in the application process.”. The integration consumes the resulting server-tool response. The scenario is testing that specific documented behavior; the remaining options are incorrect alternatives for the stated requirement. The linked source is the official material used to validate the behavior.",
+    "difficulty": "intermediate",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0134",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "tool-use-loop"
+    ],
+    "selectCount": 1
+  },
+  "after": {
+    "id": "exam-0134",
+    "topicId": "prompt-context-engineering",
+    "sectionId": "structured-output-defensive-parsing",
+    "type": "single-choice",
+    "prompt": "A team submits an `output_config.format` schema with `minimum`, `maximum`, and `maxLength` constraints and receives HTTP 400. The application must still enforce those business limits. What is the sound correction? Select 1 response.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the constraints into the tool description and assume the model will always obey them without validation."
+      },
+      {
+        "id": "B",
+        "text": "Replace the schema with an unrestricted object and accept any response as valid."
+      },
+      {
+        "id": "C",
+        "text": "Keep the unsupported keywords and increase `max_tokens` until the server accepts the schema."
+      },
+      {
+        "id": "D",
+        "text": "Use supported schema features for generation and enforce unsupported numeric/string limits with application-side validation."
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The structured-output documentation lists numeric constraints and string length constraints among unsupported JSON Schema features; unsupported features can produce HTTP 400. Preserve the business rules with application-side validation instead of relying on unsupported server grammar keywords.",
+    "difficulty": "advanced",
+    "purpose": "exam-practice",
+    "mockEligible": false,
+    "reviewStatus": "legacy-provisional",
+    "legacyQuestionId": "exam-0134",
+    "sourceIds": [
+      "exam-guide-v1-1",
+      "structured-outputs"
+    ],
+    "selectCount": 1,
+    "optionRationales": {
+      "A": "Incorrect. Descriptions alone do not enforce the business constraints deterministically.",
+      "B": "Incorrect. An unrestricted schema removes the contract and still requires defensive validation.",
+      "C": "Incorrect. Increasing the output budget does not make unsupported schema keywords valid.",
+      "D": "Correct. Use the supported schema subset and validate the original business constraints in application code."
+    }
+  },
+  "verifiedClaim": "Unsupported numeric and string-length schema constraints should be enforced by application-side validation."
+}
