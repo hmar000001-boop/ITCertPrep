@@ -1,4 +1,4 @@
-import { allocateQuestionQuotas, scoreSummary, shuffleQuestions, isCorrect, selectWeightedMockQuestions } from './quizService';
+import { allocateQuestionQuotas, scoreSummary, shuffleQuestions, isCorrect, selectWeightedMockQuestions, selectMockQuestions } from './quizService';
 import type { DbQuestion, Answer } from '../../types/content';
 
 const question = (id: string, correctAnswer: Answer, topicId = 'topic', purpose: DbQuestion['purpose'] = 'exam-practice'): DbQuestion => ({
@@ -6,7 +6,7 @@ const question = (id: string, correctAnswer: Answer, topicId = 'topic', purpose:
   type: Array.isArray(correctAnswer) ? 'multiple-response' : typeof correctAnswer === 'boolean' ? 'true-false' : 'single-choice',
   prompt: `Question ${id}`, options: [], correctAnswer, explanation: 'Explanation', difficulty: 'beginner',
   purpose, selectCount: Array.isArray(correctAnswer) ? correctAnswer.length : 1,
-  sourceRefs: [], optionRationales: {},
+  sourceRefs: [], optionRationales: {}, mockEligible: purpose === 'exam-practice', reviewStatus: 'test-reviewed',
 });
 
 describe('quiz service', () => {
@@ -72,6 +72,56 @@ describe('quiz service', () => {
     expect(selected).toHaveLength(70);
     expect(selected.some(item => item.purpose === 'knowledge-check')).toBe(false);
   });
+  it('respects mock eligibility while keeping provisional legacy questions out of timed exams', () => {
+    const weights = [{ id: 'd1', weightPercent: 50 }, { id: 'd2', weightPercent: 50 }];
+    const approved = [...Array.from({ length: 4 }, (_, index) => question(`a${index}`, 'A', 'd1')), ...Array.from({ length: 4 }, (_, index) => question(`b${index}`, 'A', 'd2'))];
+    const provisional = question('legacy', 'A', 'd1'); provisional.mockEligible = false;
+    const selected = selectMockQuestions([...approved, provisional], weights, 4, 'domain-weighted', () => 0);
+    expect(selected).toHaveLength(4);
+    expect(selected.some(item => item.id === 'legacy')).toBe(false);
+  });
+  it('supports configurable balanced mock profiles for collections without blueprint weights', () => {
+    const bank = [...Array.from({ length: 6 }, (_, index) => question(`a${index}`, 'A', 'd1')), ...Array.from({ length: 6 }, (_, index) => question(`b${index}`, 'B', 'd2'))];
+    const selected = selectMockQuestions(bank, [], 8, 'balanced', () => 0);
+    expect(selected).toHaveLength(8);
+    expect(selected.filter(item => item.topicId === 'd1')).toHaveLength(4);
+    expect(selected.filter(item => item.topicId === 'd2')).toHaveLength(4);
+  });
+
+  it('builds two non-overlapping CCDV-F forms from the December-approved pool', () => {
+    const weights = [
+      { id: 'agents-workflows', weightPercent: 17 },
+      { id: 'applications-integration', weightPercent: 20 },
+      { id: 'claude-code', weightPercent: 8 },
+      { id: 'eval-testing-debugging', weightPercent: 10 },
+      { id: 'model-selection-optimization', weightPercent: 12 },
+      { id: 'prompt-context-engineering', weightPercent: 15 },
+      { id: 'security-safety', weightPercent: 8 },
+      { id: 'tools-mcp', weightPercent: 10 },
+    ];
+    const requiredPerDomain = [24, 28, 12, 14, 16, 20, 12, 14];
+    const domains = weights.map((weight, domainIndex) => Array.from(
+      { length: requiredPerDomain[domainIndex] },
+      (_, index) => question(`${weight.id}-${index}`, 'A', weight.id),
+    )).flat();
+    const first = selectMockQuestions(domains, weights, 70, 'domain-weighted', () => 0.37, new Map());
+    const exposure = new Map(first.map(item => [item.id, 1]));
+    const second = selectMockQuestions(domains, weights, 70, 'domain-weighted', () => 0.61, exposure);
+    expect(first).toHaveLength(70);
+    expect(second).toHaveLength(70);
+    expect(new Set([...first, ...second].map(item => item.id)).size).toBe(140);
+    expect(weights.map(weight => first.filter(item => item.topicId === weight.id).length)).toEqual([12, 14, 6, 7, 8, 10, 6, 7]);
+  });
+
+  it('supports collection-specific mock lengths instead of a hardcoded 70-item form', () => {
+    const bank = [...Array.from({ length: 24 }, (_, index) => question(`x${index}`, 'A', 'domain-x')),
+      ...Array.from({ length: 24 }, (_, index) => question(`y${index}`, 'B', 'domain-y'))];
+    const short = selectMockQuestions(bank, [], 12, 'balanced', () => 0.3);
+    const medium = selectMockQuestions(bank, [], 30, 'balanced', () => 0.7);
+    expect(short).toHaveLength(12);
+    expect(medium).toHaveLength(30);
+  });
+
   it('rejects a bank that cannot fill all mock questions', () => {
     expect(() => selectWeightedMockQuestions([question('one', 'A')], [{ id: 'topic', weightPercent: 100 }], 70)).toThrow('required for this mock exam');
   });

@@ -30,11 +30,13 @@ jobs:
       - name: Install dependencies (generate lockfile on first run)
         run: |
           if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps
           fi
-          npm ci --no-audit --no-fund
+          npm ci --no-audit --no-fund --strict-peer-deps
       - name: Validate Expo configuration and dependencies
-        run: npm run doctor
+        run: |
+          npm run doctor
+          npx expo install --check
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

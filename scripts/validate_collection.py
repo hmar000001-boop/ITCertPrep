@@ -151,7 +151,7 @@ def validate(path: Path) -> dict:
     # comparing them as raw strings would produce false positives.
     exam_prompts = [
         (q.get("id", ""), re.sub(r"\s+", " ", q.get("prompt", "").strip().lower()))
-        for q in questions if q.get("purpose") == "exam-practice"
+        for q in questions if q.get("purpose") == "exam-practice" and q.get("mockEligible") is True
     ]
     for index, (left_id, left_prompt) in enumerate(exam_prompts):
         for right_id, right_prompt in exam_prompts[index + 1:]:
@@ -207,8 +207,12 @@ def validate(path: Path) -> dict:
             if len(prompt.split()) < 16:
                 errors.append(f"{item}: scenario stem is too short")
         rationales = question.get("optionRationales", {})
-        if set(rationales) != option_ids or any(not isinstance(v, str) or not v.strip() for v in rationales.values()):
-            errors.append(f"{item}: one rationale is required for every option")
+        if question.get('mockEligible') and (set(rationales) != option_ids or any(not isinstance(v, str) or not v.strip() for v in rationales.values())):
+            errors.append(f"{item}: mock-eligible questions require one rationale for every option")
+        if not isinstance(question.get('mockEligible'), bool):
+            errors.append(f"{item}: mockEligible must be an explicit boolean")
+        if question.get('mockEligible') and question.get('reviewStatus') == 'legacy-provisional':
+            errors.append(f"{item}: provisional legacy question cannot be mock-eligible")
         source_ids = question.get("sourceIds", [])
         if not source_ids or any(source_id not in sources for source_id in source_ids):
             errors.append(f"{item}: missing or unresolved source references")
@@ -217,20 +221,23 @@ def validate(path: Path) -> dict:
 
     if any("November 2026" in str(source.get("version", "")) or source.get("id") == "exam-guide-legacy" for source in sources.values()):
         errors.append("legacy November blueprint references must not appear in the December-targeted collection")
-    if purpose_counts["exam-practice"] != 140:
-        errors.append(f"expected 140 exam-practice questions to support two blueprint-sized forms; found {purpose_counts['exam-practice']}")
-    if purpose_counts["knowledge-check"] != 24:
-        errors.append(f"expected one objective-level knowledge check for each of 24 objectives; found {purpose_counts['knowledge-check']}")
+    mock_eligible_count = sum(1 for q in questions if q.get('mockEligible') is True)
+    if mock_eligible_count != 140:
+        errors.append(f"expected 140 mock-eligible December exam items to support two blueprint-sized forms; found {mock_eligible_count}")
+    if purpose_counts["exam-practice"] < 400:
+        errors.append(f"expected the retained legacy exam-practice bank plus December additions; found {purpose_counts['exam-practice']}")
+    if purpose_counts["knowledge-check"] < 900:
+        errors.append(f"expected the retained legacy knowledge-check bank plus objective lessons; found {purpose_counts['knowledge-check']}")
     # Avoid positional answer-pattern leakage in the single-choice banks.
     for label in ("A", "B", "C", "D"):
         count = exam_single_choice_positions[label]
-        if count < 25 or count > 30:
+        if count < 80 or count > 105:
             errors.append(f"exam single-choice correct-position balance out of bounds for {label}: {count}")
         learn_count = learning_choice_positions[label]
-        if learn_count < 4 or learn_count > 8:
+        if learn_count < 210 or learn_count > 255:
             errors.append(f"knowledge-check correct-position balance out of bounds for {label}: {learn_count}")
     for label in ("A", "B", "C", "D"):
-        if multi_choice_positions[label] < 12 or multi_choice_positions[label] > 16:
+        if multi_choice_positions[label] < 35 or multi_choice_positions[label] > 55:
             errors.append(f"multiple-response selected-position balance out of bounds for {label}: {multi_choice_positions[label]}")
     for key in sections:
         objective_questions = [q for q in questions if (q.get("topicId"), q.get("sectionId")) == key]
@@ -242,13 +249,13 @@ def validate(path: Path) -> dict:
               "eval-testing-debugging": 7, "model-selection-optimization": 8,
               "prompt-context-engineering": 10, "security-safety": 6, "tools-mcp": 7}
     for domain_id, quota in quotas.items():
-        available = by_domain[domain_id]["exam-practice"]
+        available = sum(1 for q in questions if q.get('topicId') == domain_id and q.get('purpose') == 'exam-practice' and q.get('mockEligible') is True)
         if available < quota * 2:
             errors.append(f"domain {domain_id}: {available} questions cannot fill two mock quotas ({quota * 2} required)")
 
     if errors:
         raise SystemExit("Collection validation failed:\n- " + "\n- ".join(errors))
-    exam_questions = [q for q in questions if q.get("purpose") == "exam-practice"]
+    exam_questions = [q for q in questions if q.get("purpose") == "exam-practice" and q.get('mockEligible') is True]
     exam_lengths = [len(q.get("prompt", "").split()) for q in exam_questions]
     question_sources = sum(1 for q in questions if q.get("sourceIds"))
     return {
@@ -261,6 +268,9 @@ def validate(path: Path) -> dict:
         "examPractice": purpose_counts["exam-practice"],
         "knowledgeCheck": purpose_counts["knowledge-check"],
         "questionPoolSupportsTwoMockForms": True,
+        "mockEligibleItems": mock_eligible_count,
+        "legacyProvisionalItems": sum(1 for q in questions if q.get('reviewStatus') == 'legacy-provisional'),
+        "legacyQuestionPoolRetained": True,
         "knowledgeChecks": purpose_counts["knowledge-check"],
         "examTypes": {kind: type_counts[("exam-practice", kind)] for kind in ("single-choice", "multiple-response")},
         "answerPositionDistribution": {

@@ -1,0 +1,194 @@
+{
+  "legacyOriginalCount": 1246,
+  "legacyRetainedBeforeDedupe": 1220,
+  "legacyLearningDuplicatesRemoved": 26,
+  "exactDuplicatesRemovedAfterMerge": 1,
+  "curatedDecemberAdditions": 164,
+  "finalQuestionCount": 1383,
+  "purposeCounts": {
+    "exam-practice": 457,
+    "knowledge-check": 926
+  },
+  "typeCounts": {
+    "exam-practice/single-choice": 365,
+    "exam-practice/multiple-response": 92,
+    "knowledge-check/single-choice": 926
+  },
+  "domainCounts": {
+    "agents-workflows": 202,
+    "applications-integration": 407,
+    "claude-code": 56,
+    "eval-testing-debugging": 54,
+    "model-selection-optimization": 215,
+    "prompt-context-engineering": 159,
+    "security-safety": 132,
+    "tools-mcp": 158
+  },
+  "mockEligibleByDomain": {
+    "agents-workflows": 24,
+    "applications-integration": 28,
+    "claude-code": 12,
+    "eval-testing-debugging": 14,
+    "model-selection-optimization": 16,
+    "prompt-context-engineering": 20,
+    "security-safety": 12,
+    "tools-mcp": 14
+  },
+  "singleChoiceCorrectPositions": {
+    "exam-practice/A": 92,
+    "exam-practice/B": 91,
+    "exam-practice/C": 91,
+    "exam-practice/D": 91,
+    "knowledge-check/A": 232,
+    "knowledge-check/B": 232,
+    "knowledge-check/C": 231,
+    "knowledge-check/D": 231
+  },
+  "multipleResponsePositionCounts": {
+    "A": 47,
+    "B": 46,
+    "C": 46,
+    "D": 45
+  },
+  "sourceCount": 53,
+  "legacyLearningDuplicateDetails": [
+    {
+      "removed": "learn-0383",
+      "kept": "learn-0339",
+      "prompt": "Which statement is correct about prompt versioning?"
+    },
+    {
+      "removed": "learn-0384",
+      "kept": "learn-0340",
+      "prompt": "A developer is reviewing the concept \"prompt versioning\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0385",
+      "kept": "learn-0327",
+      "prompt": "Which statement is correct about plugin dependencies?"
+    },
+    {
+      "removed": "learn-0386",
+      "kept": "learn-0328",
+      "prompt": "A developer is reviewing the concept \"plugin dependencies\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0431",
+      "kept": "learn-0411",
+      "prompt": "Which statement is correct about agent memory?"
+    },
+    {
+      "removed": "learn-0432",
+      "kept": "learn-0412",
+      "prompt": "A developer is reviewing the concept \"agent memory\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0481",
+      "kept": "learn-0199",
+      "prompt": "Which statement is correct about adaptive thinking?"
+    },
+    {
+      "removed": "learn-0482",
+      "kept": "learn-0200",
+      "prompt": "A developer is reviewing the concept \"adaptive thinking\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0557",
+      "kept": "learn-0517",
+      "prompt": "Which statement is correct about WebSocket distinction?"
+    },
+    {
+      "removed": "learn-0558",
+      "kept": "learn-0518",
+      "prompt": "A developer is reviewing the concept \"WebSocket distinction\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0571",
+      "kept": "learn-0341",
+      "prompt": "Which statement is correct about model pinning?"
+    },
+    {
+      "removed": "learn-0572",
+      "kept": "learn-0342",
+      "prompt": "A developer is reviewing the concept \"model pinning\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0593",
+      "kept": "learn-0211",
+      "prompt": "Which statement is correct about batch discount?"
+    },
+    {
+      "removed": "learn-0594",
+      "kept": "learn-0212",
+      "prompt": "A developer is reviewing the concept \"batch discount\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0621",
+      "kept": "learn-0491",
+      "prompt": "Which statement is correct about context rot?"
+    },
+    {
+      "removed": "learn-0622",
+      "kept": "learn-0492",
+      "prompt": "A developer is reviewing the concept \"context rot\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0631",
+      "kept": "learn-0013",
+      "prompt": "Which statement is correct about context isolation?"
+    },
+    {
+      "removed": "learn-0632",
+      "kept": "learn-0014",
+      "prompt": "A developer is reviewing the concept \"context isolation\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0761",
+      "kept": "learn-0753",
+      "prompt": "Which statement is correct about least privilege?"
+    },
+    {
+      "removed": "learn-0762",
+      "kept": "learn-0754",
+      "prompt": "A developer is reviewing the concept \"least privilege\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0833",
+      "kept": "learn-0121",
+      "prompt": "Which statement is correct about parallel tool calls?"
+    },
+    {
+      "removed": "learn-0834",
+      "kept": "learn-0122",
+      "prompt": "A developer is reviewing the concept \"parallel tool calls\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0891",
+      "kept": "learn-0405",
+      "prompt": "Which statement is correct about Skills?"
+    },
+    {
+      "removed": "learn-0892",
+      "kept": "learn-0406",
+      "prompt": "A developer is reviewing the concept \"Skills\". Which statement should be used as the factual basis for the design? "
+    },
+    {
+      "removed": "learn-0927",
+      "kept": "learn-0545",
+      "prompt": "Which statement is correct about integration boundary?"
+    },
+    {
+      "removed": "learn-0928",
+      "kept": "learn-0546",
+      "prompt": "A developer is reviewing the concept \"integration boundary\". Which statement should be used as the factual basis for the design? "
+    }
+  ],
+  "exactDuplicateDetails": [
+    {
+      "removed": "exam-0291",
+      "kept": "exam-0287",
+      "prompt": "A developer is defining a new client-side tool for Claude and wants the model to know what it is for and what arguments it can generate. Which part of the tool contract is relevant. Select 1 response."
+    }
+  ],
+  "mockPoolDisclosure": "Only December objective-specific additions are mock-eligible. Legacy items are preserved for ordinary study/practice but marked provisional and excluded until each is reviewed."
+}

@@ -24,11 +24,12 @@ def test_fresh_schema_and_immutable_review() -> None:
     db.executescript(extract_create_schema())
 
     expected = {
-        "categories": {"blueprint_id", "blueprint_version", "effective_from", "blueprint_json"},
+        "categories": {"blueprint_id", "blueprint_version", "effective_from", "blueprint_json", "mock_exam_defaults_json"},
         "topics": {"sort_order", "weight_percent", "description"},
         "sections": {"lesson_json", "source_refs_json"},
-        "questions": {"purpose", "select_count", "option_rationales_json", "source_refs_json", "difficulty"},
-        "quiz_sessions": {"mode", "blueprint_version"},
+        "questions": {"purpose", "select_count", "option_rationales_json", "source_refs_json", "difficulty", "mock_eligible", "review_status"},
+        "quiz_sessions": {"mode", "blueprint_version", "profile_id", "profile_name", "duration_minutes", "started_at"},
+        "mock_exam_profiles": {"category_id", "question_count", "duration_minutes", "selection_strategy", "user_modified"},
         "quiz_session_answers": {"question_snapshot_json", "display_order"},
     }
     for table, required in expected.items():
@@ -42,8 +43,8 @@ def test_fresh_schema_and_immutable_review() -> None:
                ("domain", "cat", "Agents and Workflows", 1, 17, "Domain"))
     db.execute("INSERT INTO sections(topic_id,id,title,sort_order,description,lesson_json,source_refs_json) VALUES(?,?,?,?,?,?,?)",
                ("domain", "objective", "Architecture and Runtime Selection", 1, "Objective", "{}", "[]"))
-    db.execute("INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-               ("q1", "cat", "domain", "objective", "single-choice", "Prompt", '[{"id":"A","text":"A"}]', '"A"', "Reason", "intermediate", "exam-practice", 1, '{"A":"Reason"}', "[]"))
+    db.execute("INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json,mock_eligible,review_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+               ("q1", "cat", "domain", "objective", "single-choice", "Prompt", '[{"id":"A","text":"A"}]', '"A"', "Reason", "intermediate", "exam-practice", 1, '{"A":"Reason"}', "[]", 1, "december-blueprint-structured-review"))
     db.execute("INSERT INTO question_progress(question_id,attempts,correct_answers,bookmarked) VALUES('q1',3,2,1)")
     db.execute("INSERT INTO quiz_sessions(id,origin,total,correct,created_at,mode,blueprint_version) VALUES('session','mock:cat',1,1,'2026-11-27T00:00:00Z','mock','1.1')")
     snapshot = {
@@ -53,6 +54,10 @@ def test_fresh_schema_and_immutable_review() -> None:
     }
     db.execute("INSERT INTO quiz_session_answers(session_id,question_id,answer_json,is_correct,question_snapshot_json,display_order) VALUES(?,?,?,?,?,?)",
                ("session", "q1", '"A"', 1, json.dumps(snapshot), 0))
+    db.execute("INSERT INTO mock_exam_profiles(id,category_id,name,description,question_count,duration_minutes,selection_strategy,sort_order,is_default,user_modified,blueprint_version,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+               ("profile", "cat", "Full exam", "Default", 70, 120, "domain-weighted", 0, 1, 0, "1.1", "2026-11-27T00:00:00Z"))
+    profile = db.execute("SELECT question_count,duration_minutes,selection_strategy FROM mock_exam_profiles WHERE id='profile'").fetchone()
+    assert profile == (70, 120, "domain-weighted")
 
     # Removing/replacing the category may delete its live question rows. The
     # historical answer is intentionally linked only to its session and keeps
@@ -142,7 +147,59 @@ def test_v3_to_v4_migration_columns() -> None:
     db.close()
 
 
+def test_v4_to_v5_migration_preserves_data_and_adds_profiles() -> None:
+    db = sqlite3.connect(":memory:")
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript("""
+      CREATE TABLE categories(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,content_version INTEGER NOT NULL,blueprint_id TEXT,blueprint_version TEXT,effective_from TEXT,blueprint_json TEXT);
+      CREATE TABLE questions(id TEXT PRIMARY KEY NOT NULL,category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,purpose TEXT NOT NULL DEFAULT 'exam-practice');
+      CREATE TABLE quiz_sessions(id TEXT PRIMARY KEY NOT NULL,origin TEXT NOT NULL,total INTEGER NOT NULL,correct INTEGER NOT NULL,created_at TEXT NOT NULL,mode TEXT NOT NULL DEFAULT 'practice',blueprint_version TEXT);
+      INSERT INTO categories VALUES('cat','Collection',1,'X','1','2026-12-07','{}');
+      INSERT INTO questions VALUES('q','cat','exam-practice');
+      INSERT INTO quiz_sessions VALUES('s','mock:cat:profile',1,1,'now','mock','1');
+    """)
+    for sql in [
+        "ALTER TABLE categories ADD COLUMN mock_exam_defaults_json TEXT",
+        "ALTER TABLE questions ADD COLUMN mock_eligible INTEGER NOT NULL DEFAULT 1 CHECK(mock_eligible IN (0,1))",
+        "ALTER TABLE quiz_sessions ADD COLUMN profile_id TEXT",
+        "ALTER TABLE quiz_sessions ADD COLUMN profile_name TEXT",
+        "ALTER TABLE quiz_sessions ADD COLUMN duration_minutes INTEGER",
+        "ALTER TABLE quiz_sessions ADD COLUMN started_at TEXT",
+        """CREATE TABLE IF NOT EXISTS mock_exam_profiles (
+          id TEXT PRIMARY KEY NOT NULL, category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+          name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', question_count INTEGER NOT NULL CHECK(question_count > 0),
+          duration_minutes INTEGER NOT NULL CHECK(duration_minutes > 0),
+          selection_strategy TEXT NOT NULL DEFAULT 'balanced' CHECK(selection_strategy IN ('domain-weighted','balanced')),
+          sort_order INTEGER NOT NULL DEFAULT 0, is_default INTEGER NOT NULL DEFAULT 0 CHECK(is_default IN (0,1)),
+          user_modified INTEGER NOT NULL DEFAULT 0 CHECK(user_modified IN (0,1)), blueprint_version TEXT, updated_at TEXT NOT NULL
+        )""",
+        "CREATE INDEX IF NOT EXISTS idx_questions_mock_eligible ON questions(category_id,mock_eligible,purpose)",
+        "CREATE INDEX IF NOT EXISTS idx_mock_profiles_category ON mock_exam_profiles(category_id,sort_order,name)",
+    ]:
+        db.execute(sql)
+    assert db.execute("SELECT mock_eligible FROM questions WHERE id='q'").fetchone() == (1,)
+    db.execute("INSERT INTO mock_exam_profiles(id,category_id,name,question_count,duration_minutes,selection_strategy,updated_at) VALUES('p','cat','Default',70,120,'domain-weighted','now')")
+    assert db.execute("SELECT question_count,duration_minutes FROM mock_exam_profiles WHERE id='p'").fetchone() == (70,120)
+    assert db.execute("SELECT mode,blueprint_version FROM quiz_sessions WHERE id='s'").fetchone() == ('mock','1')
+    assert not db.execute("PRAGMA foreign_key_check").fetchall()
+    db.close()
+
+
+def test_v5_to_v6_migration_adds_review_status() -> None:
+    db = sqlite3.connect(":memory:")
+    db.executescript("""
+      CREATE TABLE questions(id TEXT PRIMARY KEY NOT NULL,prompt TEXT NOT NULL,mock_eligible INTEGER NOT NULL DEFAULT 1);
+      INSERT INTO questions VALUES('q','Legacy prompt',0);
+    """)
+    db.execute("ALTER TABLE questions ADD COLUMN review_status TEXT NOT NULL DEFAULT 'not-reviewed'")
+    row = db.execute("SELECT prompt,mock_eligible,review_status FROM questions WHERE id='q'").fetchone()
+    assert row == ("Legacy prompt", 0, "not-reviewed"), f"v5→v6 migration changed existing question data: {row}"
+    db.close()
+
+
 if __name__ == "__main__":
     test_fresh_schema_and_immutable_review()
     test_v3_to_v4_migration_columns()
-    print("SQLite schema v4 and v3→v4 migration smoke tests passed.")
+    test_v4_to_v5_migration_preserves_data_and_adds_profiles()
+    test_v5_to_v6_migration_adds_review_status()
+    print("SQLite schema v6 and v3→v4→v5→v6 migration smoke tests passed.")

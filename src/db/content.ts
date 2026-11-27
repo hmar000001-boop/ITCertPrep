@@ -69,14 +69,15 @@ export async function importContent(db: SQLiteDatabase): Promise<void> {
 async function upsertBundledCategory(db: SQLiteDatabase, content: CategoryContent): Promise<void> {
   await db.withTransactionAsync(async () => {
     await db.runAsync(
-      `INSERT INTO categories(id,title,content_version,blueprint_id,blueprint_version,effective_from,blueprint_json)
-       VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,content_version=excluded.content_version,
-       blueprint_id=excluded.blueprint_id,blueprint_version=excluded.blueprint_version,effective_from=excluded.effective_from,blueprint_json=excluded.blueprint_json`,
+      `INSERT INTO categories(id,title,content_version,blueprint_id,blueprint_version,effective_from,blueprint_json,mock_exam_defaults_json)
+       VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,content_version=excluded.content_version,
+       blueprint_id=excluded.blueprint_id,blueprint_version=excluded.blueprint_version,effective_from=excluded.effective_from,blueprint_json=excluded.blueprint_json,mock_exam_defaults_json=excluded.mock_exam_defaults_json`,
       content.category.id, content.category.title, content.category.contentVersion,
       content.category.blueprint?.examCode ?? null,
       content.category.blueprint?.guideVersion ?? null,
       content.category.blueprint?.effectiveFrom ?? null,
       content.category.blueprint ? JSON.stringify(content.category.blueprint) : null,
+      content.category.mockExamDefaults ? JSON.stringify(content.category.mockExamDefaults) : null,
     );
     const topicIds = content.topics.map(topic => topic.id);
     for (const topic of content.topics) {
@@ -111,12 +112,12 @@ async function upsertQuestion(db: SQLiteDatabase, content: CategoryContent, q: C
   const answerCount = Array.isArray(q.correctAnswer) ? q.correctAnswer.length : 1;
   const sourceRefs = sourceReferences(content, q.sourceIds, q.source);
   await db.runAsync(
-    `INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json)
-     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,topic_id=excluded.topic_id,section_id=excluded.section_id,type=excluded.type,prompt=excluded.prompt,options_json=excluded.options_json,correct_answer_json=excluded.correct_answer_json,explanation=excluded.explanation,difficulty=excluded.difficulty,purpose=excluded.purpose,select_count=excluded.select_count,option_rationales_json=excluded.option_rationales_json,source_refs_json=excluded.source_refs_json`,
+    `INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json,mock_eligible,review_status)
+     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,topic_id=excluded.topic_id,section_id=excluded.section_id,type=excluded.type,prompt=excluded.prompt,options_json=excluded.options_json,correct_answer_json=excluded.correct_answer_json,explanation=excluded.explanation,difficulty=excluded.difficulty,purpose=excluded.purpose,select_count=excluded.select_count,option_rationales_json=excluded.option_rationales_json,source_refs_json=excluded.source_refs_json,mock_eligible=excluded.mock_eligible,review_status=excluded.review_status`,
     q.id, content.category.id, q.topicId, q.sectionId, q.type, q.prompt,
     JSON.stringify(q.options), JSON.stringify(q.correctAnswer), q.explanation,
     q.difficulty, q.purpose ?? 'exam-practice', q.selectCount ?? answerCount,
-    JSON.stringify(q.optionRationales ?? {}), JSON.stringify(sourceRefs),
+    JSON.stringify(q.optionRationales ?? {}), JSON.stringify(sourceRefs), q.mockEligible ?? ((q.purpose ?? 'exam-practice') === 'exam-practice' ? 1 : 0), q.reviewStatus ?? 'not-reviewed',
   );
 }
 
@@ -138,13 +139,17 @@ export async function createQuizSession(db: SQLiteDatabase, input: {
   origin: string;
   mode?: 'practice' | 'mock';
   blueprintVersion?: string;
+  profileId?: string;
+  profileName?: string;
+  durationMinutes?: number;
+  startedAt?: string;
   questions: SessionQuestion[];
 }): Promise<void> {
   const correct = input.questions.filter(question => question.correct).length;
   await db.withTransactionAsync(async () => {
     await db.runAsync(
-      'INSERT INTO quiz_sessions(id,origin,total,correct,created_at,mode,blueprint_version) VALUES(?,?,?,?,?,?,?)',
-      input.id, input.origin, input.questions.length, correct, new Date().toISOString(), input.mode ?? 'practice', input.blueprintVersion ?? null,
+      'INSERT INTO quiz_sessions(id,origin,total,correct,created_at,mode,blueprint_version,profile_id,profile_name,duration_minutes,started_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+      input.id, input.origin, input.questions.length, correct, new Date().toISOString(), input.mode ?? 'practice', input.blueprintVersion ?? null, input.profileId ?? null, input.profileName ?? null, input.durationMinutes ?? null, input.startedAt ?? null,
     );
     for (let index = 0; index < input.questions.length; index += 1) {
       const item = input.questions[index];

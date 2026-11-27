@@ -13,6 +13,8 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="category/[categoryId]" options={{ title: 'Domains' }} />
+          <Stack.Screen name="category/[categoryId]/mock-exams" options={{ title: 'Mock Exams' }} />
+          <Stack.Screen name="category/[categoryId]/exam-settings" options={{ title: 'Exam Settings' }} />
           <Stack.Screen name="topic/[topicId]" options={{ title: 'Skill objectives' }} />
           <Stack.Screen name="section/[topicId]/[sectionId]" options={{ title: 'Lesson' }} />
           <Stack.Screen name="quiz" options={{ title: 'Practice' }} />

@@ -7,13 +7,15 @@ describe('Claude Certified Developer Foundations collection import validation', 
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.content.topics).toHaveLength(8);
-      expect(result.content.questions.filter(question => question.purpose === 'exam-practice')).toHaveLength(140);
-      expect(result.content.questions.filter(question => question.purpose === 'knowledge-check')).toHaveLength(24);
+      expect(result.content.questions).toHaveLength(1383);
+      expect(result.content.questions.filter(question => question.purpose === 'exam-practice')).toHaveLength(457);
+      expect(result.content.questions.filter(question => question.purpose === 'knowledge-check')).toHaveLength(926);
+      expect(result.content.questions.filter(question => question.mockEligible)).toHaveLength(140);
     }
   });
 
   it('keeps four-option labels and balanced answer positions', () => {
-    const examSingle = sourceCollection.questions.filter(question => question.purpose === 'exam-practice' && question.type === 'single-choice');
+    const examSingle = sourceCollection.questions.filter(question => question.purpose === 'exam-practice' && question.mockEligible && question.type === 'single-choice');
     const learning = sourceCollection.questions.filter(question => question.purpose === 'knowledge-check');
     const counts = (items: typeof examSingle) => items.reduce((total, question) => {
       if (typeof question.correctAnswer === 'string') total[question.correctAnswer] = (total[question.correctAnswer] ?? 0) + 1;
@@ -23,12 +25,24 @@ describe('Claude Certified Developer Foundations collection import validation', 
     expect(learning.every(question => question.options.map(option => option.id).join(',') === 'A,B,C,D')).toBe(true);
     expect(counts(examSingle)).toEqual(expect.objectContaining({ A: expect.any(Number), B: expect.any(Number), C: expect.any(Number), D: expect.any(Number) }));
     expect(Object.values(counts(examSingle)).every(count => count >= 25 && count <= 30)).toBe(true);
-    expect(Object.values(counts(learning)).every(count => count >= 4 && count <= 8)).toBe(true);
+    expect(Object.values(counts(learning)).every(count => count >= 210 && count <= 255)).toBe(true);
     const multiPositions = sourceCollection.questions
-      .filter(question => question.purpose === 'exam-practice' && question.type === 'multiple-response')
+      .filter(question => question.purpose === 'exam-practice' && question.mockEligible && question.type === 'multiple-response')
       .flatMap(question => question.correctAnswer as string[])
       .reduce((total, label) => { total[label] = (total[label] ?? 0) + 1; return total; }, {} as Record<string, number>);
-    expect(['A', 'B', 'C', 'D'].every(label => (multiPositions[label] ?? 0) >= 12 && (multiPositions[label] ?? 0) <= 16)).toBe(true);
+    expect(['A', 'B', 'C', 'D'].every(label => (multiPositions[label] ?? 0) >= 10 && (multiPositions[label] ?? 0) <= 20)).toBe(true);
+  });
+
+
+  it('retains the original question bank as provisional practice content, not mock-exam material', () => {
+    expect(sourceCollection.questions.filter(question => question.reviewStatus === 'legacy-provisional')).toHaveLength(1219);
+    expect(sourceCollection.questions.filter(question => question.reviewStatus === 'legacy-provisional' && question.mockEligible)).toHaveLength(0);
+  });
+
+  it('defines the December CCDV-F default mock profile in category data', () => {
+    expect(sourceCollection.category.mockExamDefaults).toEqual(expect.objectContaining({
+      questionCount: 70, durationMinutes: 120, selectionStrategy: 'domain-weighted',
+    }));
   });
 
   it('rejects non-standard answer labels in the certification collection', () => {

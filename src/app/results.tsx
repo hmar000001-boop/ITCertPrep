@@ -5,7 +5,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../components/ui';
 import type { Answer, DbQuestion, SourceReference } from '../types/content';
 
-interface SessionRow { id: string; origin: string; total: number; correct: number; created_at: string; mode: string; blueprint_version: string | null }
+interface SessionRow { id: string; origin: string; total: number; correct: number; created_at: string; mode: string; blueprint_version: string | null; profile_id: string | null; profile_name: string | null; duration_minutes: number | null; started_at: string | null }
 interface StoredAnswer { question_id: string; answer_json: string; is_correct: number; question_snapshot_json: string | null; prompt?: string; type?: string; correct_answer_json?: string; options_json?: string; explanation?: string; difficulty?: string; topic_title?: string; source_refs_json?: string }
 type ReviewQuestion = DbQuestion & { answer: Answer | null; isCorrect: boolean; displayOrder: number };
 
@@ -36,7 +36,7 @@ export default function ResultsScreen() {
             correctAnswer: JSON.parse(answer.correct_answer_json) as Answer,
             options: JSON.parse(answer.options_json), explanation: answer.explanation ?? '', difficulty: (answer.difficulty ?? 'intermediate') as DbQuestion['difficulty'],
             purpose: 'exam-practice', selectCount: answer.type === 'multiple-response' && Array.isArray(JSON.parse(answer.correct_answer_json) as Answer) ? (JSON.parse(answer.correct_answer_json) as string[]).length : 1,
-            optionRationales: {}, sourceRefs: JSON.parse(answer.source_refs_json ?? '[]') as SourceReference[],
+            optionRationales: {}, sourceRefs: JSON.parse(answer.source_refs_json ?? '[]') as SourceReference[], mockEligible: false, reviewStatus: 'not-reviewed',
           } : null;
           const question = snapshot ?? fallback;
           if (!question) return [];
@@ -76,7 +76,9 @@ export default function ResultsScreen() {
   const origin = String(session.origin ?? '');
   const retry = () => {
     if (origin.startsWith('mock:')) {
-      router.replace({ pathname: '/quiz', params: { categoryId: origin.slice('mock:'.length), mode: 'mock' } });
+      const [, categoryId, profileId] = origin.split(':');
+      const resolvedProfile = profileId || session.profile_id || '';
+      router.replace({ pathname: '/quiz', params: { categoryId, mode: 'mock', profileId: resolvedProfile } });
     } else {
       const parts = origin.split(':');
       const kind = parts[0];
@@ -88,7 +90,7 @@ export default function ResultsScreen() {
   };
 
   return <Page><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 28 }}>
-    <Title sub={session.mode === 'mock' ? `Blueprint ${session.blueprint_version ?? '—'} · timed practice assessment` : 'Review your answers and the underlying concepts.'}>{session.mode === 'mock' ? 'Mock exam results' : 'Practice results'}</Title>
+    <Title sub={session.mode === 'mock' ? `${session.profile_name ?? 'Mock exam'} · ${session.duration_minutes ?? '—'} minutes · Blueprint ${session.blueprint_version ?? '—'}` : 'Review your answers and the underlying concepts.'}>{session.mode === 'mock' ? 'Mock exam results' : 'Practice results'}</Title>
     <Card>
       <Text style={{ fontSize: 46, fontWeight: '900', textAlign: 'center', color: colors.brand }}>{percent}%</Text>
       <Text style={{ textAlign: 'center', color: colors.muted, marginTop: 4 }}>Raw practice percentage — not the official scaled score</Text>

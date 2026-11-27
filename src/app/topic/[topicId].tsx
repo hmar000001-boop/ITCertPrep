@@ -5,7 +5,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../../components/ui';
 
 interface TopicRow { id: string; title: string; description: string; weight_percent: number }
-interface SectionRow { id: string; title: string; description: string; sort_order: number; exam_count: number; learn_count: number }
+interface SectionRow { id: string; title: string; description: string; sort_order: number; exam_count: number; learn_count: number; mock_count: number; legacy_count: number }
 
 export default function TopicScreen() {
   const { topicId } = useLocalSearchParams<{ topicId: string }>();
@@ -20,7 +20,9 @@ export default function TopicScreen() {
         db.getFirstAsync<TopicRow>('SELECT id,title,description,weight_percent FROM topics WHERE id=?', topicId),
         db.getAllAsync<SectionRow>(`SELECT s.id,s.title,s.description,s.sort_order,
           SUM(CASE WHEN q.purpose='exam-practice' THEN 1 ELSE 0 END) AS exam_count,
-          SUM(CASE WHEN q.purpose='knowledge-check' THEN 1 ELSE 0 END) AS learn_count
+          SUM(CASE WHEN q.purpose='knowledge-check' THEN 1 ELSE 0 END) AS learn_count,
+          SUM(CASE WHEN q.purpose='exam-practice' AND q.mock_eligible=1 THEN 1 ELSE 0 END) AS mock_count,
+          SUM(CASE WHEN q.review_status='legacy-provisional' THEN 1 ELSE 0 END) AS legacy_count
           FROM sections s LEFT JOIN questions q ON q.topic_id=s.topic_id AND q.section_id=s.id
           WHERE s.topic_id=? GROUP BY s.id ORDER BY s.sort_order,s.title`, topicId),
       ]);
@@ -37,7 +39,7 @@ export default function TopicScreen() {
     {sections.map(section => <Card key={section.id} onPress={() => router.push({ pathname: '/section/[topicId]/[sectionId]', params: { topicId, sectionId: section.id } })}>
       <Text style={{ fontSize: 16, fontWeight: '800', color: colors.ink }}>{section.sort_order}. {section.title}</Text>
       <Text style={{ color: colors.muted, marginTop: 5, lineHeight: 20 }}>{section.description}</Text>
-      <Text style={{ color: colors.brand, fontWeight: '700', marginTop: 8 }}>{section.learn_count} knowledge check · {section.exam_count} exam-practice items</Text>
+      <Text style={{ color: colors.brand, fontWeight: '700', marginTop: 8 }}>{section.learn_count} knowledge checks · {section.exam_count} exam-practice · {section.mock_count} mock-eligible · {section.legacy_count} provisional</Text>
       <Text style={{ color: colors.brand, marginTop: 6 }}>Open lesson and practice ›</Text>
     </Card>)}
   </ScrollView></Page>;

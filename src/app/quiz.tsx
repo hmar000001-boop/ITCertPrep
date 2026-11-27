@@ -5,14 +5,14 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Card, Page, Title, colors } from '../components/ui';
 import { recordAnswer, createQuizSession, toggleBookmark } from '../db/content';
 import type { DbQuestion, Answer as AnswerValue, ContentOption, SourceReference } from '../types/content';
-import { isCorrect, selectWeightedMockQuestions, type DomainWeight } from '../features/quiz/quizService';
+import { isCorrect, selectMockQuestions, type DomainWeight } from '../features/quiz/quizService';
 
 type QuizQuestion = DbQuestion & { bookmarked?: number };
 type JsonRow = {
   id: string; categoryId: string; topicId: string; topicTitle: string; sectionId: string;
   type: DbQuestion['type']; prompt: string; options_json: string; correct_answer_json: string;
   explanation: string; difficulty: DbQuestion['difficulty']; purpose: DbQuestion['purpose'];
-  select_count: number; option_rationales_json: string; source_refs_json: string; bookmarked: number; mock_exposure_count: number;
+  select_count: number; option_rationales_json: string; source_refs_json: string; bookmarked: number; mock_exposure_count: number; mock_eligible: number; review_status: string;
 };
 
 function parseQuestion(row: JsonRow): QuizQuestion {
@@ -25,12 +25,14 @@ function parseQuestion(row: JsonRow): QuizQuestion {
     selectCount: row.select_count ?? (row.type === 'multiple-response' ? (JSON.parse(row.correct_answer_json) as string[]).length : 1),
     optionRationales: JSON.parse(row.option_rationales_json || '{}') as Record<string, string>,
     sourceRefs: JSON.parse(row.source_refs_json || '[]') as SourceReference[],
+    mockEligible: Boolean(row.mock_eligible),
+    reviewStatus: row.review_status ?? 'not-reviewed',
     bookmarked: row.bookmarked,
   };
 }
 
 export default function QuizScreen() {
-  const params = useLocalSearchParams<{ categoryId?: string; topicId?: string; sectionId?: string; purpose?: string; mode?: string }>();
+  const params = useLocalSearchParams<{ categoryId?: string; topicId?: string; sectionId?: string; purpose?: string; mode?: string; profileId?: string }>();
   const db = useSQLiteContext();
   const router = useRouter();
   const isMock = params.mode === 'mock';
@@ -43,9 +45,12 @@ export default function QuizScreen() {
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [bookmarkOverride, setBookmarkOverride] = React.useState<boolean | undefined>();
-  const [timeRemaining, setTimeRemaining] = React.useState(120 * 60);
+  const [timeRemaining, setTimeRemaining] = React.useState(0);
   const [deadlineAt, setDeadlineAt] = React.useState<number | null>(null);
   const [blueprintVersion, setBlueprintVersion] = React.useState<string | undefined>();
+  const [profileName, setProfileName] = React.useState('Mock exam');
+  const [durationMinutes, setDurationMinutes] = React.useState<number | undefined>();
+  const [startedAt, setStartedAt] = React.useState<string | undefined>();
   const [finished, setFinished] = React.useState(false);
   const savedRef = React.useRef(false);
 
@@ -61,8 +66,8 @@ export default function QuizScreen() {
     });
     try {
       await createQuizSession(db, {
-        id: sessionId, origin: `mock:${params.categoryId ?? ''}`, mode: 'mock',
-        blueprintVersion, questions: sessionQuestions,
+        id: sessionId, origin: `mock:${params.categoryId ?? ''}:${params.profileId ?? ''}`, mode: 'mock',
+        blueprintVersion, profileId: params.profileId, profileName, durationMinutes, startedAt, questions: sessionQuestions,
       });
       setFinished(true);
       router.replace({ pathname: '/results', params: { sessionId } });
@@ -70,7 +75,7 @@ export default function QuizScreen() {
       savedRef.current = false;
       setLoadError(error instanceof Error ? error.message : 'Unable to save mock exam results.');
     }
-  }, [answers, blueprintVersion, db, isMock, params.categoryId, questions, router]);
+  }, [answers, blueprintVersion, db, durationMinutes, isMock, params.categoryId, params.profileId, profileName, questions, router, startedAt]);
 
   React.useEffect(() => {
     let active = true;
@@ -84,31 +89,46 @@ export default function QuizScreen() {
     setSelectedMulti([]);
     setFinished(false);
     setDeadlineAt(null);
+    setTimeRemaining(0);
+    setBlueprintVersion(undefined);
+    setProfileName('Mock exam');
+    setDurationMinutes(undefined);
+    setStartedAt(undefined);
     (async () => {
       const rows = await db.getAllAsync<JsonRow>(`SELECT q.id,q.category_id AS categoryId,q.topic_id AS topicId,t.title AS topicTitle,
         q.section_id AS sectionId,q.type,q.prompt,q.options_json,q.correct_answer_json,q.explanation,q.difficulty,
-        q.purpose,q.select_count,q.option_rationales_json,q.source_refs_json,COALESCE(p.bookmarked,0) AS bookmarked,
+        q.purpose,q.select_count,q.option_rationales_json,q.source_refs_json,q.mock_eligible,q.review_status,COALESCE(p.bookmarked,0) AS bookmarked,
         COALESCE((SELECT COUNT(*) FROM quiz_session_answers sa JOIN quiz_sessions qs ON qs.id=sa.session_id WHERE sa.question_id=q.id AND qs.mode='mock'),0) AS mock_exposure_count
         FROM questions q LEFT JOIN topics t ON t.id=q.topic_id LEFT JOIN question_progress p ON p.question_id=q.id
-        WHERE ${params.categoryId ? 'q.category_id=? AND ' : ''}q.purpose=?
+        WHERE ${params.categoryId ? 'q.category_id=? AND ' : ''}q.purpose=? ${isMock ? 'AND q.mock_eligible=1 ' : ''}
         ${params.topicId ? 'AND q.topic_id=? ' : ''}${params.sectionId ? 'AND q.section_id=? ' : ''}`,
         ...[...(params.categoryId ? [params.categoryId] : []), isMock ? 'exam-practice' : purpose, ...(params.topicId ? [params.topicId] : []), ...(params.sectionId ? [params.sectionId] : [])],
       );
       let prepared = rows.map(parseQuestion);
       if (isMock) {
-        if (!params.categoryId) throw new Error('A category is required for a blueprint-weighted mock exam.');
-        const category = await db.getFirstAsync<{ blueprint_json: string | null; blueprint_version: string | null; effective_from: string | null; title: string }>('SELECT blueprint_json,blueprint_version,effective_from,title FROM categories WHERE id=?', params.categoryId);
-        if (!category?.blueprint_json) throw new Error('This category has no versioned certification blueprint and cannot create a weighted mock exam.');
-        const blueprint = JSON.parse(category.blueprint_json) as { examItems: number; durationMinutes: number; guideVersion: string; effectiveFrom: string };
+        if (!params.categoryId || !params.profileId) throw new Error('Choose a mock-exam profile from the category Mock Exams screen.');
+        const [category, profile] = await Promise.all([
+          db.getFirstAsync<{ blueprint_json: string | null; blueprint_version: string | null; title: string }>(
+            'SELECT blueprint_json,blueprint_version,title FROM categories WHERE id=?', params.categoryId,
+          ),
+          db.getFirstAsync<{ id: string; name: string; question_count: number; duration_minutes: number; selection_strategy: 'domain-weighted' | 'balanced'; blueprint_version: string | null }>(
+            'SELECT id,name,question_count,duration_minutes,selection_strategy,blueprint_version FROM mock_exam_profiles WHERE id=? AND category_id=?', params.profileId, params.categoryId,
+          ),
+        ]);
+        if (!profile) throw new Error('This mock-exam profile no longer exists. Return to Mock Exams and choose another profile.');
         const topicRows = await db.getAllAsync<{ id: string; weight_percent: number }>('SELECT id,weight_percent FROM topics WHERE category_id=? ORDER BY sort_order', params.categoryId);
         const weights: DomainWeight[] = topicRows.filter(topic => topic.weight_percent > 0).map(topic => ({ id: topic.id, weightPercent: topic.weight_percent }));
         const exposures = new Map(rows.map(row => [row.id, row.mock_exposure_count ?? 0]));
-        prepared = selectWeightedMockQuestions(prepared, weights, blueprint.examItems, Math.random, exposures);
+        prepared = selectMockQuestions(prepared, weights, profile.question_count, profile.selection_strategy, Math.random, exposures);
         if (active) {
-          setBlueprintVersion(blueprint.guideVersion);
-          const deadline = Date.now() + blueprint.durationMinutes * 60 * 1000;
+          setBlueprintVersion(profile.blueprint_version ?? category?.blueprint_version ?? undefined);
+          setProfileName(profile.name);
+          setDurationMinutes(profile.duration_minutes);
+          const start = new Date();
+          const deadline = start.getTime() + profile.duration_minutes * 60 * 1000;
+          setStartedAt(start.toISOString());
           setDeadlineAt(deadline);
-          setTimeRemaining(blueprint.durationMinutes * 60);
+          setTimeRemaining(profile.duration_minutes * 60);
         }
       } else {
         prepared = prepared.sort(() => Math.random() - 0.5);
@@ -118,7 +138,7 @@ export default function QuizScreen() {
       if (active) { setLoadError(error instanceof Error ? error.message : 'Unable to load questions.'); setLoading(false); }
     });
     return () => { active = false; };
-  }, [db, params.categoryId, params.topicId, params.sectionId, isMock, purpose]);
+  }, [db, params.categoryId, params.topicId, params.sectionId, params.profileId, isMock, purpose]);
 
   React.useEffect(() => {
     if (!isMock || loading || finished || loadError || !questions.length || deadlineAt === null) return undefined;
@@ -242,18 +262,19 @@ export default function QuizScreen() {
 
   const selectedSingle = isMock ? currentMockAnswer : answer;
   const selectedMany = isMock && Array.isArray(currentMockAnswer) ? currentMockAnswer : selectedMulti;
-  const modeTitle = isMock ? 'Timed mock exam' : purpose === 'knowledge-check' ? 'Lesson knowledge check' : 'Exam practice';
+  const modeTitle = isMock ? profileName : purpose === 'knowledge-check' ? 'Lesson knowledge check' : 'Exam practice';
 
   return <Page><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>
-    <Title sub={`${isMock ? `Blueprint ${blueprintVersion ?? ''} · ` : ''}Question ${index + 1} of ${questions.length} · ${q.difficulty}`}>{modeTitle}</Title>
+    <Title sub={`${isMock ? `${blueprintVersion ? `Blueprint ${blueprintVersion} · ` : ''}${durationMinutes ?? ''} min · ` : ''}Question ${index + 1} of ${questions.length} · ${q.difficulty}`}>{modeTitle}</Title>
     {isMock ? <Card>
       <Text style={{ color: timeRemaining < 300 ? colors.red : colors.brand, fontSize: 23, fontWeight: '900', textAlign: 'center' }}>{formatTime(timeRemaining)}</Text>
-      <Text style={{ color: colors.muted, textAlign: 'center', marginTop: 4 }}>Time remaining · {Object.keys(answers).length} answered</Text>
+      <Text style={{ color: colors.muted, textAlign: 'center', marginTop: 4 }}>{durationMinutes} minutes · {Object.keys(answers).length} answered of {questions.length}</Text>
     </Card> : null}
     <View style={{ height: 6, backgroundColor: '#E2E8F0', borderRadius: 9, marginBottom: 16 }}>
       <View style={{ height: 6, width: `${progressValue}%`, backgroundColor: colors.brand, borderRadius: 9 }} />
     </View>
     {q.topicTitle ? <Text style={{ color: colors.muted, marginBottom: 8, fontWeight: '700' }}>{q.topicTitle}</Text> : null}
+    {q.reviewStatus === 'legacy-provisional' ? <Card><Text style={{ color: colors.red, fontWeight: '800' }}>Supplementary legacy question — not yet individually verified</Text><Text style={{ color: colors.muted, lineHeight: 19, marginTop: 5 }}>This item is retained from the original question bank. It is available for practice, but has not been individually validated against the December 7, 2026 blueprint and is excluded from mock exams.</Text></Card> : null}
     <Card><Text style={{ fontSize: 19, fontWeight: '700', lineHeight: 28, color: colors.ink }}>{q.prompt}</Text></Card>
     <Card onPress={() => { void toggleCurrentBookmark(); }}><Text style={{ color: bookmarked ? colors.brand : colors.muted, fontWeight: '700' }}>{bookmarked ? '★ Bookmarked' : '☆ Bookmark this question'}</Text></Card>
 

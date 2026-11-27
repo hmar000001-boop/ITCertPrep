@@ -1,4 +1,4 @@
-import type { DbQuestion, Answer } from '../../types/content';
+import type { DbQuestion, Answer, MockExamSelectionStrategy } from '../../types/content';
 
 export function shuffleQuestions<T>(questions: T[], random: () => number = Math.random): T[] {
   const copy = [...questions];
@@ -50,7 +50,7 @@ export function selectWeightedMockQuestions(
   random: () => number = Math.random,
   exposureCounts: Map<string, number> = new Map(),
 ): DbQuestion[] {
-  const eligible = questions.filter(question => question.purpose === 'exam-practice');
+  const eligible = questions.filter(question => question.purpose === 'exam-practice' && question.mockEligible !== false);
   if (eligible.length < total) throw new Error(`The bank contains ${eligible.length} exam-practice questions; ${total} are required for this mock exam.`);
   const quotas = allocateQuestionQuotas(weights, total);
   const selected: DbQuestion[] = [];
@@ -72,5 +72,43 @@ export function selectWeightedMockQuestions(
     }
     selected.push(...chosen);
   }
+  return shuffleQuestions(selected, random);
+}
+
+
+export function selectMockQuestions(
+  questions: DbQuestion[],
+  weights: DomainWeight[],
+  total: number,
+  strategy: MockExamSelectionStrategy,
+  random: () => number = Math.random,
+  exposureCounts: Map<string, number> = new Map(),
+): DbQuestion[] {
+  const eligible = questions.filter(question => question.purpose === 'exam-practice' && question.mockEligible !== false);
+  if (!Number.isInteger(total) || total < 1) throw new Error('The mock exam length must be a positive integer.');
+  if (eligible.length < total) throw new Error(`This collection has ${eligible.length} mock-eligible questions; ${total} are configured. Reduce the question count or review more questions for mock use.`);
+  if (strategy === 'domain-weighted' && weights.length && Math.abs(weights.reduce((sum, item) => sum + item.weightPercent, 0) - 100) < 0.01) {
+    return selectWeightedMockQuestions(eligible, weights, total, random, exposureCounts);
+  }
+  const groups = [...new Set(eligible.map(question => question.topicId || 'unassigned'))];
+  const quotas = allocateQuestionQuotas(groups.map(id => ({ id, weightPercent: 100 / groups.length })), total);
+  const selected: DbQuestion[] = [];
+  let remaining = total;
+  for (const [topicId, initialQuota] of quotas) {
+    const candidates = eligible.filter(question => (question.topicId || 'unassigned') === topicId);
+    const quota = Math.min(initialQuota, candidates.length);
+    const byExposure = new Map<number, DbQuestion[]>();
+    candidates.forEach(question => { const exposure = exposureCounts.get(question.id) ?? 0; byExposure.set(exposure, [...(byExposure.get(exposure) ?? []), question]); });
+    const ordered = [...byExposure.keys()].sort((a, b) => a - b);
+    const chosen: DbQuestion[] = [];
+    for (const exposure of ordered) { if (chosen.length >= quota) break; chosen.push(...shuffleQuestions(byExposure.get(exposure) ?? [], random).slice(0, quota - chosen.length)); }
+    selected.push(...chosen);
+    remaining -= chosen.length;
+  }
+  if (remaining > 0) {
+    const chosenIds = new Set(selected.map(question => question.id));
+    selected.push(...shuffleQuestions(eligible.filter(question => !chosenIds.has(question.id)), random).slice(0, remaining));
+  }
+  if (selected.length !== total) throw new Error(`Unable to assemble the requested ${total}-question mock exam from ${eligible.length} eligible items.`);
   return shuffleQuestions(selected, random);
 }

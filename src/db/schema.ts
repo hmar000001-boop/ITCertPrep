@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 6;
 
 export const CREATE_SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS categories (
   blueprint_id TEXT,
   blueprint_version TEXT,
   effective_from TEXT,
-  blueprint_json TEXT
+  blueprint_json TEXT,
+  mock_exam_defaults_json TEXT
 );
 CREATE TABLE IF NOT EXISTS topics (
   id TEXT PRIMARY KEY NOT NULL,
@@ -44,6 +45,8 @@ CREATE TABLE IF NOT EXISTS questions (
   select_count INTEGER NOT NULL DEFAULT 1,
   option_rationales_json TEXT NOT NULL DEFAULT '{}',
   source_refs_json TEXT NOT NULL DEFAULT '[]',
+  mock_eligible INTEGER NOT NULL DEFAULT 1 CHECK(mock_eligible IN (0,1)),
+  review_status TEXT NOT NULL DEFAULT 'not-reviewed',
   FOREIGN KEY(topic_id) REFERENCES topics(id) ON DELETE CASCADE,
   FOREIGN KEY(topic_id, section_id) REFERENCES sections(topic_id, id) ON DELETE CASCADE
 );
@@ -61,7 +64,11 @@ CREATE TABLE IF NOT EXISTS quiz_sessions (
   correct INTEGER NOT NULL,
   created_at TEXT NOT NULL,
   mode TEXT NOT NULL DEFAULT 'practice',
-  blueprint_version TEXT
+  blueprint_version TEXT,
+  profile_id TEXT,
+  profile_name TEXT,
+  duration_minutes INTEGER,
+  started_at TEXT
 );
 CREATE TABLE IF NOT EXISTS quiz_session_answers (
   session_id TEXT NOT NULL REFERENCES quiz_sessions(id) ON DELETE CASCADE,
@@ -72,6 +79,20 @@ CREATE TABLE IF NOT EXISTS quiz_session_answers (
   display_order INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY(session_id, question_id)
 );
+CREATE TABLE IF NOT EXISTS mock_exam_profiles (
+  id TEXT PRIMARY KEY NOT NULL,
+  category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  question_count INTEGER NOT NULL CHECK(question_count > 0),
+  duration_minutes INTEGER NOT NULL CHECK(duration_minutes > 0),
+  selection_strategy TEXT NOT NULL DEFAULT 'balanced' CHECK(selection_strategy IN ('domain-weighted','balanced')),
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  is_default INTEGER NOT NULL DEFAULT 0 CHECK(is_default IN (0,1)),
+  user_modified INTEGER NOT NULL DEFAULT 0 CHECK(user_modified IN (0,1)),
+  blueprint_version TEXT,
+  updated_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_topics_category ON topics(category_id);
 CREATE INDEX IF NOT EXISTS idx_sections_topic ON sections(topic_id);
 CREATE INDEX IF NOT EXISTS idx_questions_category ON questions(category_id);
@@ -79,6 +100,8 @@ CREATE INDEX IF NOT EXISTS idx_questions_topic ON questions(topic_id);
 CREATE INDEX IF NOT EXISTS idx_questions_section ON questions(section_id);
 CREATE INDEX IF NOT EXISTS idx_questions_topic_section ON questions(topic_id, section_id);
 CREATE INDEX IF NOT EXISTS idx_questions_purpose ON questions(purpose);
+CREATE INDEX IF NOT EXISTS idx_questions_mock_eligible ON questions(category_id, mock_eligible, purpose);
 CREATE INDEX IF NOT EXISTS idx_bookmarks ON question_progress(bookmarked);
 CREATE INDEX IF NOT EXISTS idx_session_answers_session ON quiz_session_answers(session_id);
+CREATE INDEX IF NOT EXISTS idx_mock_profiles_category ON mock_exam_profiles(category_id, sort_order, name);
 `;

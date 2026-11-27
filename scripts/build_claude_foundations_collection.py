@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the versioned CCDV-F v1.1 collection from reviewed source definitions.
+"""Build the December 2026 curated addition set from source definitions.
 
-All factual content is authored against the official exam guide and official
-Anthropic / MCP documentation. This script intentionally creates a smaller,
-curated bank rather than carrying forward unreviewed legacy items.
+This creates an intermediate additions file under docs/generated/. Run
+merge_full_collection.py afterward to combine it with the preserved legacy
+bank. Never writes directly to the live app bundle.
 """
 from __future__ import annotations
 import json
@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "src/content/claude-certified-developer-foundations.json"
+OUT = ROOT / "docs/generated/claude-certified-developer-foundations-dec-2026-additions.json"
 VERIFIED = "2026-11-27"
 GUIDE = "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
 

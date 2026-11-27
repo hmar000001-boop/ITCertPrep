@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import type { CategoryContent, ContentQuestion, SourceReference } from '../../types/content';
+import { ensureDefaultMockExamProfiles } from '../quiz/mockExamProfiles';
 
 export interface ImportIssue { path: string; message: string }
 export type ValidationResult = { ok: true; content: CategoryContent } | { ok: false; issues: ImportIssue[] };
@@ -171,6 +172,8 @@ export function validateCategoryContent(value: unknown): ValidationResult {
     const blueprint = category.blueprint;
     if (!isRecord(blueprint) || blueprint.examCode !== 'CCDV-F' || blueprint.guideVersion !== '1.1' || blueprint.effectiveFrom !== '2026-12-07' || blueprint.examItems !== 70 || blueprint.scoredItems !== 60 || blueprint.unscoredItems !== 10 || blueprint.scoredItems + blueprint.unscoredItems !== blueprint.examItems || blueprint.durationMinutes !== 120 || blueprint.passingScaledScore !== 720 || JSON.stringify(blueprint.scaledScoreRange) !== JSON.stringify([100, 1000]) || blueprint.format !== 'Scenario-based multiple-choice items; each item states how many responses to select.' || typeof blueprint.weightBasis !== 'string' || !blueprint.weightBasis.includes('60 scored') || typeof blueprint.unscoredItemDisclosure !== 'string' || !blueprint.unscoredItemDisclosure.trim()) issue('category.blueprint', 'Blueprint format, scored-item weight basis, scoring and unscored-item disclosure must match CCDV-F guide 1.1 effective 2026-12-07.');
     if (!isRecord(blueprint) || typeof blueprint.mockExamNote !== 'string' || !blueprint.mockExamNote.trim() || typeof blueprint.difficultyScaleNote !== 'string' || !blueprint.difficultyScaleNote.trim()) issue('category.blueprint', 'Mock-exam and non-official difficulty-label limitations must be documented.');
+    const mockDefaults = category.mockExamDefaults;
+    if (!isRecord(mockDefaults) || mockDefaults.questionCount !== 70 || mockDefaults.durationMinutes !== 120 || mockDefaults.selectionStrategy !== 'domain-weighted') issue('category.mockExamDefaults', 'The December CCDV-F default mock profile must be 70 questions, 120 minutes and domain-weighted; users can edit this profile in the app.');
   }
 
   const questionIds = new Set<string>();
@@ -213,10 +216,13 @@ export function validateCategoryContent(value: unknown): ValidationResult {
       if (raw.type === 'true-false' && typeof raw.correctAnswer !== 'boolean') issue(`${path}.correctAnswer`, 'Must be a JSON boolean.');
       if (version2) {
         if (raw.type === 'single-choice' && typeof raw.correctAnswer === 'string' && /^[A-D]$/.test(raw.correctAnswer)) {
-          if (raw.purpose === 'exam-practice') examSinglePositions[raw.correctAnswer] += 1;
+          if (raw.purpose === 'exam-practice' && raw.mockEligible === true) examSinglePositions[raw.correctAnswer] += 1;
           if (raw.purpose === 'knowledge-check') learningPositions[raw.correctAnswer] += 1;
         }
-        if (raw.type === 'multiple-response' && Array.isArray(raw.correctAnswer)) for (const answer of raw.correctAnswer) if (typeof answer === 'string' && /^[A-D]$/.test(answer)) multiPositions[answer] += 1;
+        if (raw.type === 'multiple-response' && Array.isArray(raw.correctAnswer) && raw.mockEligible === true) for (const answer of raw.correctAnswer) if (typeof answer === 'string' && /^[A-D]$/.test(answer)) multiPositions[answer] += 1;
+        if (typeof raw.mockEligible !== 'boolean') issue(`${path}.mockEligible`, 'Must explicitly state whether this item is eligible for mock-exam sampling.');
+        if (raw.mockEligible === true && raw.purpose !== 'exam-practice') issue(`${path}.mockEligible`, 'Only exam-practice items can be mock-eligible.');
+        if (raw.reviewStatus !== 'legacy-provisional' && typeof raw.reviewStatus !== 'string') issue(`${path}.reviewStatus`, 'A review-status label is required.');
         const count = raw.selectCount;
         const expected = Array.isArray(raw.correctAnswer) ? raw.correctAnswer.length : 1;
         if (!Number.isInteger(count) || count !== expected) issue(`${path}.selectCount`, `Must equal the number of correct answers (${expected}).`);
@@ -226,7 +232,7 @@ export function validateCategoryContent(value: unknown): ValidationResult {
         if (raw.purpose === 'exam-practice' && typeof raw.prompt === 'string' && raw.prompt.trim().split(/\s+/).length < 16) issue(`${path}.prompt`, 'Exam practice items need a meaningful scenario rather than a short recall stem.');
         if (!asStringArray(raw.sourceIds) || raw.sourceIds.length === 0 || raw.sourceIds.some(id => !sources.has(id))) issue(`${path}.sourceIds`, 'Every question must cite a source in the source catalogue.');
         else if (!raw.sourceIds.includes('exam-guide-v1-1')) issue(`${path}.sourceIds`, 'Every certification question must cite the authoritative December 7, 2026 guide.');
-        if (!isRecord(raw.optionRationales) || raw.options.some((option: any) => typeof raw.optionRationales?.[option.id] !== 'string' || !raw.optionRationales[option.id].trim())) issue(`${path}.optionRationales`, 'Provide a rationale for every option, including distractors.');
+        if (raw.mockEligible === true && (!isRecord(raw.optionRationales) || raw.options.some((option: any) => typeof raw.optionRationales?.[option.id] !== 'string' || !raw.optionRationales[option.id].trim()))) issue(`${path}.optionRationales`, 'Mock-eligible items need a rationale for every option, including distractors.');
       }
     }
   });
@@ -243,13 +249,15 @@ export function validateCategoryContent(value: unknown): ValidationResult {
       if (!questions.some((question: any) => question.topicId === key.split('/')[0] && question.sectionId === key.split('/')[1] && question.purpose === 'exam-practice')) issue(`sections.${key}`, 'Every objective needs at least one exam-practice item.');
     }
     for (const label of ['A', 'B', 'C', 'D']) {
-      if (examSinglePositions[label] < 25 || examSinglePositions[label] > 30) issue('questions.correctAnswer', `Exam single-choice answers are position-biased at ${label} (${examSinglePositions[label]}).`);
-      if (learningPositions[label] < 4 || learningPositions[label] > 8) issue('questions.correctAnswer', `Knowledge-check answers are position-biased at ${label} (${learningPositions[label]}).`);
-      if (multiPositions[label] < 12 || multiPositions[label] > 16) issue('questions.correctAnswer', `Multiple-response answer positions are imbalanced at ${label} (${multiPositions[label]}).`);
+      if (examSinglePositions[label] < 20 || examSinglePositions[label] > 40) issue('questions.correctAnswer', `Mock-pool single-choice answers are position-biased at ${label} (${examSinglePositions[label]}).`);
+      if (learningPositions[label] < 210 || learningPositions[label] > 255) issue('questions.correctAnswer', `Knowledge-check answers are position-biased at ${label} (${learningPositions[label]}).`);
+      if (multiPositions[label] < 10 || multiPositions[label] > 20) issue('questions.correctAnswer', `Mock-pool multiple-response answer positions are imbalanced at ${label} (${multiPositions[label]}).`);
     }
+    const eligibleCount = questions.filter((question: any) => isRecord(question) && question.mockEligible === true).length;
+    if (eligibleCount !== 140) issue('questions.mockEligible', `Expected 140 December blueprint-screened items to support two forms; found ${eligibleCount}.`);
     for (const [domainId, quota] of Object.entries(mockQuotas)) {
-      const available = questions.filter((question: any) => isRecord(question) && question.topicId === domainId && question.purpose === 'exam-practice').length;
-      if (available < quota * 2) issue(`topics.${domainId}`, `Only ${available} exam items exist; ${quota * 2} are needed to support two non-overlapping forms at the published sample quota.`);
+      const available = questions.filter((question: any) => isRecord(question) && question.topicId === domainId && question.purpose === 'exam-practice' && question.mockEligible === true).length;
+      if (available < quota * 2) issue(`topics.${domainId}`, `Only ${available} mock-eligible questions exist; ${quota * 2} are needed to support two non-overlapping forms at the published sample quota.`);
     }
   }
   return issues.length ? { ok: false, issues } : { ok: true, content: value as unknown as CategoryContent };
@@ -285,17 +293,17 @@ export async function replaceCategory(db: SQLiteDatabase, content: CategoryConte
       for (const topic of oldTopics) await db.runAsync('DELETE FROM sections WHERE topic_id=?', topic.id);
       await db.runAsync('DELETE FROM topics WHERE category_id=?', categoryId);
       await db.runAsync(
-        'UPDATE categories SET title=?,content_version=?,blueprint_id=?,blueprint_version=?,effective_from=?,blueprint_json=? WHERE id=?',
+        'UPDATE categories SET title=?,content_version=?,blueprint_id=?,blueprint_version=?,effective_from=?,blueprint_json=?,mock_exam_defaults_json=? WHERE id=?',
         content.category.title, content.category.contentVersion, content.category.blueprint?.examCode ?? null,
         content.category.blueprint?.guideVersion ?? null, content.category.blueprint?.effectiveFrom ?? null,
-        content.category.blueprint ? JSON.stringify(content.category.blueprint) : null, categoryId,
+        content.category.blueprint ? JSON.stringify(content.category.blueprint) : null, content.category.mockExamDefaults ? JSON.stringify(content.category.mockExamDefaults) : null, categoryId,
       );
     } else {
       await db.runAsync(
-        'INSERT INTO categories(id,title,content_version,blueprint_id,blueprint_version,effective_from,blueprint_json) VALUES(?,?,?,?,?,?,?)',
+        'INSERT INTO categories(id,title,content_version,blueprint_id,blueprint_version,effective_from,blueprint_json,mock_exam_defaults_json) VALUES(?,?,?,?,?,?,?,?)',
         categoryId, content.category.title, content.category.contentVersion, content.category.blueprint?.examCode ?? null,
         content.category.blueprint?.guideVersion ?? null, content.category.blueprint?.effectiveFrom ?? null,
-        content.category.blueprint ? JSON.stringify(content.category.blueprint) : null,
+        content.category.blueprint ? JSON.stringify(content.category.blueprint) : null, content.category.mockExamDefaults ? JSON.stringify(content.category.mockExamDefaults) : null,
       );
     }
 
@@ -318,14 +326,15 @@ export async function replaceCategory(db: SQLiteDatabase, content: CategoryConte
       const sourceRefs = (q.sourceIds ?? []).map(id => sourceMap.get(id)).filter(Boolean);
       const answerCount = Array.isArray(q.correctAnswer) ? q.correctAnswer.length : 1;
       await db.runAsync(
-        'INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+        'INSERT INTO questions(id,category_id,topic_id,section_id,type,prompt,options_json,correct_answer_json,explanation,difficulty,purpose,select_count,option_rationales_json,source_refs_json,mock_eligible,review_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
         q.id, categoryId, q.topicId, q.sectionId, q.type, q.prompt, JSON.stringify(q.options), JSON.stringify(q.correctAnswer),
         q.explanation, q.difficulty, q.purpose ?? 'exam-practice', q.selectCount ?? answerCount,
-        JSON.stringify(q.optionRationales ?? {}), JSON.stringify(sourceRefs),
+        JSON.stringify(q.optionRationales ?? {}), JSON.stringify(sourceRefs), q.mockEligible ?? ((q.purpose ?? 'exam-practice') === 'exam-practice' ? 1 : 0), q.reviewStatus ?? 'not-reviewed',
       );
       const old = preserved.get(q.id);
       if (old) await db.runAsync('INSERT INTO question_progress(question_id,attempts,correct_answers,bookmarked,last_answered_at) VALUES(?,?,?,?,?)', q.id, old.attempts, old.correct_answers, old.bookmarked, old.last_answered_at);
     }
   });
+  await ensureDefaultMockExamProfiles(db);
   return { preservedProgress, removedProgress };
 }

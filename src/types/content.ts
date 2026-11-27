@@ -1,6 +1,8 @@
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 export type QuestionType = 'true-false' | 'single-choice' | 'multiple-response';
 export type QuestionPurpose = 'exam-practice' | 'knowledge-check';
+export type MockExamSelectionStrategy = 'domain-weighted' | 'balanced';
+export interface MockExamDefaults { questionCount: number; durationMinutes: number; selectionStrategy: MockExamSelectionStrategy; description?: string }
 export type Answer = boolean | string | string[];
 
 export interface ContentOption { id: string; text: string }
@@ -48,6 +50,8 @@ export interface ContentQuestion {
   difficulty: Difficulty;
   source?: string;
   sourceIds?: string[];
+  mockEligible?: boolean;
+  reviewStatus?: 'legacy-provisional' | 'december-blueprint-structured-review' | string;
 }
 export interface ContentSection {
   id: string;
@@ -73,6 +77,7 @@ export interface CategoryContent {
     title: string;
     contentVersion: number;
     blueprint?: ExamBlueprint;
+    mockExamDefaults?: MockExamDefaults;
   };
   sources?: SourceReference[];
   topics: ContentTopic[];
@@ -87,5 +92,7 @@ export interface DbQuestion extends Omit<ContentQuestion, 'options' | 'correctAn
   selectCount: number;
   sourceRefs: SourceReference[];
   optionRationales: Record<string, string>;
+  mockEligible: boolean;
+  reviewStatus: string;
 }
 export interface QuizQuestionSnapshot extends DbQuestion {}

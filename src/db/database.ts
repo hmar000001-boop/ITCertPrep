@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { CREATE_SCHEMA, SCHEMA_VERSION } from './schema';
 import { importContent } from './content';
+import { ensureDefaultMockExamProfiles } from '../features/quiz/mockExamProfiles';
 
 async function migrateToV3(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
@@ -59,7 +60,7 @@ async function migrateToV4(db: SQLiteDatabase): Promise<void> {
           sectionId: row.sectionId, type: row.type, prompt: row.prompt, options, correctAnswer,
           explanation: row.explanation, difficulty: row.difficulty,
           purpose: 'exam-practice', selectCount: row.type === 'multiple-response' && Array.isArray(correctAnswer) ? correctAnswer.length : 1,
-          optionRationales: {}, sourceRefs: [],
+          optionRationales: {}, sourceRefs: [], mockEligible: false, reviewStatus: 'not-reviewed',
         };
         await db.runAsync('UPDATE quiz_session_answers SET question_snapshot_json=? WHERE session_id=? AND question_id=?', JSON.stringify(snapshot), row.session_id, row.question_id);
       } catch {
@@ -68,7 +69,36 @@ async function migrateToV4(db: SQLiteDatabase): Promise<void> {
     }
     await db.execAsync('CREATE INDEX IF NOT EXISTS idx_questions_purpose ON questions(purpose)');
   });
-  await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+  await db.execAsync('PRAGMA user_version = 4');
+}
+
+async function migrateToV5(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.execAsync("ALTER TABLE categories ADD COLUMN mock_exam_defaults_json TEXT");
+    await db.execAsync("ALTER TABLE questions ADD COLUMN mock_eligible INTEGER NOT NULL DEFAULT 1 CHECK(mock_eligible IN (0,1))");
+    await db.execAsync('ALTER TABLE quiz_sessions ADD COLUMN profile_id TEXT');
+    await db.execAsync('ALTER TABLE quiz_sessions ADD COLUMN profile_name TEXT');
+    await db.execAsync('ALTER TABLE quiz_sessions ADD COLUMN duration_minutes INTEGER');
+    await db.execAsync('ALTER TABLE quiz_sessions ADD COLUMN started_at TEXT');
+    await db.execAsync(`CREATE TABLE IF NOT EXISTS mock_exam_profiles (
+      id TEXT PRIMARY KEY NOT NULL, category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+      name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', question_count INTEGER NOT NULL CHECK(question_count > 0),
+      duration_minutes INTEGER NOT NULL CHECK(duration_minutes > 0),
+      selection_strategy TEXT NOT NULL DEFAULT 'balanced' CHECK(selection_strategy IN ('domain-weighted','balanced')),
+      sort_order INTEGER NOT NULL DEFAULT 0, is_default INTEGER NOT NULL DEFAULT 0 CHECK(is_default IN (0,1)),
+      user_modified INTEGER NOT NULL DEFAULT 0 CHECK(user_modified IN (0,1)), blueprint_version TEXT, updated_at TEXT NOT NULL
+    )`);
+    await db.execAsync('CREATE INDEX IF NOT EXISTS idx_questions_mock_eligible ON questions(category_id, mock_eligible, purpose)');
+    await db.execAsync('CREATE INDEX IF NOT EXISTS idx_mock_profiles_category ON mock_exam_profiles(category_id, sort_order, name)');
+  });
+  await db.execAsync('PRAGMA user_version = 5');
+}
+
+async function migrateToV6(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.execAsync("ALTER TABLE questions ADD COLUMN review_status TEXT NOT NULL DEFAULT 'not-reviewed'");
+  });
+  await db.execAsync('PRAGMA user_version = 6');
 }
 
 export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
@@ -87,9 +117,18 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
       await migrateToV4(db);
       version = 4;
     }
+    if (version === 4) {
+      await migrateToV5(db);
+      version = 5;
+    }
+    if (version === 5) {
+      await migrateToV6(db);
+      version = 6;
+    }
     if (version !== SCHEMA_VERSION) {
       throw new Error(`Unsupported database schema version ${version}. Expected ${SCHEMA_VERSION}.`);
     }
   }
   await importContent(db);
+  await ensureDefaultMockExamProfiles(db);
 }
